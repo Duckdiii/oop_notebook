@@ -1,0 +1,17 @@
+# 100. Thiết kế hệ đặt hàng
+
+[Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
+
+Ghép các quyết định dựa trên yêu cầu vận hành. Outbox, khóa phiên bản và idempotency giải quyết ba tình huống lỗi khác nhau.
+
+**Thực hành.** Chạy [bài tổng hợp Java](../../05-du-an-dat-hang/README.md), sau đó thiết kế adapter SQL với transaction và viết tiêu chí cho replay, khởi động lại và xử lý lỗi. [Bài tham khảo 100](https://github.com/taovietducofficial/OOP-Competitive/tree/42b19c6f19c6a9c98ab373f6a640cd403fd8e6cf/100-capstone-order-system)
+
+**Lời giải Java từng bước.**
+
+1. Chạy ví dụ tổng hợp với kho bộ nhớ, khóa yêu cầu và phiên bản đơn.
+2. Ghi trạng thái xác nhận cùng bản ghi outbox, giữ cả hai nguyên vẹn nếu ghi thất bại.
+3. Thử gửi lặp, ghi cạnh tranh và rollback, rồi đối chiếu tiêu chí SQL để mở rộng.
+
+[Mã Java](vi-du-java/Lesson100.java) · Chạy `java --source 17 docs/oop/04-oop-doanh-nghiep/04-kien-truc-va-kiem-thu/vi-du-java/Lesson100.java` từ thư mục gốc.
+
+[Bài trước · 99. Kiểm thử miền, adapter và luồng](99-kiem-thu-mien-adapter-va-luong.md)

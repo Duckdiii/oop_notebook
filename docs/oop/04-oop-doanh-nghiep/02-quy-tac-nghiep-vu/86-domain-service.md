@@ -1,0 +1,17 @@
+# 86. Domain service
+
+[Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
+
+Quy tắc liên quan nhiều đối tượng, không thuộc tự nhiên về một entity, có thể là dịch vụ miền. Application service điều phối lưu trữ và giao tiếp.
+
+**Thực hành.** Viết hàm định giá đầu vào là dòng hàng và chính sách. Test hàm không cần database. [Bài tham khảo 86](https://github.com/taovietducofficial/OOP-Competitive/tree/42b19c6f19c6a9c98ab373f6a640cd403fd8e6cf/86-domain-service)
+
+**Lời giải Java từng bước.**
+
+1. Đặt quy tắc tính giá thuần trong `Pricing` với dòng hàng và policy làm đầu vào.
+2. Để tầng ứng dụng gọi quy tắc rồi chuyển kết quả vào cổng lưu.
+3. Kiểm tra hàm miền riêng và xác nhận tầng ứng dụng lưu đúng kết quả.
+
+[Mã Java](vi-du-java/Lesson086.java) · Chạy `java --source 17 docs/oop/04-oop-doanh-nghiep/02-quy-tac-nghiep-vu/vi-du-java/Lesson086.java` từ thư mục gốc.
+
+[Bài trước · 85. Repository và Unit of Work](../01-mo-hinh-mien-va-luu-tru/85-repository-va-unit-of-work.md) · [Bài tiếp · 87. Specification](87-specification.md)

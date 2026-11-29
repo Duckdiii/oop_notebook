@@ -1,0 +1,17 @@
+# 11. Composition và ủy quyền
+
+[Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
+
+Xe chứa động cơ và giao hành vi khởi động cho động cơ. Mỗi thành phần giữ trạng thái riêng.
+
+**Thực hành.** Dùng động cơ giả đếm lời gọi. Khởi động xe một lần phải chuyển đúng một lời gọi. [Bài tham khảo 11](https://github.com/taovietducofficial/OOP-Beginner/tree/c371aa474e1800dcf0cb8b0f69c393d9f97b49f3/11-car-engine)
+
+**Lời giải Java từng bước.**
+
+1. Để `Car` giữ một tham chiếu `Engine`.
+2. Chuyển tiếp thao tác `start()` sang động cơ đã nhận.
+3. Lắp động cơ đếm lời gọi rồi xác nhận xe chuyển đúng một lần.
+
+[Mã Java](vi-du-java/Lesson011.java) · Chạy `java --source 17 docs/oop/01-nen-tang/03-quan-he-va-tap-hop/vi-du-java/Lesson011.java` từ thư mục gốc.
+
+[Bài trước · 10. Trạng thái và thời điểm](../02-bat-bien-va-gia-tri/10-trang-thai-va-thoi-diem.md) · [Bài tiếp · 12. Đối tượng sở hữu tập hợp](12-doi-tuong-so-huu-tap-hop.md)

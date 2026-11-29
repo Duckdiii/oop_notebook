@@ -1,0 +1,17 @@
+# 81. Ubiquitous Language
+
+[Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
+
+Tên hành động, trạng thái và báo cáo phải mang cùng nghĩa giữa người dùng nghiệp vụ, mã nguồn và test. Số thứ tự enum không diễn tả quy tắc doanh thu.
+
+**Thực hành.** Viết quy tắc doanh thu bằng tên trạng thái và kiểm tra đơn đã hủy không được cộng. [Bài tham khảo 81](https://github.com/taovietducofficial/OOP-Competitive/tree/42b19c6f19c6a9c98ab373f6a640cd403fd8e6cf/81-ubiquitous-language)
+
+**Lời giải Java từng bước.**
+
+1. Nêu rõ doanh thu trong ví dụ gồm tiền của đơn đã thanh toán hoặc đã giao.
+2. Viết `countsAsRevenue` theo tên trạng thái nghiệp vụ.
+3. Tính tổng có cả đơn đã hủy và xác nhận đơn đó không được cộng.
+
+[Mã Java](vi-du-java/Lesson081.java) · Chạy `java --source 17 docs/oop/04-oop-doanh-nghiep/01-mo-hinh-mien-va-luu-tru/vi-du-java/Lesson081.java` từ thư mục gốc.
+
+[Bài trước · 80. Refactor một lớp ôm nhiều việc](../../03-refactoring-va-patterns/05-xu-ly-loi-va-refactoring/80-refactor-mot-lop-om-nhieu-viec.md) · [Bài tiếp · 82. Entity và value object theo ngữ cảnh](82-entity-va-value-object-theo-ngu-canh.md)

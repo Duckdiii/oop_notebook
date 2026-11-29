@@ -1,0 +1,17 @@
+# 04. Đóng gói trạng thái
+
+[Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
+
+Trường private giới hạn việc sửa trạng thái vào các hành động đã công bố.
+
+**Thực hành.** Viết bộ đếm có tăng và reset. Hai bộ đếm hoạt động độc lập và reset đưa số đếm về 0. [Bài tham khảo 04](https://github.com/taovietducofficial/OOP-Beginner/tree/c371aa474e1800dcf0cb8b0f69c393d9f97b49f3/04-counter)
+
+**Lời giải Java từng bước.**
+
+1. Giữ `value` riêng tư và công bố `increment`, `reset`, `value`.
+2. Tạo hai instance để kiểm tra trạng thái riêng của mỗi bộ đếm.
+3. Đặt lại bộ đếm đã tăng và kiểm tra về 0.
+
+[Mã Java](vi-du-java/Lesson004.java) · Chạy `java --source 17 docs/oop/01-nen-tang/01-lop-va-doi-tuong/vi-du-java/Lesson004.java` từ thư mục gốc.
+
+[Bài trước · 03. Giá trị tính từ dữ liệu gốc](03-gia-tri-tinh-tu-du-lieu-goc.md) · [Bài tiếp · 05. Phương thức và dữ liệu của instance](05-phuong-thuc-va-du-lieu-cua-instance.md)

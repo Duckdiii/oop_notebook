@@ -1,0 +1,17 @@
+# 75. Khóa băm và giá trị thay đổi
+
+[Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
+
+Thay đổi trường dùng cho hashCode khi object đã ở trong HashMap có thể làm lookup thất bại.
+
+**Thực hành.** Tái hiện với khóa mutable rồi chuyển sang khóa bất biến. Kiểm tra lookup và remove hoạt động. [Bài tham khảo 75](https://github.com/taovietducofficial/OOP-Junior/tree/bdd0e9bf45989eb0abc7ebeecddaae0fa2d38ff3/75-hash-key-mutation)
+
+**Lời giải Java từng bước.**
+
+1. Tạo khóa mutable có hash thay đổi và dùng nó trong `HashMap`.
+2. Sửa khóa sau khi chèn để quan sát việc tìm kiếm thất bại.
+3. Thay bằng `record` bất biến và kiểm tra đọc, xóa bằng khóa tương đương.
+
+[Mã Java](vi-du-java/Lesson075.java) · Chạy `java --source 17 docs/oop/03-refactoring-va-patterns/04-vong-doi-va-ranh-gioi/vi-du-java/Lesson075.java` từ thư mục gốc.
+
+[Bài trước · 74. Vòng đời tài nguyên](74-vong-doi-tai-nguyen.md) · [Bài tiếp · 76. Fail fast và đầu vào tương thích](../05-xu-ly-loi-va-refactoring/76-fail-fast-va-dau-vao-tuong-thich.md)

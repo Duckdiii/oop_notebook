@@ -1,0 +1,17 @@
+# 93. Bounded Context
+
+[Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
+
+Mỗi ngữ cảnh có thuật ngữ và mô hình riêng. Đặt hàng và tồn kho có thể dùng chung SKU nhưng sở hữu các quy tắc khác nhau.
+
+**Thực hành.** Vẽ hai module, mô tả ý nghĩa SKU và ký kết dữ liệu tối thiểu qua biên. [Bài tham khảo 93](https://github.com/taovietducofficial/OOP-Competitive/tree/42b19c6f19c6a9c98ab373f6a640cd403fd8e6cf/93-bounded-context)
+
+**Lời giải Java từng bước.**
+
+1. Đặt mô hình đặt hàng và tồn kho trong hai phạm vi riêng.
+2. Đặt hàng giữ dòng và giá; thông điệp qua biên chỉ gửi mã đơn, SKU và số lượng cần giữ.
+3. Tồn kho áp dụng quy tắc tồn khả dụng và thử hai lần giữ vượt và vừa đủ.
+
+[Mã Java](vi-du-java/Lesson093.java) · Chạy `java --source 17 docs/oop/04-oop-doanh-nghiep/03-nhat-quan-va-tich-hop/vi-du-java/Lesson093.java` từ thư mục gốc.
+
+[Bài trước · 92. Optimistic concurrency](92-optimistic-concurrency.md) · [Bài tiếp · 94. Anti-corruption Layer](94-anti-corruption-layer.md)

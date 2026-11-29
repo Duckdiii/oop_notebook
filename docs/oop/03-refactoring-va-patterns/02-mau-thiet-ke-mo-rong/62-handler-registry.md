@@ -1,0 +1,17 @@
+# 62. Handler registry
+
+[Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
+
+Map khóa tới handler giúp nơi chọn hành vi không biết toàn bộ cài đặt. Lúc lắp ghép cần phát hiện khóa trùng và thiếu.
+
+**Thực hành.** Đăng ký một loại báo cáo mới. Thử mã lạ và hai handler trùng mã. [Bài tham khảo 62](https://github.com/taovietducofficial/OOP-Junior/tree/bdd0e9bf45989eb0abc7ebeecddaae0fa2d38ff3/62-handler-registry)
+
+**Lời giải Java từng bước.**
+
+1. Dựng registry từ khóa handler và phát hiện trùng khi đăng ký.
+2. Tra theo khóa khi xử lý và báo lỗi rõ nếu khóa lạ.
+3. Đăng ký hai loại báo cáo rồi thử lỗi trùng và lỗi thiếu.
+
+[Mã Java](vi-du-java/Lesson062.java) · Chạy `java --source 17 docs/oop/03-refactoring-va-patterns/02-mau-thiet-ke-mo-rong/vi-du-java/Lesson062.java` từ thư mục gốc.
+
+[Bài trước · 61. Open–Closed Principle](61-openclosed-principle.md) · [Bài tiếp · 63. Decorator](63-decorator.md)

@@ -1,0 +1,17 @@
+# 12. Đối tượng sở hữu tập hợp
+
+[Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
+
+Lớp học quản lý thành viên bằng hành động thêm hoặc bỏ để bảo vệ sĩ số và tính duy nhất.
+
+**Thực hành.** Thêm cùng mã hai lần. Kiểm tra số thành viên và thử thêm khi đủ chỗ. [Bài tham khảo 12](https://github.com/taovietducofficial/OOP-Beginner/tree/c371aa474e1800dcf0cb8b0f69c393d9f97b49f3/12-classroom)
+
+**Lời giải Java từng bước.**
+
+1. Dùng `Set` để giữ mã học viên duy nhất.
+2. Kiểm tra trùng mã trước khi kiểm tra chỗ trống.
+3. Thử nhập trùng rồi thêm mã mới khi lớp đã đầy.
+
+[Mã Java](vi-du-java/Lesson012.java) · Chạy `java --source 17 docs/oop/01-nen-tang/03-quan-he-va-tap-hop/vi-du-java/Lesson012.java` từ thư mục gốc.
+
+[Bài trước · 11. Composition và ủy quyền](11-composition-va-uy-quyen.md) · [Bài tiếp · 13. Static factory có tên](13-static-factory-co-ten.md)

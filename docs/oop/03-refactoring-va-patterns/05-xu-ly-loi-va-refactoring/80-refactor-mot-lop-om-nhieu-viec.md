@@ -1,0 +1,17 @@
+# 80. Refactor một lớp ôm nhiều việc
+
+[Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
+
+Chốt hành vi trước, tách từng nhóm công việc, rồi đo lại bằng cùng phép đo.
+
+**Thực hành.** Dùng [dự án đặt hàng](../../05-du-an-dat-hang/README.md) để thử thêm adapter hoặc policy. Ghi trước và sau số phép gọi I/O cần cho test tính tiền. [Bài tham khảo 80](https://github.com/taovietducofficial/OOP-Junior/tree/bdd0e9bf45989eb0abc7ebeecddaae0fa2d38ff3/80-capstone-refactor)
+
+**Lời giải Java từng bước.**
+
+1. Ghi lại kết quả của lớp ôm tính giá, lưu đơn và thông báo.
+2. Tách `price()` thành phép tính thuần rồi giữ orchestration trong dịch vụ.
+3. Chạy lại checkout và dùng bộ đếm để so I/O của riêng phép tính trước và sau.
+
+[Mã Java](vi-du-java/Lesson080.java) · Chạy `java --source 17 docs/oop/03-refactoring-va-patterns/05-xu-ly-loi-va-refactoring/vi-du-java/Lesson080.java` từ thư mục gốc.
+
+[Bài trước · 79. Tiến hóa hợp đồng](79-tien-hoa-hop-dong.md) · [Bài tiếp · 81. Ubiquitous Language](../../04-oop-doanh-nghiep/01-mo-hinh-mien-va-luu-tru/81-ubiquitous-language.md)

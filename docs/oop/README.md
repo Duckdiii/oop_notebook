@@ -2,6 +2,8 @@
 
 Học theo thứ tự từ **01. Nền tảng** đến **04. Doanh nghiệp**, rồi ghép kiến thức trong dự án đặt hàng. Mỗi chủ đề có bài tập, lời giải theo bước và thư mục mã Java đi kèm.
 
+[Xem mục lục dẫn tới từng bài](muc-luc-bai-hoc.md).
+
 ## 01. [Nền tảng OOP](01-nen-tang/README.md) (01–25)
 
 - [Lớp, đối tượng và phương thức](01-nen-tang/01-lop-va-doi-tuong/README.md) · Bài 01–05

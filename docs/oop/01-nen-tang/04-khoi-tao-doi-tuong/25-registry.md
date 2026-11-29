@@ -1,0 +1,17 @@
+# 25. Registry
+
+[Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
+
+Một registry dùng chung các giá trị bất biến theo mã. Với tập mã đóng, dùng map cố định hoặc enum.
+
+**Thực hành.** Tra VND hai lần, thử mã lạ và kiểm tra quy tắc chuẩn hóa mã. [Bài tham khảo 25](https://github.com/taovietducofficial/OOP-Beginner/tree/c371aa474e1800dcf0cb8b0f69c393d9f97b49f3/25-currency-registry)
+
+**Lời giải Java từng bước.**
+
+1. Dùng enum để cố định tập giá trị tiền tệ dùng chung.
+2. Chuẩn hóa mã với `Locale.ROOT` trước khi tra.
+3. Kiểm tra cùng mã trả cùng instance và mã ngoài danh sách bị từ chối.
+
+[Mã Java](vi-du-java/Lesson025.java) · Chạy `java --source 17 docs/oop/01-nen-tang/04-khoi-tao-doi-tuong/vi-du-java/Lesson025.java` từ thư mục gốc.
+
+[Bài trước · 24. Builder](24-builder.md) · [Bài tiếp · 26. Hành động nghiệp vụ thay setter](../../02-thiet-ke-doi-tuong/01-dong-goi/26-hanh-dong-nghiep-vu-thay-setter.md)

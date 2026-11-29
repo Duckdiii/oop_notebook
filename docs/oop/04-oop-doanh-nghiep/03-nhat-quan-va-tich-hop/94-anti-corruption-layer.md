@@ -1,0 +1,17 @@
+# 94. Anti-corruption Layer
+
+[Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
+
+Một adapter dịch mã và nghĩa của hệ thống ngoài thành ngôn ngữ nội bộ. Giá trị chưa biết cần chính sách xử lý rõ.
+
+**Thực hành.** Dịch hai mã vận chuyển đã biết, gửi mã lạ và kiểm tra lỗi có cấu trúc. [Bài tham khảo 94](https://github.com/taovietducofficial/OOP-Competitive/tree/42b19c6f19c6a9c98ab373f6a640cd403fd8e6cf/94-anti-corruption-layer)
+
+**Lời giải Java từng bước.**
+
+1. Đặt mã vận chuyển bên ngoài ở adapter ánh xạ.
+2. Chuyển mã đã biết về enum nội bộ và biểu diễn lỗi chưa biết với dữ liệu kèm theo.
+3. Thử hai ánh xạ thành công và một mã lạ.
+
+[Mã Java](vi-du-java/Lesson094.java) · Chạy `java --source 17 docs/oop/04-oop-doanh-nghiep/03-nhat-quan-va-tich-hop/vi-du-java/Lesson094.java` từ thư mục gốc.
+
+[Bài trước · 93. Bounded Context](93-bounded-context.md) · [Bài tiếp · 95. CQRS ở mức đơn giản](95-cqrs-o-muc-don-gian.md)
