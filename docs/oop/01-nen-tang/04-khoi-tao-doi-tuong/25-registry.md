@@ -8,6 +8,14 @@ Một registry dùng chung các giá trị bất biến theo mã. Với tập m�
 
 Chuẩn hóa chuỗi mã và tra từ tập tiền tệ cố định, rồi kiểm tra mã lạ bị từ chối.
 
+## Lý thuyết
+
+Registry ánh xạ khóa tới một tập giá trị được hỗ trợ. Với tập đóng và mỗi mã chỉ có một giá trị, enum cung cấp danh sách hữu hạn và các instance dùng chung. `valueOf` tra tên hằng theo đúng chuỗi nhận vào.
+
+Chuẩn hóa trước khi tra giúp ` vnd ` và `VND` chọn cùng giá trị. `Locale.ROOT` cho quy tắc chữ hoa độc lập thiết lập ngôn ngữ máy. Mã ngoài tập trả lỗi thay vì tự tạo giá trị lạ.
+
+Tập mã cấu hình thay đổi khi chạy có thể phù hợp với map bất biến được nạp từ cấu hình hơn enum. Khi đó, cần xác định cách phát hiện mã trùng và quy tắc xử lý bản cấu hình mới.
+
 ## Tình huống thực tế
 
 Tệp nhập liệu có cả vnd và VND, nhưng hệ thống thanh toán chỉ nhận danh sách tiền tệ đã được hỗ trợ.

@@ -8,6 +8,16 @@ Tách mô hình cập nhật khỏi mô hình đọc khi truy vấn cần dữ l
 
 Tách lệnh đặt khỏi truy vấn trang, kiểm projection có độ trễ và mỗi lần tải trang chỉ gọi một lượt đọc.
 
+## Lý thuyết
+
+CQRS tách mô hình dùng để thay đổi dữ liệu khỏi mô hình phục vụ truy vấn. Mô hình ghi bảo vệ bất biến. Mô hình đọc có thể được tổ chức theo màn hình, chẳng hạn hàng chứa mã đơn và tổng, để đọc một trang với một thao tác.
+
+Hai mô hình có thể dùng cùng database. Nếu projection được cập nhật bất đồng bộ, có khoảng trễ sau khi ghi. Ví dụ cho thấy trang còn rỗng trước khi làm mới projection và sau đó đọc dữ liệu theo hợp đồng trang.
+
+Đếm lượt gọi trong bộ nhớ kiểm đường gọi của ứng dụng, còn số truy vấn SQL cần kiểm trên adapter thật. Nếu giao diện phải thấy ngay kết quả vừa tạo, cân nhắc trả dữ liệu từ lệnh, đọc từ nguồn có nhất quán phù hợp hoặc hiển thị trạng thái đang đồng bộ.
+
+Đọc thêm. [CQRS trên Azure Architecture Center](https://learn.microsoft.com/azure/architecture/patterns/cqrs)
+
 ## Tình huống thực tế
 
 Trang quản trị cần danh sách mã đơn và tổng tiền. Việc tải toàn bộ dòng hàng từng đơn có thể làm một bảng nhỏ gọi kho nhiều lần.

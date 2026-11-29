@@ -8,6 +8,16 @@
 
 Cộng Money cùng tiền tệ, từ chối đơn vị khác và kiểm cách làm tròn giảm giá tại ngưỡng nửa đơn vị nhỏ nhất.
 
+## Lý thuyết
+
+Money kết hợp số lượng và loại tiền. Một con số thường được lưu theo đơn vị nhỏ nhất, ví dụ cent của USD, hoặc dùng số thập phân với scale rõ ràng. Phép cộng cùng loại tiền giữ nguyên đơn vị và cần kiểm tràn.
+
+Ví dụ `add` kiểm currency trước khi cộng. Tính 10% của 55 đơn vị nhỏ nhất cho 5,5 đơn vị, làm tròn `HALF_UP` thành 6. Nhờ công bố cách làm tròn, kết quả được tái tạo ở mọi tầng.
+
+Quy đổi tiền tệ cần tỷ giá, mốc tỷ giá và quy tắc làm tròn riêng. Với thuế, giảm giá hoặc chia tiền theo nhiều dòng, quyết định làm tròn ở bước nào và cách phân bổ phần dư để tổng các dòng khớp tổng hóa đơn.
+
+Đọc thêm. [Tài liệu BigDecimal của Java 17](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html)
+
 ## Tình huống thực tế
 
 Cửa hàng nhận thanh toán quốc tế. Tổng VND và USD phải được báo riêng cho tới khi có phép quy đổi với tỷ giá rõ ràng.

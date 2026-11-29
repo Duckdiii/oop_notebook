@@ -8,6 +8,14 @@ Builder phù hợp khi nhiều tùy chọn làm lời gọi constructor khó đ�
 
 Dựng gói có tùy chọn ngày nhắc và kiểm trường hợp ngày đúng hạn hoặc sau hạn.
 
+## Lý thuyết
+
+Builder phù hợp khi đối tượng có cấu hình tùy chọn và các quy tắc kết hợp. Nó giữ các lựa chọn trong quá trình lắp ghép, sau đó tạo một giá trị hoàn chỉnh. Tham số bắt buộc có thể được đưa vào constructor của builder.
+
+Ngày nhắc là tùy chọn nhưng nếu có thì phải không muộn hơn ngày kết thúc. `Plan` kiểm cả hai mốc cùng lúc khi tạo. Điều kiện này cũng áp dụng nếu có đường tạo không qua builder.
+
+Kiểm trường hợp bỏ qua ngày nhắc, ngày trùng mốc và ngày sau mốc. Có thể dùng record hoặc factory có tên cho ít tham số. Builder hữu ích khi chuỗi thiết lập giúp caller hiểu các lựa chọn đang phối hợp ra sao.
+
 ## Tình huống thực tế
 
 Người dùng cấu hình gói dùng thử với hạn kết thúc và có thể bật nhắc gia hạn vào một ngày trước đó.

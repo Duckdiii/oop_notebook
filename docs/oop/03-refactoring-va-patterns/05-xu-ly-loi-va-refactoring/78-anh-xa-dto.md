@@ -8,6 +8,14 @@ Adapter dịch dữ liệu của đối tác sang kiểu của miền. Miền c�
 
 Ánh xạ hai phiên bản DTO sang cùng LocalDate và dùng parser nghiêm ngặt để từ chối ngày không tồn tại.
 
+## Lý thuyết
+
+DTO mang hình dạng dữ liệu ở biên, chẳng hạn phiên bản và chuỗi ngày từ đối tác. Miền giữ kiểu phù hợp với quy tắc, ở đây là `LocalDate`. Mapper chuyển và xác thực trước khi tạo giá trị miền.
+
+Bản ngày/tháng/năm dùng mẫu `dd/MM/uuuu` với xử lý nghiêm ngặt. Bản ISO dùng parser riêng. Hai đầu vào hợp lệ có thể ánh xạ thành cùng ngày. Một ngày như 30/02 bị từ chối ở biên.
+
+Chọn parser theo phiên bản công bố, tránh đoán dựa trên mơ hồ của chuỗi như 05/06. Nếu dữ liệu biểu diễn thời điểm thực với múi giờ, dùng kiểu có thông tin thích hợp thay vì làm mất mốc thời gian khi đổi sang LocalDate.
+
 ## Tình huống thực tế
 
 Đối tác gửi ngày hẹn dạng ngày/tháng/năm trên phiên bản cũ và ISO trên phiên bản mới. Miền vẫn thao tác trên cùng kiểu ngày.

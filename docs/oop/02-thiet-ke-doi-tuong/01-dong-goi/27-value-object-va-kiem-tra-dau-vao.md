@@ -8,6 +8,14 @@ Một kiểu riêng gom chính sách kiểm tra và so sánh. Biểu diễn tư�
 
 Tạo EmailAddress có quy tắc kiểm tra xác định và xác nhận hai giá trị cùng nội dung bằng nhau.
 
+## Lý thuyết
+
+Value object gói một ý nghĩa của miền vào kiểu riêng, thay vì để mọi hàm tự hiểu một `String`. `EmailAddress` chọn tập chuỗi chấp nhận được và record dùng nội dung để so bằng nhau. Constructor thiết lập điều kiện cho mọi instance.
+
+Ví dụ chỉ kiểm cấu trúc tối thiểu như vị trí và số lượng dấu @ cùng khoảng trắng. Đây là chính sách đầu vào của bài. Xác minh hộp thư có thật hoặc thuộc về người dùng cần một quy trình bên ngoài kiểu giá trị.
+
+Chuẩn hóa và bình đẳng phải phù hợp nhau. Nếu miền chọn chuẩn hóa phần tên miền, áp dụng trước khi tạo và kiểm nhất quán. Tránh chuyển toàn bộ địa chỉ sang chữ thường một cách mặc định nếu yêu cầu giữ nghĩa của phần trước @.
+
 ## Tình huống thực tế
 
 Ứng dụng tuyển sinh nhận email từ biểu mẫu và tệp CSV. Cả hai lối nhập dùng chung một quy tắc trước khi lưu hồ sơ.

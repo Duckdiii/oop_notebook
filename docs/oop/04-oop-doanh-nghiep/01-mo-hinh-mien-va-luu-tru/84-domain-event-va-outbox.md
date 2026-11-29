@@ -8,6 +8,16 @@ Sự kiện mô tả điều đã xảy ra. Khi cần phát đáng tin cậy, l�
 
 Mô phỏng ghi trạng thái cùng mục outbox và kiểm rollback không để lại sự kiện, đồng thời kiểm phía nhận xử lý an toàn khi giao lặp.
 
+## Lý thuyết
+
+Domain event ghi nhận một điều đã xảy ra trong miền, thường dùng tên diễn tả hành động đã hoàn tất. Một sự kiện như `OrderConfirmed` có thể được chuyển thành thông điệp tích hợp sau khi trạng thái đã được commit.
+
+Transactional outbox ghi thay đổi nghiệp vụ và một bản ghi chờ phát trong cùng giao dịch. Worker gửi sau commit. Nếu tiến trình dừng sau khi gửi nhưng trước khi đánh dấu đã gửi, worker có thể giao lại, nên phía nhận cần nhận diện mã sự kiện ổn định.
+
+Ví dụ gộp trạng thái và outbox vào snapshot bộ nhớ để quan sát lỗi trước khi công bố. Với hệ thật, test rollback transaction và cơ chế giao lại bằng adapter bền vững. Khi xử lý thông điệp, lưu dấu đã nhận cùng hiệu ứng của consumer nếu cần tính nguyên tử.
+
+Đọc thêm. [Transactional Outbox trên Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/databases/guide/transactional-out-box-cosmos)
+
 ## Tình huống thực tế
 
 Sau khi xác nhận đơn, dịch vụ gửi thông báo. Ghi đơn có thể thành công trong lúc broker tạm ngừng, nên yêu cầu gửi cần được lưu để thử lại.

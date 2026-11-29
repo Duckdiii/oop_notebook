@@ -8,6 +8,16 @@ Một chính sách đóng gói quyết định có thể đổi theo ngữ cản
 
 Tính phí theo vùng từ cấu hình, khai báo đơn vị và làm tròn rõ, sau đó thêm vùng mới mà các kết quả cũ giữ nguyên.
 
+## Lý thuyết
+
+Policy object đóng gói một quyết định có thể thay đổi theo vùng, nhóm khách hoặc thời điểm. Hợp đồng nói rõ đầu vào, đơn vị và kết quả. Quy tắc chọn policy có thể nằm ở nơi lắp ghép hoặc thuộc use case tùy bài toán.
+
+Ví dụ map vùng sang tỷ lệ `BigDecimal`. Khi tính phí bằng VND, kết quả được làm tròn đến đồng theo `HALF_UP`. Bên gọi không cần biết từng tỷ lệ được lấy từ cấu hình hay được tính bằng thuật toán riêng.
+
+Nếu công thức chung chỉ khác các tỷ lệ, bảng cấu hình đủ đơn giản. Nếu mỗi vùng cần quy tắc khác, policy có thể có triển khai riêng. Nêu rõ làm tròn từng dòng hay làm tròn sau khi cộng vì hai cách có thể cho tổng khác.
+
+Đọc thêm. [Tài liệu BigDecimal của Java 17](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html)
+
 ## Tình huống thực tế
 
 Cửa hàng mở thêm khu vực giao với phụ phí 15%. Hóa đơn và màn hình báo giá phải xử lý giống nhau khi kết quả ra tới nửa đồng.

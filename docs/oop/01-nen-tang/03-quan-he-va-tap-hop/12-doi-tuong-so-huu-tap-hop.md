@@ -8,6 +8,14 @@ Lớp học quản lý thành viên bằng hành động thêm hoặc bỏ để
 
 Dùng Set để đảm bảo mỗi mã chỉ có một chỗ và kiểm tra đăng ký ở giới hạn sĩ số.
 
+## Lý thuyết
+
+Một tập hợp `Set` biểu diễn tính duy nhất theo bình đẳng của phần tử. Dùng mã học viên làm phần tử khiến hai lần đăng ký cùng mã không tạo thêm chỗ. Giới hạn sĩ số là một bất biến bổ sung của lớp.
+
+Thao tác enroll kiểm mã trùng và kiểm kích thước trước khi thêm. Hai lý do có thể cùng trả false khi caller chỉ cần biết thất bại. Nếu giao diện cần thông báo khác nhau, API có thể trả kết quả có mã lý do.
+
+Với sức chứa 2, A đăng ký lần đầu thành công, A lặp không chiếm chỗ, B lấy chỗ cuối và C bị từ chối. Trong ứng dụng nhiều luồng, kiểm số chỗ và ghi danh cần diễn ra trong cùng vùng đồng bộ.
+
 ## Tình huống thực tế
 
 Hệ thống lớp học từ chối mã đã có và giữ chỗ cuối cho người đăng ký hợp lệ đầu tiên.

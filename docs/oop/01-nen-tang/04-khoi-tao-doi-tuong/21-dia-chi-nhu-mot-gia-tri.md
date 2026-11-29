@@ -8,6 +8,14 @@
 
 Giữ địa chỉ giao trên đơn dưới dạng giá trị độc lập với thay đổi của hồ sơ.
 
+## Lý thuyết
+
+Value object mô tả dữ liệu có nghĩa theo nội dung. Trong ví dụ, địa chỉ giao của đơn là một giá trị tại lúc đặt. Việc giữ tham chiếu tới value object bất biến cho cùng hiệu lực như giữ dữ liệu đó riêng.
+
+Địa chỉ của hồ sơ và địa chỉ đã chọn cho đơn phục vụ hai mục đích. Sửa hồ sơ bằng cách gán value object mới không thay đổi tham chiếu cũ của đơn. Nếu địa chỉ mutable, cần snapshot riêng trước khi lưu.
+
+Địa chỉ giao trên đơn có thể cần theo dõi người sửa và thời điểm sửa nếu ứng dụng cho đổi sau đặt. Khi đó thực hiện hành động đổi riêng cho đơn, giữ lịch sử hoặc snapshot phù hợp với quy trình giao hàng.
+
 ## Tình huống thực tế
 
 Khách dọn nhà sau khi đã đặt một món cần giao về địa chỉ cũ. Lịch sử đơn vẫn phải phản ánh địa chỉ đã chọn lúc đặt.

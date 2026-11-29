@@ -8,6 +8,16 @@ Event sourcing dùng chuỗi sự kiện làm nguồn trạng thái có thẩm q
 
 Replay chuỗi sự kiện theo version để dựng snapshot và kiểm projection gặp sự kiện lặp chỉ áp dụng một lần.
 
+## Lý thuyết
+
+Event sourcing lưu dòng sự kiện làm nguồn có thẩm quyền. Trạng thái được dựng lại bằng cách áp dụng sự kiện theo thứ tự của stream. Mô hình này khác với lưu trạng thái hiện tại rồi phát vài sự kiện thông báo.
+
+Ví dụ replay kiểm sequence liền kề rồi áp dụng delta để dựng số lượng. Projection có thể đọc lại cùng event. Mã sự kiện giúp phía đọc tránh áp dụng tác dụng thêm lần nữa, độc lập với quy tắc thứ tự của stream gốc.
+
+Một snapshot có thể giảm số sự kiện cần replay nếu gắn đúng version. Cần quy định tiến hóa schema sự kiện, checkpoint của projection và cách phục hồi khi replay lỗi. Đây là chi phí nên cân nhắc nếu lịch sử đầy đủ hoặc khả năng dựng lại thực sự cần thiết.
+
+Đọc thêm. [Event sourcing trên Azure Architecture Center](https://learn.microsoft.com/azure/architecture/patterns/event-sourcing)
+
 ## Tình huống thực tế
 
 Một nhóm cần dựng lại số lượng đặt tại một version để đối soát. Projection có thể đọc lại một đoạn sau khi khởi động lại.

@@ -8,6 +8,14 @@ Một phương thức có thể trả về lời chào cấu thành từ tên. P
 
 Viết phương thức tạo chuỗi từ tên của instance và kiểm tra kết quả qua giá trị trả về.
 
+## Lý thuyết
+
+Phương thức instance đọc dữ liệu của đối tượng nhận lời gọi, biểu diễn bằng `this`. `a.greeting()` và `b.greeting()` chạy cùng đoạn mã nhưng dùng thành phần `name` của từng đối tượng.
+
+Trả về chuỗi giữ việc tạo nội dung tách khỏi I/O. Caller có thể hiển thị, ghép vào email hoặc kiểm tra chuỗi ngay. Đưa `System.out.println` vào phương thức sẽ buộc mọi caller chịu hiệu ứng ghi console.
+
+Với cùng tên và cùng mẫu, phương thức trong bài cho cùng kết quả và không sửa trạng thái. Nếu lời chào cần nhiều ngôn ngữ, mẫu hoặc locale có thể thành đầu vào rõ ràng để kết quả có thể kiểm thử theo từng trường hợp.
+
 ## Tình huống thực tế
 
 Trang web và email đều cần lời chào cho cùng khách hàng, nhưng một bên hiển thị HTML và bên kia tạo nội dung thư.

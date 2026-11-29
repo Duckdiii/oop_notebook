@@ -8,6 +8,16 @@ Một subtype phải giữ cam kết hành vi của kiểu cha. Setter chiều r
 
 Dùng cùng một kiểm thử hợp đồng để phát hiện subtype làm thay đổi chiều cao, rồi xác định hợp đồng hình chỉ đọc.
 
+## Lý thuyết
+
+Nguyên lý thay thế Liskov xét hành vi của subtype khi dùng qua hợp đồng kiểu cha. Subtype phải chấp nhận các đầu vào hợp lệ mà kiểu cha cam kết, giữ kết quả đã hứa và duy trì các bất biến mà caller dựa vào.
+
+Hợp đồng hình chữ nhật mutable cho phép đổi chiều rộng và giữ chiều cao. Hình vuông buộc hai cạnh bằng nhau, nên cài đặt đổi cả hai vi phạm cam kết. Tên gọi hình học không tự quyết định được quan hệ kiểu của một API.
+
+Đặt hợp đồng chung `area()` giữ được điểm giống nhau của hai hình. Viết test dùng cùng một hợp đồng cho các triển khai để phát hiện thay đổi hành vi, kể cả khi compiler chấp nhận kiểu con.
+
+Đọc thêm. [Bài báo của Barbara Liskov và Jeannette Wing](https://www.cs.cmu.edu/~svc/papers/view-publications-lw94.html)
+
 ## Tình huống thực tế
 
 Một trình bố cục cho phép thay chiều rộng của vùng và giả định chiều cao giữ nguyên. Một subtype ép hai cạnh bằng nhau sẽ làm vỡ giả định đó.

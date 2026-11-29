@@ -8,6 +8,14 @@
 
 Khai báo find và save, dùng Optional cho trường hợp thiếu và chạy kiểm thử hợp đồng trên adapter bộ nhớ.
 
+## Lý thuyết
+
+Repository tạo một hợp đồng để ứng dụng lấy hoặc lưu các đối tượng theo nhu cầu của miền. Hợp đồng nói về mã đơn và đơn, còn cách lưu bằng map, tệp hoặc database thuộc adapter. `Optional` diễn tả kết quả không tồn tại.
+
+Cài trong bộ nhớ hữu ích cho test nhanh. Cùng một bộ kiểm thử hợp đồng có thể áp dụng cho adapter khác để xác nhận, ví dụ, tìm mã lạ trả rỗng và dữ liệu đã lưu được đọc lại.
+
+Chỉ đưa thao tác thực sự cần vào cổng. Nếu thêm cập nhật, cần quy định save ghi đè, tạo mới hay dùng version. Kiểm thử adapter thật cần bao phủ các cam kết mà map không mô phỏng, như giao dịch và cạnh tranh.
+
 ## Tình huống thực tế
 
 Ứng dụng đặt hàng cần xem đơn theo mã trong môi trường thử nghiệm dù hệ quản trị dữ liệu chưa được kết nối.

@@ -8,6 +8,14 @@ Một thao tác chung có thể gọi chính sách phí. Hạn mức phải xét
 
 Tính tổng số tiền rút và phí trước khi đối chiếu với số dư, kể cả trường hợp vừa đủ.
 
+## Lý thuyết
+
+Tiền rút và phí cùng tiêu thụ số dư. Hành động rút cần so số dư với tổng khoản trừ. Việc đưa phí vào policy cho phép cùng một tài khoản áp dụng nhiều cách tính mà giữ chung thứ tự kiểm và cập nhật.
+
+Ví dụ kiểm tiền dương, phí không âm rồi dùng `Math.addExact` tính tổng. Chỉ trừ nếu tổng không vượt số dư. Nếu không đủ hoặc tràn số, trạng thái tài khoản giữ nguyên.
+
+Số dư 100 với phí 5 không đủ để rút 98 nhưng vừa đủ để rút 95. Khi đổi biểu phí theo loại tài khoản, chỉ thay policy. Khi nghiệp vụ chấp nhận nhiều tiền tệ, khoản phí cũng cần cùng loại tiền trước khi cộng.
+
 ## Tình huống thực tế
 
 Ví thanh toán miễn phí cho gói cơ bản và thu một mức phí cho giao dịch khác. Số dư phải đủ cho cả hai phần của khoản rút.

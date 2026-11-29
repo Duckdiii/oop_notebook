@@ -8,6 +8,14 @@
 
 Thiết kế toString và dữ liệu ghi log chỉ chứa mã định danh, rồi kiểm tra bằng giá trị nhạy cảm giả.
 
+## Lý thuyết
+
+Đóng gói dữ liệu nhạy cảm vừa liên quan tới quyền đọc, vừa liên quan tới dữ liệu được công bố ra ngoài. Trường private có thể vẫn lộ nếu `toString`, serialization hoặc cấu hình logger đọc nó rồi đưa ra bản ghi.
+
+Ví dụ định nghĩa `CredentialSummary` chỉ chứa mã và `toString` xây chuỗi từ trường được phép hiển thị. Chọn danh sách trường được phép giúp một trường nhạy cảm mới không tự động xuất hiện trong biểu diễn log.
+
+Dùng giá trị giả để kiểm chuỗi log và DTO. Việc bỏ bí mật khỏi hai biểu diễn ở ví dụ chỉ bảo vệ hai đường đó. Khi áp dụng thực tế, kiểm thêm log có cấu trúc, thông báo lỗi và cơ chế serialization tại biên.
+
 ## Tình huống thực tế
 
 Dịch vụ tích hợp lưu thông tin định danh của khóa API để hỗ trợ gỡ lỗi. Log vận hành chỉ cần mã khóa để tra cứu sự cố.

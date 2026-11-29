@@ -8,6 +8,14 @@ Tính diện tích theo bán kính giúp tránh lưu một trường có thể l
 
 Tính diện tích từ bán kính và so kết quả số thực trong một ngưỡng sai số.
 
+## Lý thuyết
+
+Thuộc tính dẫn xuất là kết quả tính từ trạng thái khác. Với hình tròn, bán kính là dữ liệu gốc và diện tích bằng π nhân bình phương bán kính. Tính ngay trong `area()` làm mỗi lần đọc phản ánh cùng nguồn dữ liệu.
+
+Một giá trị `double` có thể chứa NaN và vô cực ngoài số hữu hạn. `radius <= 0` không loại được NaN, vì phép so thứ tự với NaN trả false. Kết hợp `Double.isFinite(radius)` với kiểm tra dương xác định đúng miền đầu vào.
+
+Số thực nhị phân có sai số biểu diễn. Khi kiểm diện tích của hình bán kính 2, so độ lệch giữa kết quả và `4 * Math.PI` với một ngưỡng phù hợp. Với giá trị rất lớn, bán kính hữu hạn vẫn có thể làm kết quả bình phương tràn.
+
 ## Tình huống thực tế
 
 Công cụ ước tính vật liệu lấy bán kính ống làm đầu vào để tính tiết diện khi người dùng đổi kích cỡ.

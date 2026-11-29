@@ -8,6 +8,14 @@ Biến đổi thuần có thể là phương thức static. Đối tượng có 
 
 Viết hàm static thuần chuẩn hóa khoảng trắng và kiểm tra tính ổn định khi áp dụng hai lần.
 
+## Lý thuyết
+
+Phương thức `static` thuộc về lớp và không có `this`. Dùng nó cho biến đổi chỉ dựa trên tham số, ví dụ chuẩn hóa một chuỗi. Việc chọn static riêng nó chưa đảm bảo thuần nếu phương thức vẫn đọc hay ghi trạng thái dùng chung.
+
+Ví dụ rút mỗi cụm khoảng trắng thành một dấu cách rồi bỏ khoảng trắng ở hai đầu. Sau một lần, chuỗi đã có dạng chuẩn. Chạy lần hai cho cùng kết quả, gọi là tính lũy đẳng của phép biến đổi.
+
+Chuỗi chỉ có khoảng trắng thành chuỗi rỗng. Khi các nơi gọi cần quy tắc khác nhau theo ngôn ngữ hoặc cấu hình, một đối tượng lưu chính sách rõ ràng có thể phù hợp hơn hàm dùng giá trị mặc định toàn cục.
+
 ## Tình huống thực tế
 
 Công cụ làm sạch tên sản phẩm cần đồng nhất dấu cách, tab và xuống dòng trước khi tìm kiếm hoặc so bản ghi.

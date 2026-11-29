@@ -8,6 +8,16 @@ Chọn cụm vừa đủ để bảo vệ các quy tắc cần cập nhật nh�
 
 Đặt bất biến hạn mức ở aggregate Order và kiểm hai yêu cầu cạnh tranh chỉ có một yêu cầu thành công.
 
+## Lý thuyết
+
+Aggregate là ranh giới nhất quán của một nhóm thay đổi. Với đơn có hạn mức tổng, việc kiểm tổng và thêm dòng phải quan sát cùng trạng thái. Hai yêu cầu cạnh tranh có thể cùng đọc số cũ nếu ranh giới chỉ bao quanh bước ghi.
+
+Bài đồng bộ trên mỗi instance `Order`, nên kiểm và tăng tổng kết thúc trong cùng một vùng khóa. Hai dòng 60 cùng vào một đơn giới hạn 100 chỉ chấp nhận một dòng. Hai đơn độc lập có hạn mức riêng nên không cần khóa chung.
+
+`synchronized` chỉ phối hợp các luồng dùng cùng instance trong một tiến trình. Nếu nhiều tiến trình dùng cùng database, cần transaction tương ứng hoặc ghi có điều kiện và kiểm lại bất biến khi phiên bản xung đột. Chọn ranh giới nhỏ nhất vẫn bảo vệ được quy tắc.
+
+Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
+
 ## Tình huống thực tế
 
 Phòng mua hàng cho hai nhân viên thêm dòng giá 60 vào cùng đơn có hạn mức 100. Các đơn riêng vẫn có thể nhận dòng độc lập.

@@ -8,6 +8,14 @@ Trường private giới hạn việc sửa trạng thái vào các hành độn
 
 Thay đổi giá trị bộ đếm qua phương thức công khai và chứng minh reset một bộ đếm không ảnh hưởng bộ đếm khác.
 
+## Lý thuyết
+
+Đóng gói gồm giấu biểu diễn bên trong và công bố hành vi có chủ đích. Khi `value` là private, caller chỉ đọc qua `value()` và thay đổi qua `increment()` hoặc `reset()`. Lớp có một nơi để giữ quy tắc tăng.
+
+Mỗi instance khởi tạo trường `int` về 0 và giữ biến đếm riêng. `Math.incrementExact` báo ngoại lệ nếu phép tăng tràn kiểu int. Vì biểu thức bên phải được tính trước phép gán, bộ đếm giữ giá trị cũ khi thao tác thất bại.
+
+API này giúp đổi biểu diễn hoặc cách xử lý tràn mà caller vẫn gọi cùng phương thức. Nếu nhiều luồng chia sẻ một bộ đếm, `private` chỉ giới hạn quyền truy cập. Tính nhất quán khi tăng cần cơ chế đồng bộ thích hợp.
+
 ## Tình huống thực tế
 
 Bảng đếm khách có một bộ đếm cho mỗi cửa. Khi đổi ca, nhân viên có thể đặt lại riêng cửa của mình.

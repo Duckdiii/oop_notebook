@@ -8,6 +8,16 @@ super truyền dữ liệu chung cho nơi sở hữu bất biến. Tránh gọi 
 
 Gọi super để dùng chung quy tắc mã nhân viên và kiểm tra cả hai subtype từ chối mã rỗng.
 
+## Lý thuyết
+
+Constructor lớp cha thiết lập trạng thái dùng chung trước phần thân constructor con. Lời gọi `super(id)` chuyển tham số sang nơi kiểm bất biến chung. Khi cha từ chối mã, đối tượng con cũng không được trả ra.
+
+Hai subtype cùng giữ `id` hợp lệ mà không sao chép quy tắc xác thực. Mỗi subtype vẫn có thể kiểm trường riêng sau khi gọi constructor cha. Java không kế thừa constructor như kế thừa phương thức.
+
+Tránh gọi hook có thể override trong constructor cha. Java có thể điều phối xuống lớp con trước khi phần trạng thái của lớp con hoàn tất. Dùng thao tác riêng hoặc final cho logic khởi tạo dùng chung.
+
+Đọc thêm. [Đặc tả Java 17 về lớp](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html)
+
 ## Tình huống thực tế
 
 Hệ thống nhân sự nhập nhân viên chính thức và nhà thầu từ hai nguồn. Hai loại đều phải có mã trước khi xuất báo cáo.

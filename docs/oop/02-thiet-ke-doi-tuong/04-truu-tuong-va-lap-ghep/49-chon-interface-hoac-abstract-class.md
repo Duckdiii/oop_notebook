@@ -8,6 +8,14 @@ Interface diễn tả vai trò có thể xuất hiện ở nhiều phân cấp. 
 
 Dùng interface cho vai trò xuất HTML và đặt phần bọc chung trong lớp cơ sở khi các kiểu có cài đặt phù hợp.
 
+## Lý thuyết
+
+Interface diễn tả một vai trò mà các đối tượng có thể thực hiện. Abstract class có thể chia sẻ constructor, trạng thái và hành vi cài sẵn. Java cho một lớp triển khai nhiều interface nhưng chỉ kế thừa trực tiếp một lớp.
+
+`Exportable` giúp caller gọi `html()` mà không cần biết loại tài sản. `HtmlAsset` giữ khuôn bao HTML chung, còn tài liệu và ảnh cung cấp phần nội dung khác nhau. Hai cơ chế bổ sung nhau khi cả vai trò và cài đặt chung đều có nghĩa.
+
+Việc dùng chung cài đặt có thể đặt trong một collaborator thay cho lớp cha. Cân nhắc khi nhiều đối tượng đã cần những lớp cha khác nhau hoặc khi cách xuất HTML thay đổi độc lập với kiểu tài sản.
+
 ## Tình huống thực tế
 
 Trang quản trị hiển thị tài liệu và ảnh trong cùng khung HTML. Phần hiển thị chỉ cần khả năng xuất, còn mỗi loại xác định nội dung của mình.

@@ -8,6 +8,14 @@ Từ chối sớm khi thiếu dữ liệu bắt buộc. Với hợp đồng phi�
 
 Đọc trường bắt buộc đúng kiểu, chấp nhận trường tùy chọn chưa biết và từ chối hai dạng thiếu hoặc sai kiểu.
 
+## Lý thuyết
+
+Fail fast xác thực các điều kiện cần để dữ liệu dùng được ngay tại biên. Tolerant reader chỉ bỏ qua phần mở rộng mà chính sách tương thích cho phép. Hai ý có thể cùng áp dụng với một DTO.
+
+Bài yêu cầu `id` là chuỗi có nội dung, đồng thời bỏ qua trường chưa biết. Lỗi thiếu hoặc sai kiểu được chặn sớm. Trường thêm mà client cũ không cần không làm thay đổi dữ liệu miền được dựng.
+
+Cần phân biệt thiếu, null và giá trị mặc định nếu giao thức gán nghĩa khác nhau cho chúng. Khi trường mới là bắt buộc hoặc thay đổi ngữ nghĩa cũ, chọn kế hoạch phiên bản hoặc di trú phù hợp.
+
 ## Tình huống thực tế
 
 API hồ sơ bổ sung một trường cho client mới. Client cũ vẫn đọc được ID, còn bản ghi không có ID phải bị chặn.

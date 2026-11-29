@@ -8,6 +8,14 @@ Test miền kiểm hành vi thuần. Contract test kiểm cổng, test tích h�
 
 Phân biệt kiểm thử miền, hợp đồng lưu và luồng qua cổng vào bằng ba kịch bản có kết quả kiểm được.
 
+## Lý thuyết
+
+Kiểm thử miền xác nhận quy tắc bằng đối tượng và dữ liệu thuần. Contract test dùng cùng kịch bản cho các cài đặt của một cổng. Kiểm thử tích hợp xác nhận adapter thật và các cam kết như transaction, ghi có điều kiện hoặc ánh xạ dữ liệu.
+
+Ví dụ kiểm đơn rỗng tại constructor, xung đột phiên bản qua `Orders` và đường tạo đơn qua adapter request. Các lớp kiểm này giúp chỉ ra lỗi thuộc quy tắc, lưu trữ hay xử lý đầu vào.
+
+Kho bộ nhớ có thể kiểm cam kết đã mô phỏng. Nó không chứng minh cách database khóa hoặc rollback. Khi có adapter SQL, chạy test giao dịch trên nó, dùng hai kết nối cho cạnh tranh và giữ một số ít test qua đường người dùng.
+
 ## Tình huống thực tế
 
 Nhóm phát triển cần tìm nhanh lỗi đơn trống, lỗi ghi đè phiên bản và lỗi ánh xạ request để sửa đúng tầng.

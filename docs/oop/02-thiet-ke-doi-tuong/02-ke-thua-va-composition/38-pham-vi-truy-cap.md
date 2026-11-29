@@ -8,6 +8,14 @@ public dành cho hợp đồng công khai. protected tạo điểm phụ thuộc
 
 Chọn private, protected và public cho trạng thái, hành vi hỗ trợ lớp con và hợp đồng với caller.
 
+## Lý thuyết
+
+Mức truy cập xác định ai được phụ thuộc vào từng chi tiết. `private` dành cho trạng thái và trợ giúp nội bộ, `public` là hợp đồng công bố. Trong Java có cả quyền mặc định theo package và `protected` cho cùng package cùng quyền truy cập kế thừa theo quy tắc của Java.
+
+Lớp cha giữ balance riêng, cung cấp `canCover` cho subclass và để `withdraw` là thao tác cập nhật duy nhất. Subclass có thể hỏi xem còn đủ mức dự phòng mà không đổi trực tiếp số dư.
+
+Mỗi phương thức protected trở thành một phần mà subclass có thể phụ thuộc. Chỉ công bố khả năng cần dùng. Nếu hành vi cần chia sẻ cho nhiều loại không thuộc cùng phân cấp, thử tách qua một đối tượng chính sách.
+
 ## Tình huống thực tế
 
 Một tài khoản ưu đãi cần kiểm ngưỡng số dư để xác định quyền lợi, còn lớp cơ sở giữ quyền thực hiện việc rút tiền.

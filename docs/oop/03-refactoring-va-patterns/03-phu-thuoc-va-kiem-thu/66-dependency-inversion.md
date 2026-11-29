@@ -8,6 +8,14 @@ Quy tắc nghiệp vụ định nghĩa cổng theo nhu cầu của nó. Adapter 
 
 Cho nghiệp vụ phụ thuộc cổng thông báo do nó định nghĩa và kiểm phép tính bằng mã không gọi adapter.
 
+## Lý thuyết
+
+Dependency Inversion nói về hướng phụ thuộc giữa chính sách và chi tiết. Logic nghiệp vụ khai báo cổng theo điều nó cần, rồi chi tiết hạ tầng triển khai cổng. Khi đó core không cần nhập kiểu của SDK hoặc database.
+
+`OrderService` gọi `NotificationPort.orderConfirmed(id)`. Adapter bộ nhớ chuyển hành vi thành danh sách đã gửi, adapter thật có thể dịch lời gọi thành request khác. Lắp ghép dependency nằm ngoài core.
+
+Dependency injection là cách đưa triển khai vào, còn Dependency Inversion quyết định hợp đồng thuộc về đâu và mang ngôn ngữ nào. Chỉ thêm interface mang nguyên kiểu dữ liệu của SDK vẫn giữ phụ thuộc từ core vào chi tiết.
+
 ## Tình huống thực tế
 
 Hệ thống thêm nhà cung cấp gửi thông báo mới, trong khi cách tính phí và lúc xác nhận đơn vẫn thuộc ứng dụng.

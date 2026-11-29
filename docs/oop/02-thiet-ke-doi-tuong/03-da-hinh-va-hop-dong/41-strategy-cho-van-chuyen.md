@@ -8,6 +8,14 @@ Chiến lược biểu diễn thuật toán có thể thay tại lúc cấu hìn
 
 Lắp hai ShippingPolicy vào cùng phép báo giá và kiểm được hai mức phí từ cùng khối lượng.
 
+## Lý thuyết
+
+Strategy đóng gói một thuật toán sau hợp đồng thống nhất. Giao thường và giao nhanh cùng nhận khối lượng nhưng tính phí khác nhau. Nơi gọi chọn policy và truyền vào, nên một đối tượng đơn có thể đổi lựa chọn trước khi chốt.
+
+Phương thức báo giá xác thực khối lượng theo đơn vị chung, rồi gọi strategy. Mỗi triển khai biết công thức của mình. Khi mọi policy cùng giữ tiền điều kiện và đơn vị kết quả, chúng có thể thay thế tại chỗ gọi.
+
+Thêm phí giao hỏa tốc chỉ cần thêm strategy và cấu hình cách chọn. Nếu lựa chọn chỉ có một điều kiện nhỏ, một hàm hoặc lambda đã đủ. Tách thêm lớp khi công thức hoặc trạng thái của từng chính sách cần đứng riêng.
+
 ## Tình huống thực tế
 
 Đơn vị vận chuyển có gói giao thường và giao nhanh. Người dùng đổi gói trước khi xác nhận mà không cần tạo lớp đơn hàng mới.

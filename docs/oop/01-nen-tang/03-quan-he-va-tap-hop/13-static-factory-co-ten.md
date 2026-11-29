@@ -8,6 +8,14 @@ fromCelsius và fromFahrenheit làm đơn vị rõ ở chỗ gọi. Cả hai có
 
 Tạo hai factory có tên theo đơn vị và chứng minh 0 °C tương đương 32 °F.
 
+## Lý thuyết
+
+Static factory là phương thức có tên trả về đối tượng. Các tên như `fromCelsius` và `fromFahrenheit` thể hiện đơn vị ở chỗ gọi dù cả hai đều nhận `double`. Phương thức có thể chuẩn hóa đầu vào trước khi tạo giá trị.
+
+Bài chọn Celsius làm đơn vị nội bộ. Fahrenheit được chuyển bằng `(F - 32) * 5 / 9`. Khi hai lối vào cùng trả một biểu diễn, các thao tác đọc và so sánh dùng chung cách diễn giải.
+
+32 °F tương ứng 0 °C và −40 có cùng giá trị ở hai thang. Với giá trị thập phân bất kỳ, lỗi làm tròn có thể làm hai biểu diễn gần nhau nhưng `equals` khác. Dùng độ chính xác nghiệp vụ hoặc ngưỡng riêng khi cần.
+
 ## Tình huống thực tế
 
 Trạm thời tiết nhận dữ liệu Fahrenheit từ một cảm biến và Celsius từ cảm biến khác, rồi đưa vào cùng báo cáo.

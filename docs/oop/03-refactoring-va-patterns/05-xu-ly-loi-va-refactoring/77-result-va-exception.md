@@ -8,6 +8,14 @@ Result có kiểu phù hợp với kết quả nghiệp vụ thường gặp. Ex
 
 Biểu diễn hết chỗ bằng giá trị kết quả và giữ lỗi hạ tầng tách biệt để caller có thể phục hồi đúng.
 
+## Lý thuyết
+
+Result biểu diễn các kết cục dự kiến bằng kiểu mà caller xử lý như luồng bình thường. Exception truyền một lỗi sang nơi có đủ thông tin để xử lý hoặc phục hồi. Ranh giới giữa hai loại phụ thuộc hợp đồng của use case.
+
+Hết vé là kết cục hợp lệ nên trả `SOLD_OUT`. Mất kết nối kho khiến ứng dụng chưa biết còn vé hay không. Truyền lỗi hạ tầng giúp tầng trên chọn thử lại hoặc báo trạng thái chưa xác định.
+
+Có thể dùng enum cho tập kết quả đơn giản, hoặc các kiểu có dữ liệu đi kèm khi cần lý do. Tránh bắt ngoại lệ rộng rồi gán cùng một kết quả nghiệp vụ, vì caller sẽ không biết đã xảy ra sự cố nào.
+
 ## Tình huống thực tế
 
 Màn hình bán vé thông báo đã bán hết khi kho trả 0. Nếu kho mất kết nối, màn hình cần báo thử lại thay vì nói hết vé.

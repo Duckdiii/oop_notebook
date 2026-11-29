@@ -8,6 +8,16 @@ Root quản lý thay đổi các đối tượng con và giữ bất biến củ
 
 Buộc thêm dòng đi qua aggregate root và kiểm thử vượt hạn mức không đổi danh sách hoặc tổng.
 
+## Lý thuyết
+
+Aggregate gom những đối tượng phải tuân cùng một bất biến khi cập nhật. Aggregate root là điểm truy cập và điều phối thay đổi từ bên ngoài. Ở ví dụ, đơn kiểm hạn mức dựa trên tổng tất cả dòng trước khi chấp nhận dòng mới.
+
+Caller thêm dòng qua root. Khi tổng vượt giới hạn, cả danh sách và số tiền giữ nguyên. Bản đọc trả snapshot để caller không thể chỉnh tập hợp bên trong qua tham chiếu đã lấy ra.
+
+Aggregate được chọn theo ranh giới nhất quán, không chỉ theo quan hệ dữ liệu. Gom quá nhiều đối tượng làm thao tác ghi và khóa nặng. Tách quá nhỏ có thể khiến quy tắc cần cập nhật đồng thời khó thực thi.
+
+Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
+
 ## Tình huống thực tế
 
 Hệ thống mua sắm nội bộ đặt hạn mức theo đơn. Nhân viên chỉ được thêm mặt hàng nếu cả đơn vẫn trong hạn.

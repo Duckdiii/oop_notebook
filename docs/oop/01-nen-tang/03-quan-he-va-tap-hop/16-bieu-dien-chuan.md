@@ -8,6 +8,14 @@ Rút gọn phân số và chuẩn hóa dấu khi tạo giúp phép so sánh theo
 
 Chuẩn hóa phân số về dạng rút gọn với mẫu dương và kiểm tra hai biểu diễn tương đương bằng nhau.
 
+## Lý thuyết
+
+Biểu diễn chuẩn là một dạng duy nhất được chọn cho mỗi giá trị. Phân số được rút gọn bằng ước chung lớn nhất và chuyển dấu về tử để mẫu luôn dương. Mẫu 0 bị loại trước khi chia.
+
+Nhờ chuẩn hóa tại constructor, bình đẳng theo cả tử và mẫu của record cũng là bình đẳng theo giá trị phân số trong ví dụ. Dùng `BigInteger` tránh các giới hạn khi lấy trị tuyệt đối hoặc chia trên biên của kiểu nguyên nhỏ.
+
+2/4 trở thành 1/2, 2/−4 trở thành −1/2 và 0/5 thành 0/1. Chuẩn hóa đầu vào một lần giúp phép so và làm khóa nhất quán, đổi lại mỗi lần tạo có chi phí tính ước chung.
+
 ## Tình huống thực tế
 
 Công cụ lập công thức lưu 1/2 khẩu phần và 2/4 khẩu phần dưới cùng một giá trị để so công thức.

@@ -8,6 +8,16 @@ Constructor thiết lập bất biến, tức điều kiện mỗi đối tượ
 
 Viết constructor chỉ tạo hồ sơ có mã hợp lệ và điểm từ 0 đến 10, kể cả hai đầu mút.
 
+## Lý thuyết
+
+Bất biến của lớp là điều kiện mọi đối tượng hợp lệ phải giữ sau khi tạo và sau mỗi thao tác công khai. Với hồ sơ điểm, mã cần có nội dung và miền giá trị điểm là đoạn đóng từ 0 đến 10.
+
+Constructor là điểm thiết lập trạng thái đầu tiên. Compact constructor của record kiểm tra các tham số trước khi Java gán chúng cho các thành phần. Nếu ném ngoại lệ, lời gọi tạo đối tượng không trả về một hồ sơ để caller sử dụng.
+
+Với điều kiện `score < 0 || score > 10`, hai đầu mút 0 và 10 đều hợp lệ. `isBlank()` loại cả chuỗi chỉ có khoảng trắng. Nếu kiểu về sau cho sửa điểm, thao tác sửa cũng phải giữ miền giá trị đã chọn.
+
+Đọc thêm. [Đặc tả Java 17 về lớp](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html)
+
 ## Tình huống thực tế
 
 Ứng dụng nhập điểm từ bảng tính cần chặn dòng sai ngay trước khi tạo hồ sơ và lưu vào sổ điểm.

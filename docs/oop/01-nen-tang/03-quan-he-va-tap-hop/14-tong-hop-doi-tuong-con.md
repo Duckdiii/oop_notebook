@@ -8,6 +8,14 @@ Hóa đơn tính trên dòng hàng. Kiểm tra số lượng và đơn vị ti�
 
 Cho từng dòng tính thành tiền rồi tổng hợp thành tổng hóa đơn, đồng thời từ chối số lượng sai.
 
+## Lý thuyết
+
+Một hóa đơn chứa các dòng hàng. Mỗi dòng biết số lượng và đơn giá nên tự tính thành tiền. Hóa đơn lấy tổng của dòng thay vì lặp lại công thức chi tiết ở tầng tổng hợp.
+
+Bản sao danh sách tạo ranh giới cho các dòng của hóa đơn. Tổng rỗng có giá trị trung hòa 0 trong phép cộng. Hai phép `Math.multiplyExact` và `Math.addExact` bắt tràn tại cả mức dòng lẫn tổng.
+
+Dòng 3 × 10 và dòng 2 × 20 cho tổng 70. Trong ví dụ các khoản dùng cùng một đơn vị ngầm định. Khi chấp nhận nhiều loại tiền, cần biểu diễn rõ đơn vị ở từng khoản và kiểm tương thích trước khi cộng.
+
 ## Tình huống thực tế
 
 Hóa đơn bán lẻ gồm nhiều SKU với đơn giá khác nhau. Tổng in trên hóa đơn phải khớp tổng các dòng chi tiết.

@@ -8,6 +8,14 @@ Comparable đặt thứ tự mặc định. Comparator diễn tả thứ tự th
 
 Phân biệt sắp xếp mặc định với sắp xếp theo điểm và kiểm hai đầu mút của kiểu int.
 
+## Lý thuyết
+
+`Comparable` công bố thứ tự tự nhiên của kiểu. `Comparator` công bố một thứ tự dùng cho use case cụ thể. Bài so mặc định theo mã rồi điểm, còn bảng điểm dùng điểm trước rồi mã làm tiêu chí phụ.
+
+Các phương thức so trả dấu âm, 0 hoặc dấu dương. Dùng `Integer.compare` hoặc `comparingInt` tránh tràn số khi so hai biên cực trị. Phép so nên bắc cầu, và tiêu chí phụ giúp kết quả ổn định khi hòa.
+
+Khi dùng `TreeSet` hay `TreeMap`, kết quả so 0 có thể khiến hai giá trị được xem là cùng khóa dù `equals` khác nhau. Công bố quan hệ giữa thứ tự tự nhiên và equals, đặc biệt khi kiểu dùng trong tập sắp xếp.
+
 ## Tình huống thực tế
 
 Danh bạ hiển thị mặc định theo mã, còn bảng điểm sắp theo kết quả rồi theo mã khi hòa.

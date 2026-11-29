@@ -8,6 +8,14 @@
 
 Dùng fixture cũ và mới để xác nhận trường tùy chọn mới vẫn giữ mặc định cho client hiện có.
 
+## Lý thuyết
+
+Tương thích hợp đồng bao gồm định dạng, mặc định và hành vi quan sát được. Client cũ vẫn cần nhận phản hồi theo ý nghĩa đã thỏa thuận khi gửi dữ liệu hợp lệ trước đây. Biên dịch thành công chưa đủ để kiểm điều đó.
+
+Bài thêm tùy chọn `label`. Khi khóa chưa được gửi, mặc định vẫn là `Order`. Khi caller gửi `Invoice`, kết quả thay đổi có chủ đích. Fixture cho hai đường này giữ rõ hành vi cũ và nơi hành vi mới bắt đầu.
+
+Thay kiểu, đổi giá trị mặc định hoặc đổi ý nghĩa null có thể là thay đổi phá vỡ. Ghi lại hợp đồng và dùng test chạy với mẫu request thật đã hỗ trợ trước khi quyết định kế hoạch chuyển đổi.
+
 ## Tình huống thực tế
 
 API xuất đơn thêm nhãn tùy chọn cho client mới. Client in hóa đơn cũ vẫn cần cùng nội dung khi không gửi nhãn.

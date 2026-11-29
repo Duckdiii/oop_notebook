@@ -8,6 +8,14 @@ Map khóa tới handler giúp nơi chọn hành vi không biết toàn bộ cài
 
 Đăng ký handler theo khóa, chọn handler theo yêu cầu và phát hiện khóa trùng, khóa không tồn tại.
 
+## Lý thuyết
+
+Handler registry chọn cách xử lý theo khóa, ví dụ mã định dạng báo cáo. Mỗi handler cung cấp một hành vi chung và một mã đăng ký. Caller chỉ cần biết hợp đồng gọi handler với dữ liệu nào.
+
+Ở bước lắp ghép, `putIfAbsent` phát hiện hai handler khai cùng mã. Sau đó map chỉ đọc làm cấu hình ổn định trong lúc xử lý. Khi khóa lạ, báo lỗi rõ hoặc dùng fallback đã được quy định.
+
+Registry hữu ích khi danh sách triển khai được lắp từ cấu hình hoặc module. Với tập nhỏ, cố định và kiểm tra được bằng enum, một switch đủ rõ. Tránh tạo mặc định âm thầm nếu mã lạ cần được quan sát.
+
 ## Tình huống thực tế
 
 Trang quản trị cho phép xuất báo cáo với các định dạng đăng ký qua cấu hình triển khai.

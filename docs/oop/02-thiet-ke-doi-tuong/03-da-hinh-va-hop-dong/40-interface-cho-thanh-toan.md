@@ -8,6 +8,14 @@ Checkout nhận hợp đồng thanh toán. Triển khai cụ thể ánh xạ k�
 
 Gọi thanh toán qua PaymentGateway và kiểm cả trạng thái chấp nhận lẫn từ chối với hai cài đặt.
 
+## Lý thuyết
+
+Interface thanh toán mô tả những gì checkout cần biết, chẳng hạn số tiền và kết quả nghiệp vụ. Checkout dùng cổng còn adapter chịu trách nhiệm biến đổi dữ liệu từ nhà cung cấp. Nơi lắp ghép quyết định cài đặt thật hay giả.
+
+Trong ví dụ, gateway trả `ACCEPTED` hoặc `DECLINED` và caller không cần đọc mã SDK. Khi mở rộng hệ thật, phân biệt từ chối nghiệp vụ với timeout hoặc kết quả chưa rõ, vì cách phản hồi và thử lại khác nhau.
+
+Có thể test cùng checkout với gateway luôn từ chối hoặc cổng chấp nhận một số tiền. Kiểm thử adapter thật cần kiểm việc ánh xạ và tương thích nhà cung cấp riêng, ngoài test hợp đồng ở lõi.
+
 ## Tình huống thực tế
 
 Cửa hàng đổi nhà cung cấp thanh toán cho một thị trường, nhưng màn hình checkout vẫn xử lý cùng hai kết quả nghiệp vụ.

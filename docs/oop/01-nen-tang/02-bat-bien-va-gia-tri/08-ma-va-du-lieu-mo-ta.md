@@ -8,6 +8,14 @@ Các bản sao của cùng một đầu sách có thể cùng nhan đề nhưng 
 
 Phân biệt mã đầu sách, mã bản sao và trạng thái mượn của từng bản vật lý.
 
+## Lý thuyết
+
+Định danh trả lời câu hỏi đang nói về thực thể nào. Mã đầu sách xác định một đầu sách trong danh mục, còn mã bản sao xác định một bản vật lý. Một đầu sách có thể có nhiều bản sao cùng nhan đề.
+
+Trạng thái mượn thuộc về bản sao vì thao tác quét diễn ra trên một quyển cụ thể. Đưa `borrowed` lên đầu sách làm việc mượn một quyển khóa mọi bản cùng đầu sách. Quy tắc mượn lặp được kiểm trên từng bản.
+
+Nếu có hai bản COPY-A và COPY-B cùng mã BOOK-1, sau khi mượn A, B vẫn sẵn sàng. Trong kho dữ liệu, khóa duy nhất của bản sao có thể kết hợp với khóa tham chiếu đầu sách để giữ quan hệ một–nhiều.
+
 ## Tình huống thực tế
 
 Thư viện có ba bản của một nhan đề. Khi quét mã vạch một bản, hai bản kia vẫn xuất hiện ở danh sách sẵn sàng.

@@ -8,6 +8,14 @@ Mỗi quy tắc có thể trả lỗi có mã, rồi lớp điều phối kết 
 
 Viết nhiều Rule độc lập và xác nhận kết quả lỗi giữ thứ tự đăng ký đã công bố.
 
+## Lý thuyết
+
+Đa hình có thể tổ chức kiểm tra dữ liệu theo từng `Rule`. Mỗi rule chấp nhận cùng kiểu đầu vào và trả một vi phạm có thể vắng mặt. Bộ điều phối duyệt các rule thay vì nhúng tất cả điều kiện vào một phương thức.
+
+Bài dùng danh sách có thứ tự và gom các vi phạm. Chế độ gom hết giúp caller sửa nhiều lỗi trong một lượt. Chế độ dừng ở lỗi đầu có thể phù hợp khi rule sau phụ thuộc dữ liệu đã qua bước kiểm trước.
+
+Giữ rule thuần để chạy riêng và tránh việc thứ tự vô tình thay đổi dữ liệu. Quy tắc có phụ thuộc cần ghi rõ tiền điều kiện hoặc gom thành một bước. Mã lỗi ổn định giúp caller ánh xạ sang thông báo theo ngôn ngữ.
+
 ## Tình huống thực tế
 
 Biểu mẫu nhập đơn có thể báo cùng lúc lỗi đơn trống và lỗi dòng dữ liệu để nhân viên sửa một lượt.

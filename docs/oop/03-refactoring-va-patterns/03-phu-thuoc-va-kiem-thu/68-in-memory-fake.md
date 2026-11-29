@@ -8,6 +8,14 @@ Fake thực thi một phiên bản nhỏ của hợp đồng, giúp test hành v
 
 Chạy cùng kịch bản tạo, đọc, cập nhật và chống ghi trùng trên fake bộ nhớ và adapter tệp.
 
+## Lý thuyết
+
+Fake là bản cài đặt chạy được của hợp đồng với cách lưu đơn giản. Mục tiêu là tái hiện những hành vi caller dựa vào, như tạo trùng bị từ chối, cập nhật bản ghi thiếu trả false và tìm mã lạ trả rỗng.
+
+Dùng cùng contract test cho map và adapter tệp. Nếu fake dùng `put` cho cả create lẫn update, nó có thể che khác biệt với cách lưu thật. Thử tạo trùng và đọc lại bắt được sai khác này.
+
+Bài kiểm cả reopen tệp để chứng minh lưu thành công qua một instance mới. Adapter tệp minh họa một writer và dữ liệu nhỏ. Các đảm bảo ghi nguyên tử, nhiều tiến trình và giao dịch cần test với adapter production.
+
 ## Tình huống thực tế
 
 Đội dự án muốn test nghiệp vụ nhanh bằng bộ nhớ và có một phép thử hợp đồng chứng minh cách lưu thật xử lý cùng quy tắc tạo mới.

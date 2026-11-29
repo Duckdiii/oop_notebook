@@ -8,6 +8,14 @@ final cố định tham chiếu. Giá trị thực sự bất biến còn cần 
 
 Dùng withAddress tạo bản mới, giữ các trường còn lại và kiểm hai snapshot không bị thay đổi từ bên ngoài.
 
+## Lý thuyết
+
+With-method mô tả cập nhật bất biến. Phương thức trả một đối tượng mới với trường được thay, còn đối tượng cũ vẫn biểu diễn snapshot trước đó. Các trường không đổi có thể dùng chung nếu kiểu dữ liệu của chúng bất biến.
+
+`withAddress` dựng `Shipment` mới, và constructor chụp cấu trúc danh sách. `final` khóa tham chiếu, còn `List.copyOf` ngăn thêm hoặc xóa phần tử trên snapshot. Các phần tử con mutable vẫn cần thiết kế riêng.
+
+Hai bản shipment có thể giữ cùng dữ liệu mặt hàng vì phần tử là String. Nếu danh sách rất lớn và thường xuyên thay đổi, cân nhắc chi phí sao và kiểu dữ liệu phù hợp, nhưng vẫn phải giữ nghĩa snapshot của API.
+
 ## Tình huống thực tế
 
 Kho tạo phương án giao sang địa chỉ khác để báo phí, trong khi vẫn cần xem cấu hình giao hiện tại.

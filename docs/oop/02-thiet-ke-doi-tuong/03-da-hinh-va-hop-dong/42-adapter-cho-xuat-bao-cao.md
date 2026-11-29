@@ -8,6 +8,14 @@ Bên gọi làm việc với một giao diện xuất. Mỗi định dạng tự
 
 Xuất một ô theo hai adapter và xác nhận quy tắc escape CSV cùng phép giải mã của định dạng thứ hai.
 
+## Lý thuyết
+
+Adapter chuyển một giao diện hoặc biểu diễn đã có sang hợp đồng caller cần. `Exporter` nhận một chuỗi, còn adapter CSV chịu trách nhiệm theo quy tắc của ô CSV và adapter thứ hai mã hóa byte theo định dạng riêng.
+
+Bài CSV bọc cả ô trong ngoặc kép và nhân đôi mọi dấu ngoặc kép bên trong. Dấu phẩy và xuống dòng trong ô có thể được giữ khi đã quote đúng. Base64 đổi byte UTF-8 thành ký tự ASCII để có thể giải ngược.
+
+Một bộ xuất bảng hoàn chỉnh còn phải thống nhất về nhiều ô, thứ tự cột và mã hóa tệp. So fixture chứa dấu phẩy, dấu ngoặc và xuống dòng giúp phân biệt lỗi escape với lỗi chuyển đổi byte.
+
 ## Tình huống thực tế
 
 Công cụ xuất danh mục cần xử lý mô tả chứa dấu phẩy, ngoặc kép và xuống dòng trước khi gửi cho hệ thống khác.

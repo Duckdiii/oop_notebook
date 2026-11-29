@@ -8,6 +8,14 @@ Ghép các quyết định dựa trên yêu cầu vận hành. Outbox, khóa phi
 
 Ghép idempotency, phiên bản và outbox, rồi kiểm ba đường lỗi gồm yêu cầu lệch payload, ghi cũ và lỗi chuẩn bị outbox.
 
+## Lý thuyết
+
+Hệ thống đặt hàng có nhiều ranh giới cần thiết kế riêng. Idempotency bảo vệ việc gửi lại ý định, optimistic concurrency bảo vệ thay đổi từ snapshot cũ, còn outbox giữ trạng thái đã ghi nhất quán với việc dự kiến phát sự kiện.
+
+Trong ví dụ, cùng khóa cùng payload trả snapshot ban đầu. Xác nhận kiểm trạng thái và phiên bản trước khi tạo trạng thái mới. Nếu mô phỏng lỗi trước khi ghi outbox, cả đơn và danh sách sự kiện vẫn ở bản trước.
+
+Với production, đặt lịch sử khóa, thay đổi đơn và outbox vào các transaction phù hợp với từng lệnh. Kiểm riêng gửi lặp, ghi cạnh tranh, rollback và khởi động lại. CQRS, event sourcing hoặc saga nên được chọn khi yêu cầu đọc, truy vết hoặc phối hợp nhiều ranh giới cho thấy cần thiết.
+
 ## Tình huống thực tế
 
 Lúc cao điểm, kết nối chập chờn làm khách gửi lại yêu cầu và hai tiến trình cùng xác nhận. Đơn cần được tạo một lần và sự kiện phải khớp với trạng thái đã lưu.

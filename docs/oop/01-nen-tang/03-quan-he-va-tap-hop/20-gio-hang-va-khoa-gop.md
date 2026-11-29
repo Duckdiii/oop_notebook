@@ -8,6 +8,14 @@ SKU có thể làm khóa gộp dòng. Cùng SKU khác giá cần quy tắc rõ �
 
 Gộp số lượng cho SKU cùng giá và kiểm tra trường hợp cùng SKU nhưng giá khác bị từ chối.
 
+## Lý thuyết
+
+Khóa gộp quyết định hai lần thêm có đại diện cùng một dòng giỏ hay không. SKU nhận diện sản phẩm, còn đơn giá có thể thay đổi giữa các lần thêm. Mô hình cần quy định hai giá khác nhau có cùng dòng được không.
+
+Ví dụ giữ một dòng mỗi SKU và chỉ gộp nếu giá giống. Hàm hợp nhất tính số lượng mới bằng `Math.addExact` và tạo `Line` mới. Nếu quy tắc giá thất bại, map giữ mapping cũ.
+
+Thêm 2 rồi 3 món cùng giá tạo số lượng 5. Thêm một món với cùng SKU nhưng giá mới bị từ chối. Một hệ thống khác có thể dùng khóa gồm cả SKU và giá để giữ hai dòng tách biệt.
+
 ## Tình huống thực tế
 
 Khách thêm sản phẩm vào giỏ trước và sau khi giá thay đổi. Cửa hàng cần chọn rõ cách xử lý thay vì tự gộp hai giá.

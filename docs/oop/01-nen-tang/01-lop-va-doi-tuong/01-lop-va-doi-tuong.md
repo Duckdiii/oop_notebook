@@ -8,6 +8,16 @@ Lớp định nghĩa dữ liệu và hành vi. Hai đối tượng hình chữ n
 
 Tạo hai instance từ cùng một lớp, gọi area() và giải thích vì sao mỗi instance cho kết quả riêng.
 
+## Lý thuyết
+
+Lớp là khai báo một kiểu. Nó mô tả thành phần dữ liệu (field) và các thao tác (method) có thể gọi trên đối tượng của kiểu đó. Mỗi đối tượng có trạng thái riêng, trong khi các instance dùng chung phần định nghĩa method.
+
+Biến kiểu tham chiếu giữ một tham chiếu đến đối tượng. Gán `Rectangle b = a` cho hai biến trỏ cùng một đối tượng, còn hai biểu thức `new Rectangle(...)` tạo hai đối tượng độc lập. Field đánh dấu `static` thuộc về lớp nên dùng chung giữa các instance.
+
+Khi gọi `a.area()`, phép tính lấy hai cạnh từ đối tượng `a`. Trong bài này `Rectangle` là record, một dạng lớp phù hợp để biểu diễn hai kích thước cố định. Giá trị như kích thước nên được lưu trên instance. Một hằng số dùng chung mới phù hợp với `static`.
+
+Đọc thêm. [Đặc tả Java 17 về lớp](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html)
+
 ## Tình huống thực tế
 
 Công cụ báo giá cắt kính tạo một hình chữ nhật cho từng tấm để tính diện tích theo số đo của tấm đó.

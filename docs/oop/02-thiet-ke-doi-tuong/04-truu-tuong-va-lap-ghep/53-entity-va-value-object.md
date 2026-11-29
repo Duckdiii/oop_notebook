@@ -8,6 +8,16 @@
 
 So sánh hai snapshot đơn theo mã định danh và so sánh hai địa chỉ theo thành phần giá trị.
 
+## Lý thuyết
+
+Entity có định danh tồn tại qua thay đổi trạng thái. Hai snapshot khác nhau của cùng mã đơn là hai bản quan sát của một entity. Value object biểu diễn dữ liệu theo nội dung, chẳng hạn địa chỉ được so theo những thành phần đã định nghĩa.
+
+Trong bài, `sameOrderAs` so riêng mã, còn `equals` của record snapshot so toàn bộ thành phần, kể cả trạng thái. Làm rõ hai phép so giúp test chọn đúng câu hỏi đang hỏi về danh tính hay dữ liệu.
+
+Một kiểu dữ liệu có thể đóng vai trò khác ở ngữ cảnh khác. Địa chỉ trên đơn có thể là giá trị, trong khi một địa điểm nhận hàng cần theo dõi lịch sử bằng mã. Định danh dựa trên vòng đời miền.
+
+Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
+
 ## Tình huống thực tế
 
 Lịch sử chăm sóc khách hàng ghi đơn ở nhiều trạng thái nhưng vẫn gom theo cùng mã. Địa chỉ gửi hàng thì có thể so theo nội dung.

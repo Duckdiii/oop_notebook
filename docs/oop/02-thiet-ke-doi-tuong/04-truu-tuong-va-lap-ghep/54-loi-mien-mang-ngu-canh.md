@@ -8,6 +8,14 @@ Mã lỗi và dữ liệu có cấu trúc giúp tầng ngoài dịch thông báo
 
 Trả lỗi có mã ổn định và mã đơn kèm theo, rồi kiểm tra lệnh lỗi không làm thay đổi số dòng.
 
+## Lý thuyết
+
+Lỗi miền diễn tả quy tắc nghiệp vụ bị vi phạm. Một mã ổn định cùng dữ liệu như mã đơn giúp các tầng ngoài chuyển lỗi sang HTTP, thông báo hoặc log phù hợp mà vẫn nhận diện được cùng nguyên nhân.
+
+Ở ví dụ, thêm dòng sau xác nhận ném `OrderError` trước khi tăng số dòng. Caller có thể kiểm `code` và `orderId`. Kết quả và trạng thái cũ đều là phần của hợp đồng lỗi cần được kiểm.
+
+Tách lỗi miền dự kiến với ngoại lệ kỹ thuật như kho tạm mất kết nối. Khi thiết kế lỗi, chỉ mang dữ liệu cần xử lý và xác định nơi quyết định thông báo. Không dùng nguyên văn message như một khóa giao thức.
+
 ## Tình huống thực tế
 
 Ứng dụng quản trị cần chuyển lỗi đơn đã xác nhận thành thông báo đúng ngôn ngữ, đồng thời ghi mã đơn cho nhóm hỗ trợ.

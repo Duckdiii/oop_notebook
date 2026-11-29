@@ -8,6 +8,16 @@ Một adapter dịch mã và nghĩa của hệ thống ngoài thành ngôn ngữ
 
 Ánh xạ hai trạng thái hãng giao sang kiểu nội bộ và trả lỗi có nhà cung cấp, mã gốc khi gặp giá trị lạ.
 
+## Lý thuyết
+
+Anti-corruption Layer bảo vệ mô hình nội bộ khỏi việc phải sử dụng trực tiếp các kiểu và khái niệm của hệ thống khác. Nó có thể gồm mapper, adapter hoặc dịch vụ nhỏ, tùy độ phức tạp của việc dịch.
+
+Ví dụ dịch mã của hãng giao sang `ShippingStatus`. Mã chưa biết trả `UnknownCode` có tên nhà cung cấp và mã gốc. Nhờ vậy, miền giữ tập trạng thái có nghĩa, còn nhóm tích hợp có đủ dữ liệu để chẩn đoán.
+
+Dịch đúng có thể cần tập hợp nhiều trường hoặc xử lý cả lỗi, giờ và đơn vị. Đặt test hợp đồng tại biên với các ví dụ đã biết và phiên bản mới. Quy định rõ mã lạ bị từ chối, chờ xử lý hay ánh xạ thành trạng thái riêng.
+
+Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
+
 ## Tình huống thực tế
 
 Một hãng vận chuyển dùng DROP_OK cho giao thành công, trong khi hệ thống đơn hàng dùng DELIVERED. Hãng có thể bổ sung mã mới.

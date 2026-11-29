@@ -8,6 +8,14 @@ Kho bảo vệ số lượng qua các hành động nhập và xuất. Một set
 
 Kiểm thử thao tác nhập và xuất kho, bao gồm việc xuất quá tồn giữ nguyên số lượng.
 
+## Lý thuyết
+
+Một setter gán trạng thái mới trực tiếp. Một hành động nghiệp vụ mô tả lý do thay đổi cùng tiền điều kiện, ví dụ xuất kho yêu cầu số lượng dương và tồn đủ. Hai đường thay đổi có thể chia sẻ bất biến mà vẫn có quy tắc riêng.
+
+`receive` cộng lượng nhập sau khi xác thực. `dispatch` kiểm đủ hàng trước khi trừ. Đưa logic vào đối tượng sở hữu tồn kho giúp mọi caller gặp cùng quy tắc, kể cả caller không đi qua giao diện nhập liệu.
+
+Giá trị tồn 5 và lệnh xuất 6 cho thấy trường hợp lỗi giữ nguyên trạng thái. Trong kho thật nhiều luồng, đối tượng trong Java chỉ bảo vệ được phạm vi nó kiểm soát. Cần thêm cơ chế ghi có điều kiện hoặc khóa tại kho dùng chung.
+
 ## Tình huống thực tế
 
 Nhân viên kho quét nhập tám sản phẩm và lấy ba sản phẩm để soạn đơn. Một yêu cầu lấy sáu chiếc phải bị từ chối khi chỉ còn năm.

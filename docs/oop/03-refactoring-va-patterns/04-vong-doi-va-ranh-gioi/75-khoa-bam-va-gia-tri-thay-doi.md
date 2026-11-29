@@ -8,6 +8,14 @@ Thay đổi trường dùng cho hashCode khi object đã ở trong HashMap có t
 
 Tái hiện lookup thất bại sau khi khóa băm đổi, rồi chứng minh đọc và xóa bằng khóa bất biến hoạt động.
 
+## Lý thuyết
+
+HashMap định vị một entry bằng mã băm tại lúc chèn. Khi cùng object đổi trường ảnh hưởng tới hashCode hoặc equals, phép tra sau đó có thể tìm vùng khác hoặc so ra khác. Entry cũ vẫn tồn tại cho đến khi được dọn bằng cách phù hợp.
+
+Bài đổi id của khóa từ 1 sang 2 sau khi chèn. `size()` vẫn là 1 nhưng `get` thất bại. Key dạng record có thành phần bất biến cho phép tái tạo cùng giá trị và đọc hoặc xóa đúng entry.
+
+Một khóa có thể tham chiếu dữ liệu mutable miễn những dữ liệu đó không tham gia phép so. Khi định danh thực sự phải đổi, di chuyển giá trị bằng khóa cũ và khóa mới như một thao tác có kiểm soát.
+
 ## Tình huống thực tế
 
 Cache gắn nhãn khách theo mã. Nếu sửa mã trên object đã làm khóa, bản ghi cũ vẫn nằm trong cache nhưng khó tìm lại.

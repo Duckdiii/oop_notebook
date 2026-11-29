@@ -8,6 +8,14 @@ Kiểm tra số tiền và hạn mức trước khi cập nhật đảm bảo l�
 
 Kiểm tra số tiền và số dư trước khi ghi, rồi chứng minh giao dịch bị từ chối giữ nguyên số dư.
 
+## Lý thuyết
+
+Số dư không âm là bất biến. Nạp và rút là các hành động miền với tiền dương. Rút còn có tiền điều kiện số tiền không vượt số dư. Bên ngoài có thể hiểu ý nghĩa của thay đổi qua tên thao tác.
+
+Thực hiện kiểm tra trước rồi mới cập nhật. Khi rút thất bại, số dư cũ vẫn hợp lệ. Khi nạp, `Math.addExact` báo tràn kiểu `long` trước khi ghi thay vì âm thầm quấn sang một giá trị khác.
+
+Sau nạp 100 và rút 40, số dư 60. Yêu cầu rút tiếp 70 bị chặn trước phép trừ. Chuỗi kiểm rồi ghi ở đây minh họa một lần gọi tuần tự. Nếu nhiều tiến trình cùng ghi số dư, cần đặt kiểm tra và ghi trong ranh giới nhất quán của kho.
+
 ## Tình huống thực tế
 
 Ví trả trước chỉ thực hiện thanh toán nếu số dư đủ cho khoản chi, kể cả khi khách gửi một số tiền âm do nhập sai.

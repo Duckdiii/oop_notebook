@@ -8,6 +8,16 @@ Tên hành động, trạng thái và báo cáo phải mang cùng nghĩa giữa 
 
 Diễn đạt tiêu chí doanh thu bằng tên trạng thái và kiểm tổng với đơn đã đặt, đã thanh toán, đã giao và đã hủy.
 
+## Lý thuyết
+
+Ubiquitous Language là ngôn ngữ nghiệp vụ dùng nhất quán trong trao đổi, mô hình, mã nguồn và test bên trong một bounded context. Một thuật ngữ như doanh thu được xác định theo chính sách của báo cáo đang xét.
+
+Ví dụ `countsAsRevenue` diễn tả tiêu chí gồm đã thanh toán và đã giao. Thứ tự khai báo trạng thái không chứa ý nghĩa kế toán. Đặt tiêu chí thành tên giúp nghiệp vụ và kỹ thuật cùng rà đúng tập trạng thái được tính.
+
+Hai báo cáo có thể hợp lệ khi dùng hai định nghĩa khác nhau, ví dụ tiền đã thu và doanh thu ghi nhận theo kỳ. Khi đó đặt tên riêng cho mỗi phép tính, dùng các ví dụ có đơn hủy hoặc được hoàn tiền để xác nhận phạm vi.
+
+Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
+
 ## Tình huống thực tế
 
 Kế toán và nhóm phát triển thống nhất báo cáo này chỉ cộng đơn đã thanh toán hoặc đã giao. Một đơn bị hủy phải bị loại dù có giá trị cao.

@@ -8,6 +8,14 @@ Các lời gọi bắt buộc theo thứ tự nên được làm rõ trong API. 
 
 Tạo Formatter đủ cấu hình ngay trong constructor và xác nhận dùng được mà không gọi init trước.
 
+## Lý thuyết
+
+Temporal coupling xuất hiện khi một thao tác chỉ hợp lệ sau một bước khác mà API chưa thể hiện rõ. Constructor rỗng rồi bắt buộc gọi init tạo trạng thái trung gian mà caller có thể dùng nhầm.
+
+`Formatter` nhận tiền tố khi tạo và từ chối giá trị thiếu. Vì trạng thái hợp lệ được thiết lập trước khi constructor trả về, caller có thể format ngay. Cách này biến phụ thuộc theo thời gian thành tham số rõ ràng.
+
+Một quy trình có giai đoạn tự nhiên, như đơn nháp rồi xác nhận, vẫn cần thứ tự. Khi đó mô hình trạng thái hoặc các kiểu riêng có thể diễn tả bước nào hợp lệ, thay vì yêu cầu caller nhớ thứ tự qua tài liệu.
+
 ## Tình huống thực tế
 
 Một dịch vụ định dạng mã hóa đơn được tạo khi khởi động. Caller phải dùng ngay được dù các bước dựng phụ thuộc thay đổi thứ tự.

@@ -8,6 +8,16 @@ Hai đối tượng bằng nhau phải có cùng hash code. Tập hợp băm dù
 
 Cài equals và hashCode từ cùng mã sản phẩm, rồi tra map bằng một instance tương đương.
 
+## Lý thuyết
+
+`equals` và `hashCode` cùng xác định cách đối tượng hoạt động trong tập hợp băm. `equals` cần phản xạ, đối xứng, bắc cầu và nhất quán khi dữ liệu dùng để so không đổi. Hai object bằng nhau phải có cùng hash code.
+
+Map dùng hash để tìm vùng chứa khóa rồi so `equals` với các ứng viên. Vì bản ghi tồn kho tra theo SKU, cả hai hàm của `ProductKey` cùng đọc SKU. Mã băm trùng của hai SKU khác nhau được giải quyết bằng phép so bằng nhau.
+
+Để trường tham gia hai hàm bất biến khi dùng làm khóa. Thử ghi bằng một instance và đọc bằng instance khác cùng SKU sẽ bắt lỗi mà test chỉ dùng lại đúng tham chiếu có thể bỏ sót.
+
+Đọc thêm. [Hợp đồng Object trong Java 17](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html)
+
 ## Tình huống thực tế
 
 Dữ liệu tồn kho ghép SKU từ hai lô nhập riêng nhưng vẫn cần truy cập một bản ghi tồn kho duy nhất cho mỗi mã.

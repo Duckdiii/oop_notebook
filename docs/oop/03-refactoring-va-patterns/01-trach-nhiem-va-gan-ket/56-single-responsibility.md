@@ -8,6 +8,14 @@ Xác định ai yêu cầu thay đổi và dữ liệu nào đổi cùng nhau. T
 
 Chạy cùng kiểm thử tổng tiền trước và sau khi tách định dạng hóa đơn, rồi đổi nhãn mà không ảnh hưởng phép tính.
 
+## Lý thuyết
+
+Single Responsibility Principle xét lý do thay đổi, thường xuất phát từ nhóm nghiệp vụ khác nhau. Tổng tiền thay đổi khi cách định giá hoặc thuế đổi. Cách trình bày thay đổi theo nhu cầu giao diện hoặc định dạng xuất.
+
+Đặt phép tính trong `Invoice` và chuyển việc tạo chuỗi sang hàm render. Phần trình bày lấy tổng qua API của hóa đơn. Nhờ vậy, đổi nhãn không ảnh hưởng công thức, còn sửa công thức có thể được kiểm với dữ liệu dòng hàng.
+
+Dùng test cũ làm tiêu chuẩn trước khi tách. Tránh đếm số phương thức để quyết định trách nhiệm, vì nhiều phương thức có thể cùng bảo vệ một bất biến. Tách khi hai nhóm thay đổi có thể tiến hóa độc lập.
+
 ## Tình huống thực tế
 
 Bộ phận kế toán đổi quy tắc thuế, còn nhóm giao diện đổi câu hiển thị trên hóa đơn. Hai thay đổi cần được triển khai độc lập.

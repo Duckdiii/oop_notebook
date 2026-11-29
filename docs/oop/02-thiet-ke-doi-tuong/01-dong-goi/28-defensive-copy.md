@@ -8,6 +8,16 @@ List.copyOf tạo snapshot cấu trúc. Phần tử mutable vẫn có thể ph�
 
 Sao chép danh sách khi tạo roster và kiểm tra việc thay phần tử trong dữ liệu nguồn không làm đổi roster.
 
+## Lý thuyết
+
+Defensive copy tách dữ liệu người gọi đang sở hữu khỏi trạng thái lớp cần bảo vệ. Sao ở đầu vào chặn các thay đổi tiếp theo trên danh sách gốc. Trả bản chỉ đọc hoặc bản sao ở đầu ra chặn caller ghi trực tiếp.
+
+`List.copyOf` chỉ sao cấu trúc. Ví dụ dùng `Member` dạng record chứa `String`, nên cả phần tử cũng bất biến. Nếu mỗi phần tử có trường sửa được, hai danh sách vẫn có thể nhìn thấy cùng thay đổi qua cùng tham chiếu.
+
+Với roster cần giữ đúng danh sách khi chốt, hãy kiểm cả thao tác thay phần tử ở nguồn và sửa danh sách trả ra. Nếu số lượng phần tử lớn, cân nhắc chụp ở đúng ranh giới thay vì sao lại mỗi lần đọc.
+
+Đọc thêm. [Tài liệu List.copyOf của Java 17](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html#copyOf%28java.util.Collection%29)
+
 ## Tình huống thực tế
 
 Hệ thống thi gửi danh sách thí sinh cho giám thị trước giờ thi trong khi nhóm điều phối vẫn chỉnh danh sách nguồn.

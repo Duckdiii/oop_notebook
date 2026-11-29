@@ -8,6 +8,16 @@ Mỗi ngữ cảnh có thuật ngữ và mô hình riêng. Đặt hàng và tồ
 
 Vẽ ranh giới đặt hàng và tồn kho, rồi trao đổi yêu cầu giữ hàng bằng mã đơn, SKU và số lượng.
 
+## Lý thuyết
+
+Bounded Context xác định phạm vi trong đó một mô hình và ngôn ngữ có nghĩa nhất quán. Các ngữ cảnh trao đổi qua một hợp đồng rõ. Chúng có thể ở cùng tiến trình hoặc triển khai riêng tùy yêu cầu vận hành.
+
+Trong ví dụ, đặt hàng biết giá bán và số lượng muốn giữ. Tồn kho biết tồn khả dụng và thực hiện giữ theo SKU. Thông điệp mang mã đơn, SKU và số lượng, là đủ cho hợp đồng giữ chỗ trong bài.
+
+Dùng chung một mô hình lớn có thể khiến thay đổi giá kéo theo thay đổi bên kho. Khi thiết kế ranh giới, xác định ai sở hữu dữ liệu, ai công bố hợp đồng và cách phát hiện khi thuật ngữ hai bên đã đổi nghĩa.
+
+Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
+
 ## Tình huống thực tế
 
 Đặt hàng quản lý giá bán, còn tồn kho quản lý số lượng khả dụng. Hai bên phối hợp giữ hàng mà bên tồn kho không cần biết giá.

@@ -8,6 +8,14 @@ Xe chứa động cơ và giao hành vi khởi động cho động cơ. Mỗi th
 
 Lắp Engine vào Car và xác minh mỗi lệnh start được chuyển đúng một lần.
 
+## Lý thuyết
+
+Composition cho một đối tượng giữ và phối hợp các đối tượng khác. Trong bài, `Car` có một `Engine`. Khi khởi động, xe ủy quyền sang động cơ qua hợp đồng `start()` thay vì tự thực hiện cơ chế của từng loại.
+
+Dependency có thể được truyền khi tạo xe. Lõi xe chỉ biết hành vi cần gọi, nên động cơ thật và động cơ đếm lời gọi cùng thực hiện một hợp đồng. Chọn thành phần nào nằm ở nơi lắp ghép.
+
+Quan hệ có-một khác với quan hệ là-một. Xe cần hành vi của động cơ nhưng vẫn có API riêng. Việc kiểm số lần chuyển tiếp ở đây xác nhận trách nhiệm điều phối của xe, còn từng loại động cơ cần kiểm cách khởi động của nó.
+
 ## Tình huống thực tế
 
 Nhà sản xuất dùng cùng quy trình khởi động xe cho động cơ điện và động cơ xăng, mỗi loại nhận lệnh theo cách riêng.

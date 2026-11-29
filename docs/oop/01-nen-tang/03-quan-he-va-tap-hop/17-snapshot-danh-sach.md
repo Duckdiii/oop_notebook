@@ -8,6 +8,16 @@ Snapshot cắt liên kết với danh sách mutable tại biên. Các phần t�
 
 Tạo snapshot danh sách và kiểm tra cả nguồn lẫn bản trả về không thể làm đổi playlist đã tạo.
 
+## Lý thuyết
+
+Snapshot chụp nội dung của cấu trúc danh sách tại một thời điểm. `List.copyOf` trả danh sách không sửa được và các thay đổi cấu trúc sau đó trên danh sách đầu vào không xuất hiện trên bản đã chụp.
+
+Một view chỉ đọc có thể vẫn nhìn thấy phần tử được thêm vào danh sách gốc. Snapshot cắt mối liên hệ về cấu trúc. Phần tử bên trong vẫn là cùng tham chiếu, nên việc sao chép sâu phụ thuộc kiểu phần tử.
+
+Tên bài hát là `String` bất biến nên sao cấu trúc đủ cho ví dụ. Khi phần tử là object còn sửa được, có thể chuyển từng phần tử thành snapshot bất biến. `List.copyOf` cũng từ chối phần tử null.
+
+Đọc thêm. [Tài liệu List.copyOf của Java 17](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html#copyOf%28java.util.Collection%29)
+
 ## Tình huống thực tế
 
 Một playlist được gửi cho thiết bị phát trong khi người dùng tiếp tục sửa danh sách gốc trên điện thoại.

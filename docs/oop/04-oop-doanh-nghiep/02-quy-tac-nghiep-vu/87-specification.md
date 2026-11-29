@@ -8,6 +8,16 @@ Dùng điều kiện có tên để kết hợp và giải thích kết quả. N
 
 Đặt tên từng điều kiện đủ ưu đãi, trả được lý do trượt và kiểm hai cách lọc cho cùng nhóm khách hợp lệ.
 
+## Lý thuyết
+
+Specification biểu diễn một tiêu chí có thể kiểm trên ứng viên, ví dụ mức tiền tối thiểu. Đặt tên hoặc mã cho điều kiện giúp tái sử dụng và giải thích kết quả. Có thể kết hợp các điều kiện bằng AND, OR hoặc NOT khi ngữ nghĩa rõ ràng.
+
+Ví dụ `Eligibility` gom nhiều predicate. Một đường kiểm có đạt tất cả điều kiện không, đường kia trả mã của điều kiện không đạt. Hai câu hỏi dựa trên cùng bộ rule, giảm khả năng bộ lọc và lời giải thích nói khác nhau.
+
+Nếu đẩy truy vấn xuống SQL, predicate Java thường cần một biểu diễn hoặc mapper khác. Dùng fixture với null, biên số tiền và tổ hợp điều kiện để kiểm hai triển khai cùng nghĩa. Đo hiệu năng trước khi lọc toàn bộ bản ghi ở bộ nhớ.
+
+Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
+
 ## Tình huống thực tế
 
 Nhóm bán hàng lọc đơn đủ ưu đãi theo mức tiền và vùng giao. Tổng đài cũng cần biết điều kiện nào khiến một đơn bị loại.

@@ -8,6 +8,16 @@ Quy tắc liên quan nhiều đối tượng, không thuộc tự nhiên về m�
 
 Tách phép định giá thuần thành domain service và kiểm tầng ứng dụng chuyển kết quả sang cổng lưu.
 
+## Lý thuyết
+
+Domain service là nơi đặt một hành vi nghiệp vụ có ý nghĩa nhưng không thuộc tự nhiên về riêng một entity hay value object. Application service bắt đầu use case, lấy dữ liệu và điều phối cộng tác viên. Hai loại service có lý do thay đổi khác nhau.
+
+`Pricing.quote` nhận dòng hàng và policy, tự tính bằng dữ liệu đã có. `Checkout.place` điều phối phép tính và gọi cổng lưu. Test giá chỉ cần dữ liệu đầu vào và chính sách, còn test checkout cần quan sát tương tác lưu.
+
+Tránh chuyển mọi quy tắc ra service chỉ vì entity có nhiều phương thức. Nếu quy tắc bảo vệ trạng thái của một đơn, đặt vào đơn có thể phù hợp hơn. Service miền hữu ích khi phép định giá phối hợp nhiều giá trị độc lập hoặc chính sách riêng.
+
+Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
+
 ## Tình huống thực tế
 
 Bộ phận kinh doanh cần tính báo giá theo nhiều dòng và một chính sách giảm. Hai lối vào web và đặt tại quầy phải dùng cùng quy tắc.

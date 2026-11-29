@@ -8,6 +8,16 @@ Trong Java, == so tham chiếu object. equals mô tả bình đẳng theo miền
 
 Dự đoán kết quả của ==, equals và HashSet với hai object cùng giá trị tiền được tạo riêng.
 
+## Lý thuyết
+
+Với kiểu tham chiếu, `==` hỏi hai biến có trỏ đến cùng đối tượng hay không. `equals` có thể định nghĩa bình đẳng theo nội dung. Record sinh `equals` và `hashCode` dựa trên các thành phần khai báo.
+
+`HashSet` dùng mã băm để khoanh vùng tìm, sau đó dùng `equals` phân biệt các giá trị. Hai object bằng nhau phải có cùng hash code. Hai giá trị khác nhau vẫn có thể trùng mã băm và được phân biệt bằng `equals`.
+
+Hai khoản 50.000 VND được tạo riêng có tham chiếu khác nhưng bằng nhau theo nội dung. Thêm cả hai vào `HashSet` cho một phần tử. Nếu đơn vị tiền khác, cùng con số vẫn biểu diễn giá trị khác.
+
+Đọc thêm. [Hợp đồng Object trong Java 17](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html)
+
 ## Tình huống thực tế
 
 Ứng dụng tổng hợp giá khuyến mãi từ hai tệp cần lọc trùng theo cả số tiền lẫn loại tiền.

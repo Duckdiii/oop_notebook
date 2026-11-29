@@ -8,6 +8,14 @@ Tách điểm biến thiên lặp lại thành một hợp đồng. Nếu thay �
 
 Thêm policy phí thứ ba mà không sửa hàm quote và kiểm lại hai kết quả cũ.
 
+## Lý thuyết
+
+Open–Closed Principle khuyến khích bổ sung biến thể qua một điểm mở rộng ổn định. Tính đóng là tương đối với loại thay đổi đã chọn, chẳng hạn thêm công thức vận chuyển. Hợp đồng hiện có vẫn có thể cần đổi khi yêu cầu mới làm đổi quy tắc chung.
+
+`quote` kiểm khối lượng rồi gọi `FeePolicy`. Chính sách nhận tại quầy có thể trả 0 mà không sửa phép kiểm chung. Nơi lắp ghép vẫn cần đăng ký hoặc chọn chính sách mới khi ứng dụng hỗ trợ thêm phương thức.
+
+Giữ test cho giao thường và giao nhanh để chứng minh mở rộng không đổi hành vi cũ. Khi chỉ có một biến thể và chưa thấy thay đổi, giữ thiết kế đơn giản rồi tách điểm mở rộng lúc có yêu cầu cụ thể.
+
 ## Tình huống thực tế
 
 Cửa hàng thêm hình thức nhận tại quầy miễn phí bên cạnh giao thường và giao nhanh, trong khi các công thức cũ vẫn áp dụng.

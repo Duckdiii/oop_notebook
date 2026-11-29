@@ -8,6 +8,14 @@ Builder làm rõ các tùy chọn khi gọi. Bản kết quả chỉ được t�
 
 Dùng Builder để đặt tùy chọn có tên, xác thực trường bắt buộc lúc build và giữ cấu hình cũ khi sửa builder.
 
+## Lý thuyết
+
+Builder giữ tạm dữ liệu trong quá trình lắp một đối tượng. Mỗi phương thức có tên nói rõ tùy chọn, rồi `build()` lấy các giá trị hiện tại để tạo kết quả. Đối tượng kết quả có thể bất biến dù builder còn thay đổi được.
+
+Kiểm tra ở builder có thể báo sớm từng tham số, nhưng constructor của kết quả vẫn là nơi kiểm đủ các trường và bất biến. Điều này giữ mọi lối tạo hợp lệ kể cả khi có nơi không đi qua builder.
+
+Một builder có CPU và RAM tạo cấu hình thiếu ổ đĩa. Thêm tùy chọn ổ đĩa sau đó chỉ đổi lần build tiếp theo. Khi chỉ có một vài tham số rõ nghĩa, factory có tên hoặc constructor có thể diễn đạt đủ ý với ít mã hơn.
+
 ## Tình huống thực tế
 
 Màn hình lắp máy có nhiều thành phần tùy chọn. Người dùng có thể lưu hai phương án khác ổ đĩa từ cùng lựa chọn ban đầu.

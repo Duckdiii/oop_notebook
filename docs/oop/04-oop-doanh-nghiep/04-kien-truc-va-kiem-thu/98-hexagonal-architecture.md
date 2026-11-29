@@ -8,6 +8,16 @@ Lõi định nghĩa use case và cổng cần dùng. Adapter chuyển dữ liệ
 
 Định nghĩa cổng vào và cổng lưu cho use case, rồi chạy cùng quy tắc số lượng qua lời gọi trực tiếp và adapter nhận request.
 
+## Lý thuyết
+
+Kiến trúc lục giác đặt ứng dụng và miền ở phía trong. Port định nghĩa hợp đồng đi qua ranh giới theo mục đích. Adapter vào chuyển HTTP hoặc dữ liệu nhập thành lệnh. Adapter ra triển khai cách lưu hoặc gọi dịch vụ ngoài.
+
+Ví dụ cả lời gọi trực tiếp và `RequestAdapter` đều đi qua `PlaceOrder`. Use case kiểm số lượng rồi gọi cổng `Orders`. Đổi triển khai lưu trữ không cần kéo HTTP, SQL hay framework vào quy tắc số lượng.
+
+Điểm quan trọng là hướng phụ thuộc giữa hợp đồng và cài đặt. Cấu trúc thư mục chỉ hỗ trợ đọc, còn biên được chứng minh khi core chạy test mà không cần hạ tầng và các adapter tuân đúng hợp đồng.
+
+Đọc thêm. [Hexagonal Architecture của Alistair Cockburn](https://alistair.cockburn.us/hexagonal-architecture)
+
 ## Tình huống thực tế
 
 Hệ thống nhận đơn từ HTTP và từ một tác vụ nhập liệu. Hai lối vào cần áp dụng cùng quy tắc số lượng trước khi lưu.

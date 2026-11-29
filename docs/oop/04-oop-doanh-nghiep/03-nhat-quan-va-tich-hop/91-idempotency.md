@@ -8,6 +8,16 @@ Một khóa đại diện cho một ý định trong phạm vi đã xác định
 
 Chứng minh lặp cùng khóa và payload trả kết quả đầu, khác payload báo xung đột, và khóa của khách khác được xử lý riêng.
 
+## Lý thuyết
+
+Lũy đẳng của một lệnh nghĩa là gửi lại cùng ý định không tạo thêm tác dụng nghiệp vụ. Khóa có phạm vi theo danh tính hoặc loại thao tác giúp phân biệt các ý định. Cùng khóa nhưng khác payload nên được nhận diện là xung đột theo hợp đồng của bài.
+
+Ví dụ map lưu phản hồi ban đầu dưới khóa khách hàng và khóa yêu cầu, đồng thời giữ số lượng để so khi gửi lại. Kết quả được tìm lại thay vì cấp mã đơn mới. Hai khách dùng cùng chuỗi khóa vẫn có hai phạm vi riêng.
+
+Kho bền vững cần ràng buộc duy nhất, dấu vết payload và phản hồi để xử lý retry sau khi tiến trình dừng. Chọn thời hạn giữ khóa theo khoảng retry được hỗ trợ. Cần tính cả tình huống hai yêu cầu cùng đến trước khi bản ghi đầu tiên hoàn tất.
+
+Đọc thêm. [Ví dụ API idempotency của Stripe](https://docs.stripe.com/api/idempotent_requests)
+
 ## Tình huống thực tế
 
 Ứng dụng đặt hàng gửi lại sau khi chờ phản hồi quá lâu. Cửa hàng cần trả lại mã đơn cũ nếu lần đầu thực ra đã được xử lý.

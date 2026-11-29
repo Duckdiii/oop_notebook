@@ -8,6 +8,14 @@ Enum giới hạn danh sách trạng thái. Hành động nghiệp vụ giới h
 
 Mô tả đường chuyển hợp lệ bằng enum và kiểm tra lệnh bị từ chối giữ trạng thái ban đầu.
 
+## Lý thuyết
+
+Enum xác định các giá trị trạng thái hữu hạn. Máy trạng thái bổ sung một luật khác là lệnh nào được phép đưa đối tượng từ trạng thái nguồn sang trạng thái đích. Một đích hợp lệ chưa đủ để chuyển từ mọi nguồn.
+
+Bài khởi tạo đơn ở `DRAFT`. Các lệnh `confirm` và `cancel` yêu cầu bản nháp trước khi đổi thành `CONFIRMED` hay `CANCELLED`. Mỗi lệnh giữ nghĩa riêng và có chỗ để bổ sung kiểm tra nghiệp vụ.
+
+Từ `CANCELLED`, lệnh xác nhận bị từ chối và giá trị vẫn là `CANCELLED`. Với mô hình nhiều trạng thái hơn, bảng trạng thái × lệnh giúp rà các đường bị bỏ sót, rồi dùng test để kiểm đường được phép và đường bị chặn.
+
 ## Tình huống thực tế
 
 Nhân viên gọi xác nhận sau khi khách đã hủy đơn. Hệ thống phải giữ trạng thái hủy và dừng việc chuẩn bị hàng.

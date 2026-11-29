@@ -8,6 +8,14 @@ Khoảng thời gian yêu cầu start nhỏ hơn end. Kiểm tra cả cặp tron
 
 Tạo khoảng thời gian hợp lệ và xác định chính xác giao nhau theo quy ước đầu phải mở.
 
+## Lý thuyết
+
+Một bất biến nhiều trường mô tả quan hệ giữa chúng. Lịch cần start nhỏ hơn end, nên hai giá trị phải được kiểm như một cặp. Hai setter độc lập có thể tạo một khoảng đảo dù mỗi mốc riêng có vẻ hợp lệ.
+
+Với nửa khoảng `[start, end)`, đầu được tính và cuối không được tính. Hai khoảng giao nhau nếu đầu mỗi khoảng nhỏ hơn cuối khoảng kia. Điều kiện này xử lý cả trường hợp một khoảng nằm hoàn toàn trong khoảng còn lại.
+
+Hai ca [9, 10) và [10, 11) chạm ở 10 nhưng được đặt liền kề. Hai ca [9, 10) và [8, 11) giao nhau. Với giờ thật, chọn kiểu thời gian và quy ước múi giờ trước khi kiểm.
+
 ## Tình huống thực tế
 
 Lịch mượn phòng cho phép một ca 9:00–10:00 và ca sau bắt đầu đúng 10:00 mà không báo trùng.

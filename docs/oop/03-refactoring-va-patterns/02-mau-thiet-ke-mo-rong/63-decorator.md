@@ -8,6 +8,14 @@ Decorator chuyển tiếp hợp đồng rồi bổ sung hành vi. Thứ tự gh�
 
 Lắp decorator đo lượt gọi và cache theo hai thứ tự, rồi giải thích vì sao số đo lần lượt là 2 và 1.
 
+## Lý thuyết
+
+Decorator thực hiện cùng hợp đồng với đối tượng được bọc. Nó chuyển tiếp thao tác và bổ sung hành vi trước, sau hoặc xung quanh lời gọi. Có thể bọc nhiều lớp mà caller vẫn dùng cùng kiểu `Lookup`.
+
+`measured(cached(source))` đếm mọi lời gọi đi vào cache. `cached(measured(source))` chỉ đếm khi cache phải hỏi nguồn. Vì hai lớp can thiệp ở vị trí khác nhau, phép đổi thứ tự thay nghĩa của số đo.
+
+Cache trong ví dụ dùng dữ liệu bộ nhớ của một lần chạy. Cache thật cần chọn vòng đời, hành vi khi nguồn trả lỗi hoặc dữ liệu thay đổi, và cách xử lý nhiều luồng. Định nghĩa đại lượng cần đo trước khi lắp thứ tự.
+
 ## Tình huống thực tế
 
 Nhóm vận hành muốn phân biệt số lượt truy cập tổng với số lượt thật sự xuống kho dữ liệu để xem cache giúp được bao nhiêu.

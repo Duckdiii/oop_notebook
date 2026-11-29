@@ -8,6 +8,16 @@ Ghi kèm phiên bản đã đọc. Nếu bản ghi không còn đúng phiên b�
 
 Cho hai client đọc cùng version rồi kiểm lần ghi với version cũ bị từ chối và dữ liệu mới nhất còn nguyên.
 
+## Lý thuyết
+
+Optimistic concurrency cho nhiều caller đọc cùng lúc và phát hiện xung đột ở bước ghi. Caller gửi phiên bản đã quan sát. Kho chỉ ghi khi phiên bản đang lưu còn khớp, rồi tăng phiên bản của kết quả.
+
+Hai client đọc phiên bản 1. Lần ghi đầu thành công lên phiên bản 2, lần sau với dự kiến 1 bị từ chối. Trong SQL, điều kiện mã bản ghi và version cũ nằm trong cùng UPDATE. Số dòng cập nhật bằng 0 báo cần xử lý xung đột hoặc bản ghi đã mất.
+
+Đọc lại rồi ghi thẳng sẽ ghi đè thay đổi của người khác. Nếu thử lại, đọc dữ liệu mới và đánh giá lại tiền điều kiện nghiệp vụ. Với thao tác cần người dùng chọn cách hòa nhập, trả xung đột thay vì tự ghi.
+
+Đọc thêm. [Cơ chế xung đột phiên bản trên Microsoft Learn](https://learn.microsoft.com/en-us/ef/core/saving/concurrency)
+
 ## Tình huống thực tế
 
 Nhân viên tổng đài và khách đều mở một đơn. Nếu khách cập nhật trước, lần lưu từ bản cũ của nhân viên cần phát hiện xung đột.

@@ -8,6 +8,14 @@ Phép dịch chuyển có thể trả về điểm mới. Các nơi đang giữ 
 
 Trả một điểm mới từ phép dịch chuyển và kiểm tra điểm gốc không bị sửa.
 
+## Lý thuyết
+
+Đối tượng bất biến giữ nguyên trạng thái quan sát được sau khi khởi tạo. Các thành phần nguyên thủy của `Point` đã đủ để trạng thái của record không đổi. Một biến khác có thể dùng cùng điểm mà không làm điểm đổi tọa độ.
+
+Một phép dịch chuyển lấy tọa độ cũ cùng độ lệch và trả điểm mới. `p.translate(dx, dy)` cho một kết quả, nên caller phải giữ kết quả nếu muốn dùng tọa độ mới. Bản gốc vẫn có thể dùng làm mốc.
+
+Điểm (2, 3) dịch (−1, 4) tạo (1, 7). Hai điểm có thể chia sẻ tham chiếu an toàn nếu không có thành phần con mutable. Với record chứa danh sách, cần phòng vệ ở biên như [bài 17](../03-quan-he-va-tap-hop/17-snapshot-danh-sach.md).
+
 ## Tình huống thực tế
 
 Trình vẽ có thể giữ điểm gốc để hoàn tác thao tác kéo thả, trong khi hiển thị một điểm mới trên canvas.

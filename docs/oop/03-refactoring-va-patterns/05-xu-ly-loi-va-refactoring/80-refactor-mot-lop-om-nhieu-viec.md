@@ -8,6 +8,16 @@ Chốt hành vi trước, tách từng nhóm công việc, rồi đo lại bằn
 
 So đầu ra và thứ tự I/O trước, sau khi tách phép tính giá khỏi bước lưu và thông báo.
 
+## Lý thuyết
+
+Refactoring điều chỉnh cấu trúc trong khi giữ hành vi quan sát được. Characterization test chốt đầu ra và hiệu ứng hiện tại. Sau đó mới chuyển qua từng thay đổi nhỏ để có thể quy nguyên nhân nếu kết quả lệch.
+
+Ví dụ tách phép tính giá khỏi lưu và thông báo. Hàm `price()` dùng được riêng và không gọi I/O. Luồng checkout đầy đủ vẫn gọi lưu rồi thông báo cùng giá trị như bản trước.
+
+Đo khi muốn chứng minh lợi ích của việc tách. So số thao tác I/O cần để test phép tính, hoặc phạm vi cần sửa khi đổi công thức. Dùng thêm test lỗi nếu thứ tự lưu và thông báo quyết định tính nhất quán.
+
+Đọc thêm. [Refactoring của Martin Fowler](https://martinfowler.com/books/refactoring.html)
+
 ## Tình huống thực tế
 
 Một dịch vụ checkout khó test giá vì mỗi lần tính đều cần kho lưu và hệ thống gửi tin. Tách phần tính giúp thử quy tắc giá riêng.

@@ -8,6 +8,14 @@ Kết quả cần giúp caller phân biệt lỗi tạm thời với dữ liệu
 
 Phân biệt timeout với địa chỉ sai và xác minh chỉ timeout mới gọi kênh dự phòng.
 
+## Lý thuyết
+
+Hợp đồng trả lỗi nên diễn tả kết quả mà caller dùng để quyết định. Trong bài, gửi thành công, timeout và địa chỉ sai là ba trạng thái. Logic dự phòng chỉ gọi kênh phụ khi kết quả nằm trong loại được cấu hình thử lại.
+
+Địa chỉ sai thường cần sửa dữ liệu thay vì gửi lặp. Timeout chỉ cho biết caller chưa nhận được phản hồi đúng hạn. Nhà cung cấp chính vẫn có thể đã gửi, nên hệ thật cần chính sách chống trùng theo mã thông báo.
+
+Dùng kênh giả đếm lời gọi để chứng minh lúc nào đường dự phòng chạy. Khi số nhà cung cấp tăng, giữ phân loại lỗi trong adapter và quyết định thử lại ở nơi điều phối theo hợp đồng chung.
+
 ## Tình huống thực tế
 
 Dịch vụ nhắc lịch chuyển sang kênh phụ khi nhà cung cấp chính không phản hồi. Địa chỉ sai cần sửa dữ liệu khách hàng.

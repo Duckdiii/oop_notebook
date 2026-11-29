@@ -8,6 +8,16 @@ Constructor nhận Clock, repository hoặc bộ sinh mã. Composition root kế
 
 Tiêm Clock và bộ cấp mã, rồi kiểm cùng một instant cho ra ngày khác nhau ở hai múi giờ.
 
+## Lý thuyết
+
+Dependency injection nghĩa là đưa cộng tác viên từ ngoài vào đối tượng. Khi constructor nhận `Clock` và bộ sinh mã, việc tạo đơn không phải tự tra đồng hồ hay tự chọn thuật toán cấp mã. Nơi lắp ghép chọn cài đặt cho từng môi trường.
+
+`Clock` mang instant và múi giờ. `LocalDate.now(clock)` suy ra ngày trong zone của clock. Cùng mốc 20:00 UTC có ngày khác khi đổi sang UTC+7, nên test ngày cần nêu múi giờ rõ.
+
+Tiêm clock cố định và bộ sinh mã tất định giúp test không phụ thuộc lúc chạy. Dùng constructor cho các dependency bắt buộc để đối tượng dùng được ngay, rồi bàn giao lựa chọn production cho nơi lắp ghép.
+
+Đọc thêm. [Tài liệu Clock của Java 17](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html)
+
 ## Tình huống thực tế
 
 Một đơn đặt lúc 20:00 UTC được ghi nhận sang ngày hôm sau tại Việt Nam. Báo cáo theo ngày cần dùng múi giờ nghiệp vụ công bố.

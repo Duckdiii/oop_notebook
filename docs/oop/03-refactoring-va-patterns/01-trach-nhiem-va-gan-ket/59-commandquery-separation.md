@@ -8,6 +8,14 @@ Query đọc dữ liệu, command thay đổi dữ liệu. Một command có th�
 
 Tách ghi doanh thu khỏi đọc tổng và chứng minh truy vấn lặp lại không tăng số giao dịch.
 
+## Lý thuyết
+
+Command–Query Separation phân biệt thao tác thay đổi trạng thái với thao tác đọc. Query nên có thể được gọi lại mà không tạo hiệu ứng nghiệp vụ. Command công bố thay đổi đã yêu cầu, chẳng hạn `recordSale`.
+
+Bài giữ cả tổng và số giao dịch. `total()` chỉ quan sát số liệu. Nếu query vô tình tăng số giao dịch, việc giao diện làm mới sẽ thay đổi báo cáo dù không có giao dịch mới.
+
+Một command có thể trả kết quả mô tả chính thao tác nếu API cần, ví dụ mã đơn vừa tạo. Điểm kiểm chính là caller có thể dự đoán lời gọi nào gây thay đổi. CQRS ở [bài 95](../../04-oop-doanh-nghiep/03-nhat-quan-va-tich-hop/95-cqrs-o-muc-don-gian.md) áp dụng ở cấp mô hình đọc và ghi.
+
 ## Tình huống thực tế
 
 Bảng điều khiển doanh thu tự tải lại mỗi phút. Mỗi lần xem tổng không được tạo một bản ghi bán hàng mới.

@@ -8,6 +8,14 @@ Stack bọc một Deque để công bố push/pop mà không lộ thao tác chè
 
 Viết Stack bọc Deque và kiểm tra thứ tự LIFO lẫn hành vi khi rỗng.
 
+## Lý thuyết
+
+Composition tái sử dụng cài đặt bằng cách chứa đối tượng cộng tác. Một stack có thể dùng `Deque` để lưu dữ liệu, trong khi API công khai chỉ diễn tả push và pop. Caller không cần biết kiểu cấu trúc dữ liệu bên dưới.
+
+LIFO nghĩa là phần tử vào sau lấy ra trước. Bọc Deque giúp giấu thao tác chèn và lấy tùy đầu. Nếu kế thừa nguyên collection, người gọi có thể thao tác theo những cách không nằm trong mô hình stack.
+
+Chọn và công bố hành vi khi rỗng. Ví dụ dùng `pop` ném `NoSuchElementException`. Một API khác có thể trả `Optional`. Lựa chọn ảnh hưởng cách người gọi phân biệt lỗi sử dụng và trạng thái rỗng dự kiến.
+
 ## Tình huống thực tế
 
 Chức năng hoàn tác giữ lệnh đã chạy và luôn lấy lệnh mới nhất để phục hồi trạng thái giao diện.

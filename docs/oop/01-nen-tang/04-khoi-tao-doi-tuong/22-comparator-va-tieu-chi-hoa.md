@@ -8,6 +8,14 @@ Thứ tự phụ giúp xếp hạng tất định khi điểm bằng nhau.
 
 Viết Comparator theo điểm giảm dần và mã tăng dần khi hòa, rồi kiểm tra với hai thứ tự đầu vào.
 
+## Lý thuyết
+
+Comparator xác định thứ tự cho một tập dữ liệu. Khi so theo nhiều tiêu chí, chỉ dùng tiêu chí thứ hai nếu tiêu chí đầu cho kết quả bằng nhau. `thenComparing` mô tả cách ghép này một cách rõ ràng.
+
+Trong bài, `comparingInt(...).reversed()` đổi chiều của tiêu chí điểm trước khi nối mã. Đặt `reversed()` sau khi ghép có thể đảo cả mã. So sánh bằng API tránh phép trừ gây tràn ở biên kiểu int.
+
+Với A và B cùng 10 điểm, A đứng trước B theo mã. C có 9 điểm nên đứng sau cả hai. Tiêu chí phụ cố định giúp cùng tập dữ liệu cho cùng thứ tự dù thứ tự đầu vào thay đổi.
+
 ## Tình huống thực tế
 
 Bảng xếp hạng trường học cần thứ tự nhất quán ở điểm hòa dù dữ liệu từ nhiều lớp được gửi theo thứ tự khác nhau.

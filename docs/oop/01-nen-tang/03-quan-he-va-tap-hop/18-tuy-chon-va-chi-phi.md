@@ -8,6 +8,14 @@ Tách việc xác thực lựa chọn khỏi việc cộng thành tiền giúp q
 
 Tính giá từ cỡ và danh sách topping, rồi phát hiện topping bị lặp trước khi tính.
 
+## Lý thuyết
+
+Giá có thể được phân thành giá cơ sở theo cỡ và giá theo tùy chọn. Enum gắn mức phí với từng lựa chọn trong tập hữu hạn. Khi lựa chọn có quy tắc riêng, đối tượng cấu hình cần kiểm trước khi tính.
+
+Bài giữ `List` để có thứ tự topping và dùng số lượng phần tử duy nhất để phát hiện lặp. Chính sách giữ danh sách gốc hợp lệ hay từ chối mới tác động đến giá. Tự lọc trùng lúc tính sẽ cho dữ liệu cấu hình và hóa đơn nói khác nhau.
+
+Cỡ trung 100 cộng bắp 20 và phô mai 30 cho giá 150. Khi doanh nghiệp cho phép thêm gấp đôi topping, biểu diễn lựa chọn với số lượng thay cho vô tình nhận hai dòng giống hệt.
+
 ## Tình huống thực tế
 
 Kiosk đặt pizza cần ngăn một lần bấm lặp phô mai bị tính phí hai lần khi chính sách chỉ cho chọn mỗi topping một lần.

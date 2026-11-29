@@ -8,6 +8,16 @@
 
 Dùng try-with-resources và chứng minh close được gọi đúng một lần khi xử lý ném lỗi.
 
+## Lý thuyết
+
+Tài nguyên như tệp, socket hoặc kết nối cần được giải phóng khi phạm vi sử dụng kết thúc. Java cho `AutoCloseable` đi cùng try-with-resources. `close()` cũng chạy khi phần thân ném ngoại lệ.
+
+Nếu có nhiều tài nguyên, Java đóng theo thứ tự ngược với lúc mở. Nếu thân try và close cùng ném lỗi, lỗi từ thân try là lỗi chính và lỗi đóng được đính kèm dưới dạng suppressed exception.
+
+Bài dùng tài nguyên giả đếm close để kiểm nhánh lỗi mà không cần tệp thật. Khi hàm nhận tài nguyên từ caller, xác định rõ bên nào sở hữu việc đóng. Tránh đóng một tài nguyên mà bên gọi còn cần sử dụng.
+
+Đọc thêm. [Đặc tả Java 17 về try-with-resources](https://docs.oracle.com/javase/specs/jls/se17/html/jls-14.html#jls-14.20.3)
+
 ## Tình huống thực tế
 
 Job nhập tệp gặp bản ghi lỗi ở giữa. Tệp cần được đóng để lần chạy sau và tiến trình khác vẫn mở được nó.

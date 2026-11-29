@@ -8,6 +8,14 @@ Chia giao diện theo nhu cầu của người gọi. Màn hình chỉ đọc c�
 
 Cho màn hình chỉ phụ thuộc OrderReader và kiểm tra cả kết quả tìm thấy lẫn không tìm thấy.
 
+## Lý thuyết
+
+Interface Segregation thiết kế hợp đồng theo cách từng caller dùng. Màn hình tra cứu cần `OrderReader`, còn luồng lưu có thể cần `OrderWriter`. Hai vai trò có thể được cùng một adapter triển khai khi adapter có đủ quyền.
+
+Tách interface giúp caller chỉ được thấy thao tác liên quan. Adapter chỉ đọc không phải xây phương thức ghi giả. Điều này cũng giảm số phụ thuộc cần giả lập khi test màn hình.
+
+Chia quá nhỏ thành một interface cho mỗi phương thức có thể làm việc lắp ghép khó theo dõi. Gom những thao tác mà cùng nhóm caller thường dùng, rồi chỉ tách khi quyền hoặc lý do thay đổi khác nhau.
+
 ## Tình huống thực tế
 
 Màn hình tra cứu đơn cho tổng đài chỉ cần đọc thông tin đơn. Adapter dùng cho màn hình có thể trỏ đến bản sao chỉ đọc.

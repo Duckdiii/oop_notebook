@@ -8,6 +8,14 @@ Một triển khai trung tính hữu ích khi hành vi trống là hợp lệ. D
 
 Dùng logger trung tính khi ghi log là tùy chọn và vẫn kiểm được dữ liệu bắt buộc khi tạo checkout.
 
+## Lý thuyết
+
+Null Object là một triển khai hợp đồng với hành vi trung tính khi chức năng vắng mặt được chấp nhận. Logger bỏ qua tin nhắn cho phép caller gọi `info` bình thường và tránh lặp kiểm null. Công dụng trung tính phải có ý nghĩa trong miền.
+
+Trong checkout, việc không ghi log có thể hợp lệ, nhưng thiếu phương thức giao là dữ liệu cấu hình lỗi. Chọn triển khai trung tính cho dependency tùy chọn và bảo vệ dữ liệu bắt buộc tại constructor.
+
+Với chức năng quan trọng như ghi kiểm toán bắt buộc, triển khai im lặng có thể che lỗi vận hành. Xác định rõ khi nào hành vi trống được phép và kiểm cấu hình để tránh vô tình lắp Null Object ở môi trường thật.
+
 ## Tình huống thực tế
 
 Một bài kiểm thử checkout chỉ quan tâm kết quả, nên có thể dùng logger không ghi gì. Phương thức giao vẫn cần có để xử lý đơn.

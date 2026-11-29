@@ -8,6 +8,14 @@ Kết hợp bất biến, đa hình, cổng lưu trữ và Clock trong một lu�
 
 Ghép đơn nháp, policy giá, repository và Clock thành luồng xác nhận rồi kiểm tra đơn rỗng và sửa sau xác nhận.
 
+## Lý thuyết
+
+Một ứng dụng đặt hàng nhỏ có thể ghép giá trị bất biến, hành động miền, một policy và cổng lưu. Đơn nháp giữ dữ liệu đủ để kiểm số tiền. Khi xác nhận, đơn tính tổng và kiểm giá sau giảm trước khi tạo snapshot đã chốt.
+
+Ứng dụng phối hợp việc tạo nháp, thêm dòng, xác nhận và lưu. `Clock` cung cấp thời điểm và policy cho phép đổi cách tính mà không đưa I/O vào phép định giá. Kho bộ nhớ quan sát snapshot đã được xác nhận.
+
+Thử đơn rỗng, dòng không hợp lệ và thêm sau xác nhận để kiểm các bất biến độc lập. Commit ra database, idempotency và xử lý cạnh tranh là các bước mở rộng. Dự án tổng hợp đặt các yêu cầu đó ở một ranh giới khác với logic tại lớp.
+
 ## Tình huống thực tế
 
 Một cửa hàng áp dụng giảm giá khi chốt đơn, sau đó giữ bản đã xác nhận để đối soát số tiền và thời điểm.

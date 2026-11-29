@@ -8,6 +8,16 @@ Giữ chữ ký cũ, chuyển một phần việc có tên miền rõ sang cộn
 
 Tách TicketIds ra khỏi Booking, giữ chữ ký reserve và kiểm tra đầu ra cũ với chuỗi mã tất định.
 
+## Lý thuyết
+
+Extract Collaborator chuyển một phần công việc có nhiệm vụ rõ ra khỏi lớp hiện tại. Một collaborator có thể là hàm, đối tượng hoặc interface tùy mức biến thiên. Dịch vụ giữ quy trình điều phối và hợp đồng với caller.
+
+`Booking` giữ `reserve(seats)`. Khi số ghế hợp lệ, nó nhờ `TicketIds` cấp mã. Trình tự kiểm trước khi cấp mã là một phần hành vi, vì lệnh sai không được tiêu thụ mã tiếp theo.
+
+Chốt dữ liệu vào, kết quả và những hiệu ứng quan sát được trước khi tách. Bản cấp mã tất định giúp test phát hiện nếu thứ tự lời gọi đổi. Nếu collaborator chỉ có một phép tính thuần cố định, tách thành phương thức nhỏ có thể đã đủ.
+
+Đọc thêm. [Refactoring của Martin Fowler](https://martinfowler.com/books/refactoring.html)
+
 ## Tình huống thực tế
 
 Hệ thống bán vé thay cách cấp mã khi phát hành ở nhiều kênh nhưng ứng dụng quét vé vẫn cần đúng định dạng phản hồi.

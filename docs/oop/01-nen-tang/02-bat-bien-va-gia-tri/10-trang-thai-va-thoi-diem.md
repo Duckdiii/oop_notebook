@@ -8,6 +8,14 @@ Truyền thời điểm vào thao tác giúp kiểm tra quy tắc hết hạn ng
 
 Kiểm tra vé còn hiệu lực ngay trước hạn và hết hiệu lực ngay tại hoặc sau hạn bằng Instant.
 
+## Lý thuyết
+
+`Instant` biểu diễn một mốc trên trục thời gian. Hai máy có thể hiển thị giờ địa phương khác nhau cho cùng một instant. Chuyển về instant trước khi kiểm hạn giúp phép so không phụ thuộc máy gọi.
+
+Bài dùng quy ước còn hiệu lực khi `now.isBefore(expiresAt)`. Đây là nửa khoảng kết thúc mở. Ngay đúng mốc expiresAt, kết quả là hết hạn. Truyền `now` vào phương thức giúp tái tạo chính xác các mốc cần thử.
+
+Với hạn 10:00 UTC, 09:59:59.999999999 vẫn hợp lệ còn 10:00:00 thì hết hạn. Nếu nghiệp vụ quy định theo ngày địa phương, chọn múi giờ trước khi đổi ngày sang mốc so sánh.
+
 ## Tình huống thực tế
 
 Cổng vào sự kiện đóng quyền quét vé lúc 10:00 UTC. Máy quét ở nhiều múi giờ cần áp dụng cùng một mốc.

@@ -8,6 +8,14 @@ Chỗ nối kiểm thử cho phép thay thế I/O với thay đổi nhỏ. Chara
 
 Tạo chỗ nối Output và chứng minh định dạng xuất ra vẫn giống hành vi cũ bằng một kỳ vọng chung.
 
+## Lý thuyết
+
+Test seam là điểm có thể thay một cộng tác viên để kiểm hành vi mà không chạy I/O thật. Nó hữu ích khi mã cũ gắn với tệp, mạng hoặc console. Thay đổi nhỏ ở biên có thể giúp quan sát kết quả trước khi refactor lớn.
+
+Bài đưa `Output` vào hàm export để test lưu chuỗi vào danh sách. Dùng dữ liệu mẫu và kết quả của hành vi cũ làm characterization test. Sau khi tách, kiểm cùng định dạng và số lượt ghi.
+
+Chọn seam sát tác dụng ngoài hệ thống để phần nghiệp vụ còn chạy thật. Giả cả quy trình sẽ bỏ qua hành vi cần xác minh. Việc thay đích ghi và việc thay định dạng là hai thay đổi nên được kiểm riêng.
+
 ## Tình huống thực tế
 
 Một job báo cáo cũ ghi ra đích khó quan sát trong test. Chuyển đích qua hợp đồng mỏng giúp chụp kết quả mà không cần đổi định dạng.

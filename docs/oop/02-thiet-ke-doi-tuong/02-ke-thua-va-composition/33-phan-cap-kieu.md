@@ -8,6 +8,14 @@ Lớp trừu tượng có thể định nghĩa hợp đồng diện tích. Phầ
 
 Tính tổng diện tích sao cho caller chỉ dùng kiểu Shape và từng hình tự cài công thức.
 
+## Lý thuyết
+
+Phân cấp kiểu đưa các đối tượng có chung vai trò về một hợp đồng. `Shape` yêu cầu khả năng tính diện tích, nên `Circle` và `Rectangle` có thể đi chung trong `List<Shape>` dù dữ liệu và công thức khác nhau.
+
+Lúc biên dịch, caller chỉ cần biết `area()` trả số. Lúc chạy, Java chọn triển khai của đối tượng cụ thể. Phép tổng gọi cùng một phương thức cho từng phần tử mà không cần biết từng công thức.
+
+Hợp đồng nên nói rõ đơn vị đầu vào và ý nghĩa kết quả. Thêm hình tam giác có thể chỉ cần thêm lớp mới. Nếu caller cần cả chu vi, cân nhắc một vai trò bổ sung thay vì buộc mọi kiểu hiện có triển khai hành vi chưa cần.
+
 ## Tình huống thực tế
 
 Công cụ dự toán sơn tổng hợp các vùng hình tròn và chữ nhật từ một bản vẽ để tính lượng vật liệu.

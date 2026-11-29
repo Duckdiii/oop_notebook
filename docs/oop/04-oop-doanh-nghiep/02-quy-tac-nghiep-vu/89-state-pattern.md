@@ -8,6 +8,14 @@ Mỗi trạng thái có thể sở hữu nhóm hành vi riêng khi máy trạng 
 
 Cài mỗi trạng thái với hành động cho phép, rồi kiểm cả đường nháp–xác nhận–giao lẫn lệnh bị cấm ở mỗi mốc.
 
+## Lý thuyết
+
+State Pattern chuyển hành vi phụ thuộc trạng thái sang các kiểu trạng thái. Một state xử lý thao tác nó cho phép và có thể trả state mới. Các lệnh không được hỗ trợ đi qua hợp đồng mặc định hoặc quy tắc được chỉ định.
+
+Trong bài, `Draft` biết cách xác nhận, `Confirmed` biết cách giao và `Shipped` là đích cuối. Các phương thức mặc định ném lỗi khi caller gọi hành động ngoài bảng chuyển. Caller cần giữ state mới nếu mô hình dùng giá trị bất biến.
+
+Khi ít trạng thái và mỗi lệnh chỉ chuyển đơn giản, enum với bảng chuyển có thể dễ đọc hơn. State Pattern hữu ích khi nhiều trạng thái có nhóm hành vi riêng cần phát triển độc lập. Vẫn nên kiểm mọi ô có ý nghĩa của bảng chuyển.
+
 ## Tình huống thực tế
 
 Quy trình kho cho phép giao chỉ sau xác nhận. Các công việc như in nhãn hoặc hủy có thể được phân theo giai đoạn khi quy trình lớn dần.

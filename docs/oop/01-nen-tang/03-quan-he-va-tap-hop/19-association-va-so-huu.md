@@ -8,6 +8,14 @@ Nhân viên có thể đổi phòng ban. Một thao tác quản lý quan hệ gi
 
 Dùng một nơi sở hữu việc gán phòng để sau khi chuyển, nhân viên chỉ xuất hiện ở phòng mới.
 
+## Lý thuyết
+
+Association là quan hệ giữa các đối tượng hay định danh, ví dụ nhân viên thuộc phòng ban. Mô hình cần xác định nơi có quyền ghi nhận quan hệ. Bài dùng ánh xạ từ mã nhân viên tới phòng hiện tại.
+
+Đọc thành viên của một phòng qua lọc cùng ánh xạ giúp tránh hai bản quan hệ độc lập. Ghi một phòng mới cho cùng mã tự thay quan hệ cũ, nên hai truy vấn phòng quan sát cùng nguồn dữ liệu.
+
+Một ánh xạ đơn phù hợp khi mỗi nhân viên thuộc tối đa một phòng. Nếu cần nhiều phòng hoặc lịch sử điều chuyển, mô hình quan hệ cần lưu thêm vai trò, thời gian hiệu lực hoặc một bản ghi riêng cho mỗi lần gán.
+
 ## Tình huống thực tế
 
 Bộ phận nhân sự chuyển nhân viên sang nhóm mới trong khi hai quản lý đang xem danh sách riêng của phòng mình.

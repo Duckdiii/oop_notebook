@@ -8,6 +8,14 @@ Dùng bảng phương thức và trường để phát hiện cụm công việc
 
 Lập bảng phương thức–trường và dùng kết nối bắc cầu để nhận ra các cụm trách nhiệm.
 
+## Lý thuyết
+
+Cohesion đo mức các phần của một lớp cùng phục vụ một mục đích. Một cách khảo sát là lập quan hệ giữa phương thức và những trường nó sử dụng. Hai phương thức có trường chung tạo cạnh trong đồ thị.
+
+Tìm các thành phần liên thông, kể cả đường nối bắc cầu. Nếu A dùng chung trường với B và B dùng chung trường với C, cả ba thuộc cùng cụm dù A và C không có trường chung. Ví dụ dùng duyệt đồ thị để đếm cụm.
+
+Đồ thị là dấu hiệu để xem xét, không tự quyết định ranh giới. Logger dùng bởi mọi phương thức có thể nối những trách nhiệm vốn rời nhau. Ngược lại, một quy tắc nghiệp vụ có thể liên kết hai nhóm dù chúng đọc các field khác nhau.
+
 ## Tình huống thực tế
 
 Một lớp quản lý đơn chứa cả phí và thông tin gửi thông báo. Nhóm phát triển muốn biết phần nào có thể tách trước khi đổi chức năng.

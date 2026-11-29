@@ -8,6 +8,16 @@ Saga điều phối nhiều bước, mỗi bước commit cục bộ. Bù trừ 
 
 Mô hình hóa giữ hàng và trả hàng như hai bước nghiệp vụ, rồi kiểm xử lý hai thông báo thất bại chỉ trả tồn một lần.
 
+## Lý thuyết
+
+Saga điều phối các giao dịch cục bộ cho một quy trình qua nhiều ranh giới. Mỗi bước đã commit có thể quan sát được. Khi bước sau thất bại, một hành động bù trừ đưa hệ thống về trạng thái nghiệp vụ chấp nhận được.
+
+Ví dụ giữ hàng trước và giải phóng khi thanh toán thất bại. Việc bỏ bản ghi giữ chỗ cùng lúc hoàn tồn giúp lần bù trừ tiếp theo không cộng lại. Bù trừ tạo thêm hành động có dấu vết để theo dõi.
+
+Một số việc đã xảy ra khó đảo ngược hoàn toàn, chẳng hạn thông báo đã gửi. Thiết kế saga cần ghi trạng thái, retry có thể phục hồi và quyết định bước nào đảo được. Chọn orchestration hoặc phản ứng theo sự kiện dựa trên khả năng quan sát luồng.
+
+Đọc thêm. [Saga trên Azure Architecture Center](https://learn.microsoft.com/azure/architecture/patterns/saga)
+
 ## Tình huống thực tế
 
 Checkout giữ hàng trước khi yêu cầu thanh toán. Nếu thanh toán bị từ chối, hệ thống kho phải giải phóng phần giữ để khách khác mua.

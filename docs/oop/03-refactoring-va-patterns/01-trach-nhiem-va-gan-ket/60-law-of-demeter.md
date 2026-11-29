@@ -8,6 +8,14 @@ Tránh phụ thuộc vào cấu trúc sâu của object khác. Đặt câu hỏi
 
 Đặt câu hỏi về vùng giao qua một hợp đồng cấp nghiệp vụ và chứng minh hai cách lưu vùng cho cùng mức phí.
 
+## Lý thuyết
+
+Law of Demeter hướng sự phụ thuộc về các cộng tác viên trực tiếp. Chuỗi truy cập qua nhiều đối tượng có thể buộc caller biết chi tiết mạng quan hệ của chúng. Mục tiêu là giảm kiến thức phải cập nhật khi cấu trúc bên trong đổi.
+
+Bộ tính phí hỏi `deliveryZone()` qua `DeliveryOrder`. Một đơn lấy vùng từ địa chỉ, đơn khác giữ vùng trực tiếp. Hai kiểu có thể đổi cách lưu mà vẫn trả cùng thông tin cần tính phí.
+
+Số dấu chấm chỉ là dấu hiệu. Chuỗi builder hoặc phép xử lý dữ liệu có thể hợp lý trong khi một chuỗi ngắn vẫn lộ cấu trúc miền. Nên đặt câu hỏi theo khái niệm nghiệp vụ mà đối tượng có thể trả lời tự nhiên.
+
 ## Tình huống thực tế
 
 Đơn giao tận nhà lưu địa chỉ đầy đủ, còn đơn nhận tại điểm hẹn lưu vùng trực tiếp. Công cụ báo phí xử lý cả hai mà không cần biết cấu trúc lưu.

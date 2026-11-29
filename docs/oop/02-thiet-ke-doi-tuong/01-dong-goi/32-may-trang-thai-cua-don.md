@@ -8,6 +8,14 @@ Liệt kê các lệnh hợp lệ theo trạng thái. Báo lỗi trước khi s�
 
 Lập bảng trạng thái theo từng lệnh và kiểm thử thao tác hợp lệ, vượt bước và thao tác sau hủy.
 
+## Lý thuyết
+
+Máy trạng thái định nghĩa các trạng thái cùng lệnh có thể chuyển giữa chúng. Bài có nháp, xác nhận, giao và hủy. Lệnh giao chỉ áp dụng khi đơn đã xác nhận. Lệnh hủy trong ví dụ áp dụng ở nháp.
+
+Mỗi lệnh chọn nguồn và đích, rồi `transition` kiểm trạng thái nguồn trước khi ghi. Quy tắc này giữ các điều kiện cùng một chỗ mà vẫn có tên nghiệp vụ rõ ràng cho caller.
+
+Có thể lập bảng với một hàng cho mỗi trạng thái và cột cho mỗi lệnh. Điền đích cho lệnh được phép và lỗi cho trường hợp còn lại. Bảng là đầu vào tốt cho kiểm thử, đặc biệt khi thêm hoàn trả hoặc hủy sau xác nhận.
+
 ## Tình huống thực tế
 
 Ứng dụng giao nhận nhận lệnh giao từ một tiến trình tự động. Khi đơn còn nháp, tiến trình phải nhận lỗi và giữ bản nháp để xử lý tiếp.

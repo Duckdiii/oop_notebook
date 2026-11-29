@@ -8,6 +8,16 @@ Repository định nghĩa cách đọc và ghi theo nhu cầu miền. Unit of Wo
 
 Dùng Unit of Work gom cập nhật đơn và outbox, rồi chứng minh lỗi ở bước ghi sự kiện làm cả cụm giữ nguyên.
 
+## Lý thuyết
+
+Repository mô tả thao tác truy cập mô hình. Unit of Work theo dõi các thay đổi thuộc cùng đơn vị nghiệp vụ và phối hợp việc ghi. Application service thường chọn phạm vi giao dịch cho một lệnh, còn repository có thể tham gia giao dịch đó.
+
+Ví dụ `transact` tạo một tập thay đổi tạm. Lệnh sửa bản đơn và thêm outbox vào tập đó. Nếu tất cả thao tác thành công, store công bố snapshot. Ngoại lệ trước bước công bố giữ trạng thái trước lệnh.
+
+Trong hệ thật, tính nguyên tử phụ thuộc cả hai lần ghi tham gia cùng giao dịch của kho. Hai repository tự commit hoặc hai kho độc lập không tự có đảm bảo này. Kiểm thất bại ở lần ghi thứ hai để phát hiện ranh giới đặt sai.
+
+Đọc thêm. [Unit of Work của Martin Fowler](https://martinfowler.com/eaaCatalog/unitOfWork.html)
+
 ## Tình huống thực tế
 
 Quy trình xác nhận đơn ghi hai bảng. Khi gặp ràng buộc lỗi ở bảng sự kiện, bộ phận vận hành cần thấy đơn vẫn ở trạng thái cũ.
