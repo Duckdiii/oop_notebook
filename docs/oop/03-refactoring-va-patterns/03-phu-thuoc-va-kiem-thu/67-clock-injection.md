@@ -16,6 +16,20 @@ Vé so instant hiện tại với hạn qua `Clock`. Đo thời lượng dùng h
 
 Test hạn dùng `Clock.fixed` để chọn mốc sát ranh giới. Test thời lượng truyền nguồn tick giả để mô phỏng công việc tăng 25 đơn vị. Cách này tránh chờ thật và cho kết quả tất định.
 
+### Cơ chế và hợp đồng
+
+Wall clock trả lời thời điểm đặt trên lịch, còn nguồn elapsed time trả lời bao lâu đã qua. `Instant` so hạn trên trục chung. `LocalDate` phụ thuộc zone. `System.nanoTime` chỉ có nghĩa khi lấy chênh trong cùng JVM, không thể biến thành ngày giờ.
+
+### Đối chiếu thiết kế
+
+Dùng `Clock.fixed` kiểm trước hạn, đúng hạn, sau hạn. Với timer giả, cho tick tăng đúng 25 để không phải ngủ. Thay đổi giờ hệ thống hoặc daylight saving có thể đổi phép tính theo calendar. Nếu quy tắc là trong 24 giờ thì phải phân biệt với hết ngày hôm sau tại một zone.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Điều kiện dùng 30 giây timeout nên dựa trực tiếp vào ngày giờ của hệ thống không?
+
+**Đáp án.** Dùng chênh lệch từ nguồn đơn điệu để đo khoảng thời gian. Dùng Clock để xác định hạn theo lịch nếu đó là yêu cầu nghiệp vụ.
+
 Đọc thêm. [Tài liệu Clock của Java 17](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html) · [Tài liệu System.nanoTime của Java 17](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/System.html#nanoTime%28%29)
 
 ## Tình huống thực tế

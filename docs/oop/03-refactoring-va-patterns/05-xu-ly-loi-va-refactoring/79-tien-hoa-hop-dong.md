@@ -16,6 +16,20 @@ Bài thêm tùy chọn `label`. Khi khóa chưa được gửi, mặc định v�
 
 Thay kiểu, đổi giá trị mặc định hoặc đổi ý nghĩa null có thể là thay đổi phá vỡ. Ghi lại hợp đồng và dùng test chạy với mẫu request thật đã hỗ trợ trước khi quyết định kế hoạch chuyển đổi.
 
+### Cơ chế và hợp đồng
+
+Tương thích chữ ký, tương thích nhị phân và tương thích hành vi là ba câu hỏi. Java interface có thể thêm default method để giảm yêu cầu sửa các lớp triển khai, nhưng mặc định mới vẫn có thể làm thay đổi hành vi hoặc gây xung đột khi có nhiều interface.
+
+### Đối chiếu thiết kế
+
+Bài minh họa thêm field `label` vào request và giữ mặc định cũ. Dùng cả fixture client cũ và mới để kiểm. Nếu dự định bỏ tên cũ hoặc đổi giá trị mặc định, công bố giai đoạn tương thích và kiểm cả client đã lưu payload cũ. Hợp đồng dữ liệu chi phối hành vi qua nhiều bản deploy.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Thêm một phương thức default hoặc field tùy chọn có luôn tương thích không?
+
+**Đáp án.** Không. Còn phải xem mặc định, xung đột, serialization và kết quả mà các caller hiện tại quan sát được.
+
 ## Tình huống thực tế
 
 API xuất đơn thêm nhãn tùy chọn cho client mới. Client in hóa đơn cũ vẫn cần cùng nội dung khi không gửi nhãn.

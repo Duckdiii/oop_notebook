@@ -16,6 +16,20 @@ Bài CSV bọc cả ô trong ngoặc kép và nhân đôi mọi dấu ngoặc k�
 
 Một bộ xuất bảng hoàn chỉnh còn phải thống nhất về nhiều ô, thứ tự cột và mã hóa tệp. So fixture chứa dấu phẩy, dấu ngoặc và xuống dòng giúp phân biệt lỗi escape với lỗi chuyển đổi byte.
 
+### Cơ chế và hợp đồng
+
+Thoát ký tự phụ thuộc đích. Ô CSV có thể bọc dấu ngoặc kép và nhân đôi dấu ngoặc kép bên trong. JSON có các quy tắc riêng cho dấu gạch chéo, ngoặc kép và ký tự điều khiển. Base64 là mã hóa byte thành văn bản, có thể giải ngược, và không thay việc serialize JSON.
+
+### Đối chiếu thiết kế
+
+Giữ hợp đồng `Exporter` cấp ứng dụng, còn từng adapter chọn bộ mã hóa phù hợp. Khi thêm định dạng thật, dùng parser hoặc serializer chuẩn cho bảng/nội dung đầy đủ thay vì nối chuỗi tùy ý. Test round-trip qua parser của định dạng, nhất là dữ liệu có dấu phẩy, dấu nháy và xuống dòng.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Có thể dùng hàm escape CSV rồi nhúng chuỗi đó trực tiếp vào JSON không?
+
+**Đáp án.** Không. Hai định dạng có ngữ pháp khác nhau. Áp dụng bộ mã hóa cho đúng ngữ cảnh đầu ra.
+
 ## Tình huống thực tế
 
 Công cụ xuất danh mục cần xử lý mô tả chứa dấu phẩy, ngoặc kép và xuống dòng trước khi gửi cho hệ thống khác.

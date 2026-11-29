@@ -16,6 +16,20 @@ Nhờ chuẩn hóa tại constructor, bình đẳng theo cả tử và mẫu c�
 
 2/4 trở thành 1/2, 2/−4 trở thành −1/2 và 0/5 thành 0/1. Chuẩn hóa đầu vào một lần giúp phép so và làm khóa nhất quán, đổi lại mỗi lần tạo có chi phí tính ước chung.
 
+### Cơ chế và hợp đồng
+
+Phép cộng hai phân số có thể viết theo công thức `a/b + c/d = (a*d + c*b)/(b*d)`. Constructor của kết quả rút gọn và chuẩn dấu, nên phép cộng không cần sao chép xử lý đó. Các phân số đầu vào giữ nguyên.
+
+### Đối chiếu thiết kế
+
+Với mẫu dương, 0 chuẩn hóa về 0/1. Nếu muốn giảm kích thước trung gian khi cộng các số lớn, có thể dùng bội chung nhỏ nhất hoặc giảm qua ước chung trước phép nhân. `BigInteger` tránh tràn kiểu nguyên cố định nhưng vẫn có chi phí theo độ dài số.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** 1/6 cộng 1/3 cho phân số chuẩn nào và operand nào thay đổi?
+
+**Đáp án.** Kết quả 1/2. Hai phân số đầu vào không đổi nếu mô hình bất biến.
+
 ## Tình huống thực tế
 
 Công cụ lập công thức lưu 1/2 khẩu phần và 2/4 khẩu phần dưới cùng một giá trị để so công thức.

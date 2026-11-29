@@ -61,6 +61,18 @@ Tra cứu theo bài toán. [Patterns of Enterprise Application Architecture củ
 | [OOP-Junior](https://github.com/taovietducofficial/OOP-Junior) | 56–80 | [Refactoring và mẫu thiết kế](../oop/03-refactoring-va-patterns/README.md) |
 | [OOP-Competitive](https://github.com/taovietducofficial/OOP-Competitive) | 81–100 | [OOP trong doanh nghiệp](../oop/04-oop-doanh-nghiep/README.md) |
 
+## Đọc sâu theo nhóm bài
+
+| Nhóm bài | Đọc phần nào và đối chiếu điều gì |
+| --- | --- |
+| **01–10** · Lớp, trạng thái và giá trị | Đọc phần trường instance, constructor và record trong [Javanotes chương 5](https://math.hws.edu/javanotes/c5/index.html). So sánh hai cách biểu diễn dữ liệu mutable và immutable trong [Think Java 2e, chương 9–11](01-think-java-2e.pdf). |
+| **11–25** · Quan hệ, tập hợp và cách tạo | Đọc [Javanotes chương 10](https://math.hws.edu/javanotes/c10/index.html) về tập hợp, map và thứ tự. Khi đọc ví dụ gốc, tách câu hỏi ai tạo đối tượng khỏi câu hỏi ai sở hữu vòng đời. |
+| **26–39** · Bất biến, đóng gói và kế thừa | Đọc phần bất biến biểu diễn và dữ liệu nội bộ bị lộ trong [MIT Software Construction](https://ocw.mit.edu/ans7870/6/6.005/s16/classes/13-abstraction-functions-rep-invariants/). Dùng [Javanotes chương 8](https://math.hws.edu/javanotes/c8/index.html) để đối chiếu xử lý đầu vào và ngoại lệ. |
+| **40–55** · Đa hình và hợp đồng | Đọc phần behavioral subtyping trong [bài của Liskov và Wing](02-liskov-wing-behavioral-subtyping.pdf), rồi viết một kiểm thử hợp đồng dùng chung cho hai cài đặt. Đọc [Think Java 2e, chương 14 và 16](01-think-java-2e.pdf) về kế thừa và tái sử dụng. |
+| **56–80** · Refactoring và mẫu thiết kế | Dùng [danh mục refactoring của Fowler](https://refactoring.com/catalog/) để chọn phép tách phù hợp. Đọc phần đánh đổi khi dùng pattern trong [bài giảng MIT](02-mit-design-patterns.pdf), rồi kiểm đầu ra, thứ tự I/O và các đường lỗi trước và sau khi tách. |
+| **81–94** · DDD và tính nhất quán | Tra Aggregate, Entity, Value Object, Repository và Bounded Context trong [DDD Reference](04-eric-evans-ddd-reference.pdf). Đối chiếu Aggregate với [chương mẫu về Aggregates](https://ptgmedia.pearsoncmg.com/images/9780321834577/samplepages/0321834577.pdf), rồi xem Unit of Work trong [danh mục của Fowler](https://martinfowler.com/eaaCatalog/index.html). |
+| **95–100** · Mô hình đọc, sự kiện và kiến trúc | Đọc riêng [CQRS](https://learn.microsoft.com/azure/architecture/patterns/cqrs), [Event Sourcing](https://learn.microsoft.com/azure/architecture/patterns/event-sourcing), [Saga](https://learn.microsoft.com/azure/architecture/patterns/saga) và [Ports and Adapters](https://alistair.cockburn.us/hexagonal-architecture). Với mỗi mẫu, xác định vấn đề cần giải quyết, hành vi đã thấy ở Java và phép thử còn cần trên hạ tầng thật. |
+
 ## Điều khoản sử dụng tài liệu
 
 Các bản ngoại tuyến giữ nguyên nội dung và ghi công theo giấy phép gốc. Hai tài liệu MIT OpenCourseWare dùng theo [CC BY-NC-SA 4.0 và điều khoản MIT OCW](https://ocw.mit.edu/pages/privacy-and-terms-of-use/). Các nguồn có bản phân phối chính thức nhưng chưa xác nhận quyền đăng lại theo định dạng đã tải được dẫn bằng liên kết ở trên.

@@ -16,6 +16,20 @@ Ví dụ tách phép tính giá khỏi lưu và thông báo. Hàm `price()` dùn
 
 Đo khi muốn chứng minh lợi ích của việc tách. So số thao tác I/O cần để test phép tính, hoặc phạm vi cần sửa khi đổi công thức. Dùng thêm test lỗi nếu thứ tự lưu và thông báo quyết định tính nhất quán.
 
+### Cơ chế và hợp đồng
+
+Quy trình refactor an toàn gồm ghi lại hành vi hiện có, thiết lập chỗ thay cộng tác viên, di chuyển từng phần và đo lại. Có thể dùng test giữ output cũ, số lần và thứ tự ghi lưu. Nếu đồng thời sửa bug nghiệp vụ thì nên tách test và thay đổi để biết khác biệt có chủ đích.
+
+### Đối chiếu thiết kế
+
+Bài tách hàm giá thuần, còn checkout tiếp tục lưu trước khi thông báo. Đo riêng phép tính để thấy nó không gọi I/O. Với hệ thật còn quan sát nhánh lỗi như lưu thất bại phải chặn thông báo, và đo số nơi cần thay khi thêm policy mới.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Khi tách hàm giá, đổi thứ tự thông báo trước rồi mới lưu có còn là refactor giữ hành vi không?
+
+**Đáp án.** Không nếu thứ tự có thể quan sát hoặc ảnh hưởng lỗi. Giữ thứ tự qua test, rồi tách thay đổi nghiệp vụ nếu muốn đổi.
+
 Đọc thêm. [Refactoring của Martin Fowler](https://martinfowler.com/books/refactoring.html)
 
 ## Tình huống thực tế

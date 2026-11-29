@@ -16,6 +16,20 @@ Ví dụ kiểm đơn rỗng tại constructor, xung đột phiên bản qua `Or
 
 Kho bộ nhớ có thể kiểm cam kết đã mô phỏng. Nó không chứng minh cách database khóa hoặc rollback. Khi có adapter SQL, chạy test giao dịch trên nó, dùng hai kết nối cho cạnh tranh và giữ một số ít test qua đường người dùng.
 
+### Cơ chế và hợp đồng
+
+Mỗi lớp kiểm trả lời câu hỏi khác. Test miền kiểm hợp lệ và chuyển trạng thái. Contract test kiểm nghĩa cổng trên mỗi adapter. Integration test chạy adapter thật để kiểm SQL, isolation hay giao dịch. End-to-end kiểm một số đường quan trọng qua biên vận hành, kể cả ánh xạ đầu vào và đầu ra.
+
+### Đối chiếu thiết kế
+
+Ví dụ bộ nhớ minh họa stale version và endpoint nhỏ. Để chứng minh production, dùng hai kết nối đọc cùng version, ghi cạnh tranh và kiểm 1 tác dụng. Thêm test rollback khi outbox lỗi nếu lệnh cam kết atomicity. Test đầu ra quan sát được giúp refactor cài đặt mà không sửa mọi test mock.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Test fake qua hết có chứng minh ràng buộc UNIQUE hoặc transaction thật hoạt động không?
+
+**Đáp án.** Không. Fake kiểm hợp đồng đã mô phỏng. Chạy contract test và kịch bản rollback hoặc cạnh tranh trên adapter thật.
+
 ## Tình huống thực tế
 
 Nhóm phát triển cần tìm nhanh lỗi đơn trống, lỗi ghi đè phiên bản và lỗi ánh xạ request để sửa đúng tầng.

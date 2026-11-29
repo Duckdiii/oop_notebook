@@ -16,6 +16,20 @@ Interface diễn tả một vai trò mà các đối tượng có thể thực h
 
 Việc dùng chung cài đặt có thể đặt trong một collaborator thay cho lớp cha. Cân nhắc khi nhiều đối tượng đã cần những lớp cha khác nhau hoặc khi cách xuất HTML thay đổi độc lập với kiểu tài sản.
 
+### Cơ chế và hợp đồng
+
+Chọn theo câu hỏi. Interface hữu ích khi caller cần một khả năng, như xuất HTML. Abstract class hữu ích khi các triển khai có phần cài đặt và bất biến dùng chung. Interface cũng có thể có default method, nhưng không giữ trạng thái instance theo cách lớp cơ sở làm được.
+
+### Đối chiếu thiết kế
+
+Một hình ảnh có thể vừa Exportable vừa Storable. Có thể để lớp cha làm việc riêng của tài sản, còn bộ RenderHtml được truyền như collaborator nếu phần bọc thay đổi độc lập. Kết hợp interface với abstract class chỉ khi cả vai trò và hành vi chung đều xuất hiện thật.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Hai lớp cùng phải xuất HTML có bắt buộc cùng kế thừa một lớp cha không?
+
+**Đáp án.** Không. Chúng có thể cùng cài interface và dùng collaborator chung hoặc cài độc lập tùy cấu trúc.
+
 ## Tình huống thực tế
 
 Trang quản trị hiển thị tài liệu và ảnh trong cùng khung HTML. Phần hiển thị chỉ cần khả năng xuất, còn mỗi loại xác định nội dung của mình.

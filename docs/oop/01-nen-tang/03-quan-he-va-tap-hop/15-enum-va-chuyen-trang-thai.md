@@ -16,6 +16,26 @@ Bài khởi tạo đơn ở `DRAFT`. Các lệnh `confirm` và `cancel` yêu c�
 
 Từ `CANCELLED`, lệnh xác nhận bị từ chối và giá trị vẫn là `CANCELLED`. Với mô hình nhiều trạng thái hơn, bảng trạng thái × lệnh giúp rà các đường bị bỏ sót, rồi dùng test để kiểm đường được phép và đường bị chặn.
 
+### Cơ chế và hợp đồng
+
+Có thể ghi bảng chuyển tối thiểu: nháp + xác nhận → đã xác nhận, nháp + hủy → đã hủy. Mọi kết hợp khác trong ví dụ bị chặn. Enum kiểm tập trạng thái, bảng chuyển kiểm tập đường hợp lệ nên hai lớp kiểm có mục đích riêng.
+
+### Đối chiếu thiết kế
+
+Một lệnh gọi lại sau khi mất phản hồi có thể được quy định là lỗi, hoặc trả kết quả cũ nếu yêu cầu idempotency. Không để quy tắc này phụ thuộc thứ tự enum. Nếu thêm hoàn tiền, cần nêu trạng thái nào được hoàn và các hiệu ứng nào được ghi cùng chuyển trạng thái.
+
+| Trạng thái hiện tại | `confirm()` | `cancel()` |
+| --- | --- | --- |
+| `DRAFT` | Đổi sang `CONFIRMED` | Đổi sang `CANCELLED` |
+| `CONFIRMED` | Từ chối | Từ chối |
+| `CANCELLED` | Từ chối | Từ chối |
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Lưu chuỗi `CONFIRMED` hợp lệ có đủ chứng minh đường đi trước đó không?
+
+**Đáp án.** Không. Hai mốc cuối giống nhau có thể đến từ đường hợp lệ hoặc ghi trực tiếp sai quy trình. Chuyển trạng thái phải đi qua hành động có kiểm tra.
+
 ## Tình huống thực tế
 
 Nhân viên gọi xác nhận sau khi khách đã hủy đơn. Hệ thống phải giữ trạng thái hủy và dừng việc chuẩn bị hàng.

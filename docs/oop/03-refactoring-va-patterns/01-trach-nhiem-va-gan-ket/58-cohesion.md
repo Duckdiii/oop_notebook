@@ -16,6 +16,20 @@ Tìm các thành phần liên thông, kể cả đường nối bắc cầu. N�
 
 Đồ thị là dấu hiệu để xem xét, không tự quyết định ranh giới. Logger dùng bởi mọi phương thức có thể nối những trách nhiệm vốn rời nhau. Ngược lại, một quy tắc nghiệp vụ có thể liên kết hai nhóm dù chúng đọc các field khác nhau.
 
+### Cơ chế và hợp đồng
+
+Đồ thị phương thức–trường giúp nhìn ra các phần không chia sẻ trạng thái. Mô hình chiếu mỗi phương thức thành nút và nối nếu có trường chung. Tìm thành phần liên thông bao gồm các đường bắc cầu. Với cách kiểm mọi cặp như ví dụ, số cặp tăng theo bình phương số phương thức.
+
+### Đối chiếu thiết kế
+
+Cần ghi cách khảo sát. Nếu tính trường logger hay tên cấu hình chung, chúng có thể làm mọi nút liên thông giả. Nếu không tính trường được truy cập qua helper, có thể tách giả các phần vốn cùng trách nhiệm. Dùng số cụm để chọn nơi đọc sâu, rồi kiểm bằng lý do thay đổi và bất biến.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** A dùng giá, B dùng giá và thuế, C dùng thuế. Có bao nhiêu cụm?
+
+**Đáp án.** Một cụm. A nối C qua B dù A và C không có trường chung.
+
 ## Tình huống thực tế
 
 Một lớp quản lý đơn chứa cả phí và thông tin gửi thông báo. Nhóm phát triển muốn biết phần nào có thể tách trước khi đổi chức năng.

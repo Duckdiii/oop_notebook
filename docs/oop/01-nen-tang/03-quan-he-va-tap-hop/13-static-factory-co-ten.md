@@ -16,6 +16,20 @@ Bài chọn Celsius làm đơn vị nội bộ. Fahrenheit được chuyển b�
 
 32 °F tương ứng 0 °C và −40 có cùng giá trị ở hai thang. Với giá trị thập phân bất kỳ, lỗi làm tròn có thể làm hai biểu diễn gần nhau nhưng `equals` khác. Dùng độ chính xác nghiệp vụ hoặc ngưỡng riêng khi cần.
 
+### Cơ chế và hợp đồng
+
+Hai constructor `Temperature(double celsius)` và `Temperature(double fahrenheit)` có cùng chữ ký trong Java. Đổi tên biến không tạo overload. Hai factory có tên giải quyết nhầm đơn vị tại chỗ gọi và vẫn trả cùng kiểu giá trị.
+
+### Đối chiếu thiết kế
+
+Factory có thể chuẩn hóa và xác thực trước khi chuyển về cách lưu nội bộ. Nếu API chỉ chấp nhận lối vào qua factory, dùng class có constructor private hoặc một thiết kế kiểm toán được mọi đường tạo. Record bài mẫu vẫn hỗ trợ đường tạo trực tiếp theo tham số thành phần đã công bố.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Chỉ đổi tên đối số của constructor có làm Java chọn bản khác không?
+
+**Đáp án.** Không. Chữ ký phụ thuộc danh sách kiểu tham số. Hai tên factory mô tả đơn vị rõ ràng cho caller.
+
 ## Tình huống thực tế
 
 Trạm thời tiết nhận dữ liệu Fahrenheit từ một cảm biến và Celsius từ cảm biến khác, rồi đưa vào cùng báo cáo.

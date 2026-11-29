@@ -16,6 +16,20 @@ Thao tác enroll kiểm mã trùng và kiểm kích thước trước khi thêm.
 
 Với sức chứa 2, A đăng ký lần đầu thành công, A lặp không chiếm chỗ, B lấy chỗ cuối và C bị từ chối. Trong ứng dụng nhiều luồng, kiểm số chỗ và ghi danh cần diễn ra trong cùng vùng đồng bộ.
 
+### Cơ chế và hợp đồng
+
+Set phù hợp cho ràng buộc duy nhất và mẫu kiểm sĩ số. Khi cần lưu cả điểm hoặc hồ sơ, map từ mã đến Student giúp tra đúng người, hoặc một danh sách có thể được dùng chung với kiểm trùng rõ ràng. Với bảng điểm, tính trung bình cần quy định trường hợp lớp rỗng.
+
+### Đối chiếu thiết kế
+
+Duyệt n học viên để tính tổng hoặc tìm điểm cao nhất có chi phí O(n). Nếu có nhiều học viên đồng hạng, chọn trả tất cả hoặc dùng tiêu chí phụ. Khi chỉ kiểm thuộc lớp theo mã, HashSet thường cho tra trung bình O(1), tùy cách băm và phân bố khóa.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Lớp rỗng nên trả điểm trung bình 0 hay vắng kết quả?
+
+**Đáp án.** Do hợp đồng quyết định. Giá trị vắng rõ nghĩa hơn nếu cần phân biệt chưa có học viên với lớp thực sự đạt trung bình 0.
+
 ## Tình huống thực tế
 
 Hệ thống lớp học từ chối mã đã có và giữ chỗ cuối cho người đăng ký hợp lệ đầu tiên.

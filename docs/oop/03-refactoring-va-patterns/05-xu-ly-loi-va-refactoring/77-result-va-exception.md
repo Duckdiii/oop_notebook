@@ -16,6 +16,20 @@ Hết vé là kết cục hợp lệ nên trả `SOLD_OUT`. Mất kết nối kh
 
 Có thể dùng enum cho tập kết quả đơn giản, hoặc các kiểu có dữ liệu đi kèm khi cần lý do. Tránh bắt ngoại lệ rộng rồi gán cùng một kết quả nghiệp vụ, vì caller sẽ không biết đã xảy ra sự cố nào.
 
+### Cơ chế và hợp đồng
+
+Result mô hình hóa các kết quả dự kiến như được đặt hoặc hết chỗ. Kiểu có thể mang lý do và buộc caller xét từng nhánh. Exception dùng khi không thể hoàn tất hành vi đã cam kết, hoặc để chuyển lỗi qua những tầng thiếu ngữ cảnh phục hồi.
+
+### Đối chiếu thiết kế
+
+Chọn theo mức thường gặp và nơi xử lý. Hết chỗ trả kết quả để UI hiển thị. Mất kết nối không đồng nghĩa hết chỗ, nên có thể đưa lỗi kỹ thuật cho tầng retry. Cả Result và exception đều cần hợp đồng rõ. Bắt quá rộng và bỏ nguyên nhân khiến việc khôi phục mù mờ.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Nếu query kho thất bại, trả SOLD_OUT có làm API đơn giản hơn theo hướng hữu ích không?
+
+**Đáp án.** Không. Nó báo một kết cục nghiệp vụ chưa được xác minh và ngăn caller chọn thử lại đúng cách.
+
 ## Tình huống thực tế
 
 Màn hình bán vé thông báo đã bán hết khi kho trả 0. Nếu kho mất kết nối, màn hình cần báo thử lại thay vì nói hết vé.

@@ -16,6 +16,20 @@ Value object mô tả dữ liệu có nghĩa theo nội dung. Trong ví dụ, đ
 
 Địa chỉ giao trên đơn có thể cần theo dõi người sửa và thời điểm sửa nếu ứng dụng cho đổi sau đặt. Khi đó thực hiện hành động đổi riêng cho đơn, giữ lịch sử hoặc snapshot phù hợp với quy trình giao hàng.
 
+### Cơ chế và hợp đồng
+
+Hồ sơ có thể thiếu địa chỉ, còn một đơn giao tận nơi thường phải có địa chỉ đã chọn. Hai ranh giới cần hợp đồng khác nhau. Dùng `Optional<Address>` diễn tả thiếu giá trị. Null Object chỉ phù hợp nếu biểu diễn vắng mặt có hành vi trung tính, ví dụ phần hiển thị hồ sơ đọc được nhãn chưa nhập.
+
+### Đối chiếu thiết kế
+
+Không cho địa chỉ trống dùng như địa chỉ giao hợp lệ. Khi chốt giao, chọn địa chỉ hợp lệ và tạo snapshot. Bài nguồn luyện Null Object, còn notebook luyện tách giá trị lịch sử khỏi hồ sơ. Hai cách bổ sung cho hai bước trước và sau khi đặt.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Có thể dùng địa chỉ trống để qua bước tạo đơn giao hàng không?
+
+**Đáp án.** Chỉ khi use case công bố trạng thái còn thiếu và chặn giao sau đó. Một Null Object hiển thị không tự thỏa điều kiện giao.
+
 ## Tình huống thực tế
 
 Khách dọn nhà sau khi đã đặt một món cần giao về địa chỉ cũ. Lịch sử đơn vẫn phải phản ánh địa chỉ đã chọn lúc đặt.

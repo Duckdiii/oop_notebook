@@ -16,6 +16,20 @@ Với nửa khoảng `[start, end)`, đầu được tính và cuối không đ�
 
 Hai ca [9, 10) và [10, 11) chạm ở 10 nhưng được đặt liền kề. Hai ca [9, 10) và [8, 11) giao nhau. Với giờ thật, chọn kiểu thời gian và quy ước múi giờ trước khi kiểm.
 
+### Cơ chế và hợp đồng
+
+Khoảng thời gian có hai đầu, nên quy tắc chỉnh sửa cần xem cặp mới. Một thao tác `reschedule(newStart, newEnd)` kiểm cặp và cập nhật cùng lúc. Hai setter riêng có thể chặn một thay đổi hợp lệ ở bước trung gian, ví dụ dời [9,10) thành [11,12) lần lượt theo từng trường.
+
+### Đối chiếu thiết kế
+
+Điều kiện giao nhau của hai khoảng nửa mở là `startA < endB && startB < endA`. Có thể suy từ phủ định của tách rời: A kết thúc trước hoặc đúng lúc B bắt đầu, hoặc ngược lại. Quy ước cuối mở phải được dùng cả khi đọc dữ liệu lẫn tính trùng.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Khoảng [9,10) và [10,10) có thể cùng tồn tại không?
+
+**Đáp án.** Theo constructor của bài, khoảng thứ hai bị từ chối vì start phải nhỏ hơn end. Khoảng [10,11) thì hợp lệ và không giao khoảng đầu.
+
 ## Tình huống thực tế
 
 Lịch mượn phòng cho phép một ca 9:00–10:00 và ca sau bắt đầu đúng 10:00 mà không báo trùng.

@@ -16,6 +16,20 @@ Ví dụ rút mỗi cụm khoảng trắng thành một dấu cách rồi bỏ k
 
 Chuỗi chỉ có khoảng trắng thành chuỗi rỗng. Khi các nơi gọi cần quy tắc khác nhau theo ngôn ngữ hoặc cấu hình, một đối tượng lưu chính sách rõ ràng có thể phù hợp hơn hàm dùng giá trị mặc định toàn cục.
 
+### Cơ chế và hợp đồng
+
+Một utility class có thể gom hàm thuần dùng rộng rãi. Constructor private giúp ngăn tạo instance không có nghĩa. `static` hỗ trợ gọi trực tiếp nhưng không nên kéo theo cache mutable toàn cục nếu phép biến đổi cần kết quả lặp lại.
+
+### Đối chiếu thiết kế
+
+Chuẩn hóa bài này thay các cụm khoảng trắng bằng dấu cách thường, rồi bỏ hai đầu. Với tên hiển thị, giữ nguyên một số ký tự có thể quan trọng. Với nhập liệu tìm kiếm, chuẩn hóa dễ so hơn. Chọn rõ tập ký tự và thử cả khoảng trắng Unicode nếu hợp đồng nói hỗ trợ.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Một hàm static có thay đổi biến static đếm lượt gọi còn là hàm thuần không?
+
+**Đáp án.** Không. Nó gây hiệu ứng quan sát được dù chuỗi trả về có thể giữ nguyên.
+
 ## Tình huống thực tế
 
 Công cụ làm sạch tên sản phẩm cần đồng nhất dấu cách, tab và xuống dòng trước khi tìm kiếm hoặc so bản ghi.

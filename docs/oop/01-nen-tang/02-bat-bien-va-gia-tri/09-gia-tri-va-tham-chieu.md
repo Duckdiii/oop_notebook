@@ -16,6 +16,20 @@ Với kiểu tham chiếu, `==` hỏi hai biến có trỏ đến cùng đối t
 
 Hai khoản 50.000 VND được tạo riêng có tham chiếu khác nhưng bằng nhau theo nội dung. Thêm cả hai vào `HashSet` cho một phần tử. Nếu đơn vị tiền khác, cùng con số vẫn biểu diễn giá trị khác.
 
+### Cơ chế và hợp đồng
+
+Đối với kiểu giá trị tiền, kiểm ba trường hợp: cùng số cùng đơn vị, cùng số khác đơn vị và cùng đơn vị khác số. Với record hai thành phần, `equals` và `hashCode` dùng cả hai. `Set` dựa vào bình đẳng nên chọn đúng các thành phần mang nghĩa nghiệp vụ quan trọng hơn chọn thuật toán băm.
+
+### Đối chiếu thiết kế
+
+Tạo hai object bằng cùng constructor thường cho hai tham chiếu khác nhau. `equals` có thể đúng dù `==` sai. Nếu số tiền dùng `BigDecimal`, `1.0` và `1.00` có cùng thứ tự số học nhưng equals phân biệt scale. Chọn cách biểu diễn hoặc chuẩn hóa phù hợp trước khi dùng nó làm khóa.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Hai khóa có hashCode giống nhau có thể cùng tồn tại trong HashSet không?
+
+**Đáp án.** Có, nếu equals phân biệt chúng. Mã băm trùng chỉ làm tăng số lần cần so.
+
 Đọc thêm. [Hợp đồng Object trong Java 17](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html)
 
 ## Tình huống thực tế

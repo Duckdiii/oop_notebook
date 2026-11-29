@@ -16,6 +16,20 @@ Ví dụ giữ một dòng mỗi SKU và chỉ gộp nếu giá giống. Hàm h�
 
 Thêm 2 rồi 3 món cùng giá tạo số lượng 5. Thêm một món với cùng SKU nhưng giá mới bị từ chối. Một hệ thống khác có thể dùng khóa gồm cả SKU và giá để giữ hai dòng tách biệt.
 
+### Cơ chế và hợp đồng
+
+Giỏ hàng tổng hợp của tầng nền tảng cần rõ ít nhất SKU, số lượng, đơn giá và quy tắc gộp. Quyết định khóa là SKU hay cặp (SKU, đơn giá) xuất phát từ chính sách giá. Quyết định đó ảnh hưởng cả thêm hàng, xóa hàng và cách hiển thị.
+
+### Đối chiếu thiết kế
+
+Map giúp tìm dòng theo khóa thay vì duyệt danh sách. Khi báo tiền, mỗi dòng lấy số lượng × giá đã lưu rồi mới tổng hợp. Nếu nghiệp vụ cho cập nhật theo giá mới, cần báo chênh lệch và kiểm không giữ nhầm giá ở bước chốt. Một màn hình có thể hiển thị hai đợt giá như hai dòng riêng.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Thêm một SKU giá cũ rồi cùng SKU giá mới trong bản Java này thì có mất dòng cũ không?
+
+**Đáp án.** Không. Quy tắc từ chối giá xung đột được kiểm trong bước gộp, trước khi thay mapping.
+
 ## Tình huống thực tế
 
 Khách thêm sản phẩm vào giỏ trước và sau khi giá thay đổi. Cửa hàng cần chọn rõ cách xử lý thay vì tự gộp hai giá.

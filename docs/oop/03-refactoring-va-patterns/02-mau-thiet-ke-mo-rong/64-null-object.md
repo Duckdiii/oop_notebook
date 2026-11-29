@@ -16,6 +16,20 @@ Trong checkout, việc không ghi log có thể hợp lệ, nhưng thiếu phư�
 
 Với chức năng quan trọng như ghi kiểm toán bắt buộc, triển khai im lặng có thể che lỗi vận hành. Xác định rõ khi nào hành vi trống được phép và kiểm cấu hình để tránh vô tình lắp Null Object ở môi trường thật.
 
+### Cơ chế và hợp đồng
+
+Null Object tạo một giá trị hợp lệ khi thao tác trung tính có ý nghĩa. `Logger.NONE` do nothing và caller vẫn dùng hợp đồng gửi log. Giá trị này khác với lỗi cấu hình hoặc trường hợp chưa biết cần quyết định trước khi hành động.
+
+### Đối chiếu thiết kế
+
+So `Optional<Customer>` khi kết quả có thể thiếu với `Logger.NONE` khi chế độ tắt log là hợp lệ. Optional đẩy lựa chọn xử lý vắng mặt tới nơi hiểu nó. Null Object gom hành vi trung tính tại chính object. Khi việc bỏ thao tác có hậu quả, ưu tiên báo trạng thái thiếu rõ ràng.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Có nên thay cổng thanh toán chưa cấu hình bằng gateway im lặng trả thành công không?
+
+**Đáp án.** Không. Thành công là tác dụng nghiệp vụ thật. Thiếu cổng phải được phát hiện trước khi khẳng định đã thu tiền.
+
 ## Tình huống thực tế
 
 Một bài kiểm thử checkout chỉ quan tâm kết quả, nên có thể dùng logger không ghi gì. Phương thức giao vẫn cần có để xử lý đơn.

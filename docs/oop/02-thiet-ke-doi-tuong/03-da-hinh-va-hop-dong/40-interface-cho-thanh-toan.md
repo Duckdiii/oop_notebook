@@ -16,6 +16,20 @@ Trong ví dụ, gateway trả `ACCEPTED` hoặc `DECLINED` và caller không c�
 
 Có thể test cùng checkout với gateway luôn từ chối hoặc cổng chấp nhận một số tiền. Kiểm thử adapter thật cần kiểm việc ánh xạ và tương thích nhà cung cấp riêng, ngoài test hợp đồng ở lõi.
 
+### Cơ chế và hợp đồng
+
+Tách quyết định chọn nhà cung cấp khỏi luồng thanh toán. Checkout cần kiểu kết quả đã chuẩn hóa và tiền điều kiện số tiền. Một bảng tra hoặc cấu hình ánh xạ phương thức thanh toán tới gateway giữ việc chọn triển khai ở một nơi, thay vì kiểm chuỗi nhà cung cấp ở mỗi bước.
+
+### Đối chiếu thiết kế
+
+Phí thanh toán và tác dụng thu tiền có thể là hai hợp đồng. Phép tính phí thường thuần, còn charge có I/O. Bài nguồn minh họa đa hình cho phí, notebook minh họa cổng trả kết quả. Khi gặp timeout lúc charge, chưa biết thất bại và có thể cần đối soát hoặc retry có khóa.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Nếu thiết kế chỉ có `ACCEPTED` và `DECLINED`, timeout nên tự động ánh xạ thành DECLINED không?
+
+**Đáp án.** Không nếu ý nghĩa là chưa biết giao dịch đã thực hiện chưa. Mở rộng hợp đồng để caller phân biệt kết quả chưa xác định.
+
 ## Tình huống thực tế
 
 Cửa hàng đổi nhà cung cấp thanh toán cho một thị trường, nhưng màn hình checkout vẫn xử lý cùng hai kết quả nghiệp vụ.

@@ -16,6 +16,20 @@ Hai subtype cùng giữ `id` hợp lệ mà không sao chép quy tắc xác th�
 
 Tránh gọi hook có thể override trong constructor cha. Java có thể điều phối xuống lớp con trước khi phần trạng thái của lớp con hoàn tất. Dùng thao tác riêng hoặc final cho logic khởi tạo dùng chung.
 
+### Cơ chế và hợp đồng
+
+Trong Java 17, lời gọi constructor cha tường minh phải là lời gọi đầu tiên trong constructor con. Nếu không viết, Java có thể chèn super() không tham số. Khi lớp cha chỉ có constructor nhận mã, lớp con phải chủ động gọi overload phù hợp.
+
+### Đối chiếu thiết kế
+
+Sau khi tạo đối tượng, `super.someMethod()` là cách gọi trực tiếp cài đặt cha để bổ sung hành vi, như tính phần lương cơ sở rồi thêm phụ cấp. Điều đó khác với gọi constructor. Cân nhắc nếu việc cha thay đổi công thức làm lớp con cộng lặp phần đã có.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Lớp con có tự thừa hưởng constructor `Employee(String id)` không?
+
+**Đáp án.** Không. Nó khai constructor của mình và gọi super(id) để thiết lập phần trạng thái cha.
+
 Đọc thêm. [Đặc tả Java 17 về lớp](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html)
 
 ## Tình huống thực tế

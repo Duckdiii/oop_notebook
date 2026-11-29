@@ -16,6 +16,20 @@ Bài giữ `List` để có thứ tự topping và dùng số lượng phần t�
 
 Cỡ trung 100 cộng bắp 20 và phô mai 30 cho giá 150. Khi doanh nghiệp cho phép thêm gấp đôi topping, biểu diễn lựa chọn với số lượng thay cho vô tình nhận hai dòng giống hệt.
 
+### Cơ chế và hợp đồng
+
+Fluent interface cho phép nối lời gọi vì phương thức trả đối tượng có thể gọi tiếp. Một `PizzaOrder` mutable có thể nhận `addTopping(...).addTopping(...)` và trả `this`. Một builder cũng nối được nhưng chỉ giữ dữ liệu tạm, còn pizza hoàn chỉnh xuất hiện khi build.
+
+### Đối chiếu thiết kế
+
+Notebook kiểm trùng trong cấu hình bất biến. Với API fluent mutable của bài nguồn, xác thực từng thêm trước khi đổi danh sách và xác định khi nào giá được tính. Nếu tạo hai biến trỏ cùng đơn, chuỗi thêm qua một biến tác động đến cả hai. Có thể dùng phép cập nhật bất biến nếu cần giữ bản cũ.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Trả `this` sau addTopping có tạo một đơn mới không?
+
+**Đáp án.** Không. Nó cho phép tiếp tục gọi trên đối tượng vừa bị cập nhật. Builder chỉ tạo đối tượng sản phẩm ở bước build.
+
 ## Tình huống thực tế
 
 Kiosk đặt pizza cần ngăn một lần bấm lặp phô mai bị tính phí hai lần khi chính sách chỉ cho chọn mỗi topping một lần.

@@ -16,6 +16,20 @@ Ví dụ `add` kiểm currency trước khi cộng. Tính 10% của 55 đơn v�
 
 Quy đổi tiền tệ cần tỷ giá, mốc tỷ giá và quy tắc làm tròn riêng. Với thuế, giảm giá hoặc chia tiền theo nhiều dòng, quyết định làm tròn ở bước nào và cách phân bổ phần dư để tổng các dòng khớp tổng hóa đơn.
 
+### Cơ chế và hợp đồng
+
+Biểu diễn tiền buộc hợp đồng nêu currency, scale và lúc làm tròn. Số thực nhị phân không biểu diễn chính xác nhiều phân số thập phân như 0,1. Dùng `BigDecimal` từ chuỗi thập phân hoặc `long` theo đơn vị nhỏ nhất để kiểm chính xác. Kiểm overflow khi cộng số nguyên.
+
+### Đối chiếu thiết kế
+
+Một số tiền có nhu cầu so thứ tự và so giá trị khi scale khác. `BigDecimal.compareTo` so giá trị số học, `equals` còn xét scale. Chuẩn hóa scale theo currency hoặc nghĩa miền trước khi dùng làm khóa. Nếu phân bổ discount, giữ tổng được phân bổ đúng số tiền đã chốt và đặt quy tắc phần dư.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** 10% của 55 cent với HALF_UP cho bao nhiêu, và phép tính đó có đổi currency không?
+
+**Đáp án.** Cho 6 cent sau làm tròn. Currency vẫn là USD. Chuyển currency là một hành động khác cần tỷ giá.
+
 Đọc thêm. [Tài liệu BigDecimal của Java 17](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html)
 
 ## Tình huống thực tế

@@ -16,6 +16,20 @@ Lúc biên dịch, caller chỉ cần biết `area()` trả số. Lúc chạy, J
 
 Hợp đồng nên nói rõ đơn vị đầu vào và ý nghĩa kết quả. Thêm hình tam giác có thể chỉ cần thêm lớp mới. Nếu caller cần cả chu vi, cân nhắc một vai trò bổ sung thay vì buộc mọi kiểu hiện có triển khai hành vi chưa cần.
 
+### Cơ chế và hợp đồng
+
+Tách việc dùng lại mã và quan hệ kiểu. Một lớp trừu tượng có thể cài phương thức chung `quote(rate)` rồi gọi `area()`. Khi chạy trên Circle, lời gọi diện tích vào Circle bằng điều phối động. Bản notebook dùng interface và đặt phép tổng ở caller để phô bày cùng cơ chế ở entry point khác.
+
+### Đối chiếu thiết kế
+
+Hợp đồng nên giữ đơn vị và tính hợp lệ giống nhau cho các subtype. Nếu diện tích có thể âm hoặc trả NaN ở một loại mà caller mong tổng hữu hạn, việc cùng cài interface chưa đủ. Xác định tiền điều kiện và kết quả dùng được trước khi tổ chức cây kiểu.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Khi mã cha gọi `area()` trên một Circle, việc chọn công thức dựa vào lớp chứa lời gọi hay instance?
+
+**Đáp án.** Với phương thức instance có thể override, triển khai được chọn theo instance thực tế, dù lời gọi viết ở lớp cha.
+
 ## Tình huống thực tế
 
 Công cụ dự toán sơn tổng hợp các vùng hình tròn và chữ nhật từ một bản vẽ để tính lượng vật liệu.

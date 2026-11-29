@@ -16,6 +16,20 @@ Ví dụ giữ hàng trước và giải phóng khi thanh toán thất bại. Vi
 
 Một số việc đã xảy ra khó đảo ngược hoàn toàn, chẳng hạn thông báo đã gửi. Thiết kế saga cần ghi trạng thái, retry có thể phục hồi và quyết định bước nào đảo được. Chọn orchestration hoặc phản ứng theo sự kiện dựa trên khả năng quan sát luồng.
 
+### Cơ chế và hợp đồng
+
+Saga lưu trạng thái của tiến trình qua nhiều local transaction. Bắt đầu bằng cách liệt kê bước đã commit, bước bù tương ứng và tác dụng khó đảo ngược. Trả hàng ở kho là nghiệp vụ mới, nên có thể lỗi, được thử lại hoặc cần can thiệp qua hàng chờ riêng.
+
+### Đối chiếu thiết kế
+
+Trong orchestration một bộ điều phối nêu bước tiếp theo. Trong choreography các bước phản ứng với sự kiện. Cả hai cần mã tương quan cho từng lần chạy, quy tắc giao lặp và trạng thái nhìn thấy giữa các bước. Nếu giữ hàng hết hạn trước lúc thanh toán được xác nhận, cần định nghĩa cách xử lý sự kiện đến muộn.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Một bước bù bị gọi lặp hai lần thì có nên xem như rollback tự động của database không?
+
+**Đáp án.** Không. Bù là hành động mới đã được lập trình. Cần hợp đồng lũy đẳng và theo dõi kết quả của chính bước bù.
+
 Đọc thêm. [Saga trên Azure Architecture Center](https://learn.microsoft.com/azure/architecture/patterns/saga)
 
 ## Tình huống thực tế

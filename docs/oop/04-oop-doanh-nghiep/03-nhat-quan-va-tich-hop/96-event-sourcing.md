@@ -16,6 +16,20 @@ Ví dụ replay kiểm sequence liền kề rồi áp dụng delta để dựng 
 
 Một snapshot có thể giảm số sự kiện cần replay nếu gắn đúng version. Cần quy định tiến hóa schema sự kiện, checkpoint của projection và cách phục hồi khi replay lỗi. Đây là chi phí nên cân nhắc nếu lịch sử đầy đủ hoặc khả năng dựng lại thực sự cần thiết.
 
+### Cơ chế và hợp đồng
+
+Command xét trạng thái đã dựng và đề xuất event mới. Hàm apply dùng event đã lưu để cập nhật snapshot mà không gọi I/O hay áp lại luật ở phiên bản hiện tại. Khi giao lặp, projection dùng event ID hoặc checkpoint phù hợp. Stream thể hiện thứ tự theo version chứ không dựa vào timestamp.
+
+### Đối chiếu thiết kế
+
+Nếu thêm trường vào event, reader cần hiểu bản cũ hoặc chuyển đổi khi replay. Snapshot là tối ưu có thể dựng lại. Với ghi cạnh tranh, append cần expected stream version. Dùng event store khi cần lịch sử làm nguồn sự thật, thay vì áp dụng chỉ vì ứng dụng phát event tích hợp.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Trong replay đơn cũ, có nên gọi lại dịch vụ thanh toán hoặc áp luật giảm giá mới không?
+
+**Đáp án.** Không. Apply chỉ tái hiện điều đã ghi. Gọi I/O hoặc luật mới sẽ làm lịch sử đổi kết quả và có thể lặp tác dụng phụ.
+
 Đọc thêm. [Event sourcing trên Azure Architecture Center](https://learn.microsoft.com/azure/architecture/patterns/event-sourcing)
 
 ## Tình huống thực tế

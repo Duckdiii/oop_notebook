@@ -16,6 +16,20 @@ Hợp đồng hình chữ nhật mutable cho phép đổi chiều rộng và gi�
 
 Đặt hợp đồng chung `area()` giữ được điểm giống nhau của hai hình. Viết test dùng cùng một hợp đồng cho các triển khai để phát hiện thay đổi hành vi, kể cả khi compiler chấp nhận kiểu con.
 
+### Cơ chế và hợp đồng
+
+Xem API như hợp đồng gồm tiền điều kiện, hậu điều kiện và bất biến. Subtype không được đòi điều kiện đầu vào nghiêm hơn trong phạm vi hợp đồng cha, hoặc trả những đảm bảo yếu hơn. Nó cũng cần giữ những thay đổi trạng thái mà caller có quyền tin.
+
+### Đối chiếu thiết kế
+
+Hình chữ nhật mutable hứa setWidth giữ chiều cao. Hình vuông giữ cạnh bằng nhau nên khó đồng thời thực hiện cả hai khi đổi một cạnh. Nếu cả hai chỉ công bố area và giá trị bất biến, hợp đồng chung không còn chứa thao tác xung đột.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Có thể giải quyết chỉ bằng cách thêm exception khi width mới khác height trên hình vuông không?
+
+**Đáp án.** Vẫn vi phạm nếu hợp đồng cha cho phép giá trị đó. Đổi hợp đồng hoặc tách kiểu theo hành vi.
+
 Đọc thêm. [Bài báo của Barbara Liskov và Jeannette Wing](https://www.cs.cmu.edu/~svc/papers/view-publications-lw94.html)
 
 ## Tình huống thực tế

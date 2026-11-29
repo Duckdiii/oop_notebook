@@ -16,6 +16,20 @@ Bài giữ cả tổng và số giao dịch. `total()` chỉ quan sát số li�
 
 Một command có thể trả kết quả mô tả chính thao tác nếu API cần, ví dụ mã đơn vừa tạo. Điểm kiểm chính là caller có thể dự đoán lời gọi nào gây thay đổi. CQRS ở [bài 95](../../04-oop-doanh-nghiep/03-nhat-quan-va-tich-hop/95-cqrs-o-muc-don-gian.md) áp dụng ở cấp mô hình đọc và ghi.
 
+### Cơ chế và hợp đồng
+
+CQS bảo vệ những caller thường gọi truy vấn nhiều lần, như UI, log hoặc debug. Hai lần đọc tổng trên cùng trạng thái nên cho kết quả phù hợp và không tăng số giao dịch. Đổi một getter thành hành động ghi sẽ làm số liệu phụ thuộc cách caller quan sát trạng thái.
+
+### Đối chiếu thiết kế
+
+Đôi khi API command phải trả kết quả của tác dụng vừa thực hiện, ví dụ hàng đợi `pop` trả phần tử đã lấy. Nêu rõ tên và tác dụng. Một query nội bộ có thể memoize nếu hiệu ứng đó không làm đổi dữ liệu nghiệp vụ hay hợp đồng caller. CQRS đi xa hơn và tách hình dạng mô hình đọc/ghi.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Sau khi log gọi total thêm một lượt, số giao dịch có tăng không?
+
+**Đáp án.** Không. Query đọc số hiện tại. Chỉ command ghi giao dịch mới được làm thay đổi số đó.
+
 ## Tình huống thực tế
 
 Bảng điều khiển doanh thu tự tải lại mỗi phút. Mỗi lần xem tổng không được tạo một bản ghi bán hàng mới.

@@ -16,6 +16,20 @@ Handler registry chọn cách xử lý theo khóa, ví dụ mã định dạng b
 
 Registry hữu ích khi danh sách triển khai được lắp từ cấu hình hoặc module. Với tập nhỏ, cố định và kiểm tra được bằng enum, một switch đủ rõ. Tránh tạo mặc định âm thầm nếu mã lạ cần được quan sát.
 
+### Cơ chế và hợp đồng
+
+Strategy trả lời thuật toán nào xử lý, còn registry trả lời cách tìm thuật toán khi caller chỉ có một khóa. Ví dụ mức cấp mã report dùng chung trong cấu hình và chỗ gọi. Lắp tất cả handler, kiểm khóa trùng và chỉ mở map bất biến sau khi cấu hình hợp lệ.
+
+### Đối chiếu thiết kế
+
+Quyết định chuẩn hóa mã, phân biệt chữ hoa và xử lý thiếu. Trùng mã cần báo cả vị trí hoặc tên hai cấu hình nếu caller phải sửa. Với yêu cầu đổi registry lúc ứng dụng chạy, dựng một bản map hoàn chỉnh rồi thay snapshot để request không thấy một nửa cấu hình mới.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Nếu JSON handler và XML handler đăng ký cùng mã, handler đăng ký sau có nên thắng không?
+
+**Đáp án.** Chỉ khi hợp đồng công bố ghi đè có thứ tự. Bài từ chối trùng để phát hiện lỗi cấu hình ngay lúc lắp.
+
 ## Tình huống thực tế
 
 Trang quản trị cho phép xuất báo cáo với các định dạng đăng ký qua cấu hình triển khai.

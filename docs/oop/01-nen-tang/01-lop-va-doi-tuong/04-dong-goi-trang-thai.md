@@ -16,6 +16,20 @@ Mỗi instance khởi tạo trường `int` về 0 và giữ biến đếm riên
 
 API này giúp đổi biểu diễn hoặc cách xử lý tràn mà caller vẫn gọi cùng phương thức. Nếu nhiều luồng chia sẻ một bộ đếm, `private` chỉ giới hạn quyền truy cập. Tính nhất quán khi tăng cần cơ chế đồng bộ thích hợp.
 
+### Cơ chế và hợp đồng
+
+Một counter có thể được mô tả qua chuỗi trạng thái `0 → 1 → 2 → 0`. `increment` thay đổi đúng một instance. `value` đọc và `reset` đưa nó về trạng thái ban đầu. Có thể test sau từng lệnh để xác định chuyển đổi nào sai, thay vì chỉ đo kết quả cuối của cả chuỗi.
+
+### Đối chiếu thiết kế
+
+So hai tình huống: `b = a` tạo tên thứ hai cho cùng counter nên hai biến thấy cùng số. Hai lần `new` tạo hai bộ đếm độc lập. Nếu nhiều luồng cùng tăng, phép đọc–tăng–ghi không tự nguyên tử. `AtomicInteger` có thể xử lý một biến đơn lẻ khi hợp đồng cũng giải quyết reset và tràn số theo ý nghiệp vụ.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Nếu a và b cùng tham chiếu, sau `a.increment()` thì `b.value()` là bao nhiêu khi ban đầu là 0?
+
+**Đáp án.** Là 1. Khác tên biến vẫn có thể là cùng object.
+
 ## Tình huống thực tế
 
 Bảng đếm khách có một bộ đếm cho mỗi cửa. Khi đổi ca, nhân viên có thể đặt lại riêng cửa của mình.

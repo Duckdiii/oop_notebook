@@ -16,6 +16,20 @@ Map lưu một giá trị cho mỗi mã ca. Khi sửa 90 phút thành 30, phép 
 
 Tính mỗi lần đọc có chi phí theo số ca. Nếu tổng cần được đọc rất thường xuyên, cache hoặc lưu tổng có thể hợp lý, nhưng phải xác định cách cập nhật và kiểm nhất quán khi thêm, sửa hoặc xóa dữ liệu nguồn.
 
+### Cơ chế và hợp đồng
+
+Một giá trị dẫn xuất có thể được tính khi đọc, cache trong đối tượng, hoặc materialize ở kho dữ liệu. Mỗi lựa chọn đổi chi phí. Tính theo n ca tốn O(n) mỗi lần đọc nhưng không có cache cần làm mới. Tổng lưu sẵn đọc nhanh nhưng phải sửa đúng ở mọi đường ghi.
+
+### Đối chiếu thiết kế
+
+Nếu chấm công đọc tổng rất thường xuyên, có thể lưu tổng theo tháng và cập nhật cùng transaction với thêm, sửa, xóa ca. Khi cho phép thay một ca, cập nhật tổng phải trừ bản cũ rồi cộng bản mới. Thuộc tính có ràng buộc làm tròn nên tính theo đơn vị đã thống nhất.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Ca sáng 90 và chiều 60, sửa sáng thành 30. Tổng lưu sẵn nên cập nhật thế nào?
+
+**Đáp án.** Tổng mới là 150 − 90 + 30 = 90. Cộng 30 trực tiếp sẽ tính ca sáng hai lần.
+
 ## Tình huống thực tế
 
 Bảng công cho phép điều chỉnh ca sáng trước khi chốt tháng. Tổng thời gian cần tính lại từ các bản ghi ca hiện tại.

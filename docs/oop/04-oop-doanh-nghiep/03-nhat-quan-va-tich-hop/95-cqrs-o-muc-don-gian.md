@@ -16,6 +16,20 @@ Hai mô hình có thể dùng cùng database. Nếu projection được cập nh
 
 Đếm lượt gọi trong bộ nhớ kiểm đường gọi của ứng dụng, còn số truy vấn SQL cần kiểm trên adapter thật. Nếu giao diện phải thấy ngay kết quả vừa tạo, cân nhắc trả dữ liệu từ lệnh, đọc từ nguồn có nhất quán phù hợp hoặc hiển thị trạng thái đang đồng bộ.
 
+### Cơ chế và hợp đồng
+
+CQRS có thể bắt đầu với hai API trên cùng database. Lệnh tải aggregate để giữ bất biến. Truy vấn danh sách dùng SQL projection hoặc read table theo màn hình. Khi đọc một trang, hướng N+1 xuất hiện nếu mỗi dòng phát thêm truy vấn, và có thể sửa bằng join, group hoặc truy vấn theo lô trước khi nghĩ đến tách kho.
+
+### Đối chiếu thiết kế
+
+Nếu dùng projection bất đồng bộ, trả mã lệnh và thông báo chờ đồng bộ hoặc đọc theo yêu cầu nhất quán. Theo dõi độ trễ projection và định nghĩa sort, phân trang ổn định. Bộ đếm đọc trong ví dụ đo lời gọi cổng, không xác nhận số câu SQL mà ORM thực thi.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** CQRS có bắt buộc Event Sourcing và hai database không?
+
+**Đáp án.** Không. Có thể tách mô hình và truy vấn trên cùng kho, đọc đồng bộ. Thêm projection sự kiện khi có lý do cụ thể.
+
 Đọc thêm. [CQRS trên Azure Architecture Center](https://learn.microsoft.com/azure/architecture/patterns/cqrs)
 
 ## Tình huống thực tế

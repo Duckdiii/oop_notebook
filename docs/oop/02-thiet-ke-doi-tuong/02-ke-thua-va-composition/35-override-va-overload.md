@@ -16,6 +16,26 @@ Nếu biến có kiểu `Formatter` và lớp này chỉ khai báo `describe(Obj
 
 Dùng `@Override` để trình biên dịch bắt chữ ký gõ sai. Việc thêm một overload về sau có thể đổi cách chọn chữ ký khi biên dịch lại caller. Kiểm đặc biệt các lời gọi qua kiểu cha, kiểu con và giá trị null nếu API chấp nhận.
 
+### Cơ chế và hợp đồng
+
+Quy trình gồm hai lần chọn khác nhau. Biên dịch tìm tập ứng viên nhìn thấy từ kiểu tĩnh rồi chọn chữ ký thích hợp với kiểu tham số. Lúc chạy mới tìm triển khai override của chữ ký đã chọn trên instance. Kiểu trả về đơn thuần không đủ tạo overload.
+
+### Đối chiếu thiết kế
+
+Nếu biến kiểu cha khai `describe(Object)` thì truyền một String vẫn chọn Object ở bước biên dịch. Biến kiểu con thấy thêm `describe(String)`. Ép đối số về Object trong biến kiểu con chuyển lựa chọn trở lại chữ ký Object. Phương thức static bị che tên theo kiểu, không dispatch như instance.
+
+| Lời gọi trên cùng một `DetailedFormatter` | Chữ ký được chọn | Kết quả cho giá trị `x` |
+| --- | --- | --- |
+| `baseView.describe("x")` | `describe(Object)` | `object:x` |
+| `formatter.describe("x")` | `describe(String)` | `string:x` |
+| `formatter.describe((Object) "x")` | `describe(Object)` | `object:x` |
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** `boolean equals(Product other)` có thay `equals(Object)` mà HashSet dùng không?
+
+**Đáp án.** Không. Nó là overload. Viết đúng equals(Object) và dùng @Override để compiler kiểm.
+
 Đọc thêm. [Đặc tả Java 17 về lời gọi phương thức](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.12)
 
 ## Tình huống thực tế

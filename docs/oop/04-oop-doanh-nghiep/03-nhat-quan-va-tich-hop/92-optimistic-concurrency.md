@@ -16,6 +16,26 @@ Hai client đọc phiên bản 1. Lần ghi đầu thành công lên phiên bả
 
 Đọc lại rồi ghi thẳng sẽ ghi đè thay đổi của người khác. Nếu thử lại, đọc dữ liệu mới và đánh giá lại tiền điều kiện nghiệp vụ. Với thao tác cần người dùng chọn cách hòa nhập, trả xung đột thay vì tự ghi.
 
+### Cơ chế và hợp đồng
+
+Khóa lạc quan phát hiện xung đột ở điều kiện ghi. Câu `UPDATE orders SET version = version + 1 WHERE id = ? AND version = ?` minh họa kiểm version cùng lúc ghi. Kho thực tế vẫn có thể dùng khóa nội bộ. Điểm của mẫu là ứng dụng không giữ khóa trong suốt thời gian người dùng chỉnh.
+
+### Đối chiếu thiết kế
+
+Hai phiên cùng đọc số 1, A commit thành 2, B gửi expected 1 và cập nhật 0 dòng. Dựa vào hợp đồng để phân biệt bản ghi đã bị xóa với tranh chấp nếu cần. Retry tự động phải tải lại trạng thái và áp lại quy tắc hiện thời, thay vì dán dữ liệu cũ lên bản mới.
+
+| Bước | Phiên bản trong kho | Kết quả |
+| --- | ---: | --- |
+| A và B cùng đọc | 1 | Cả hai giữ phiên bản dự kiến 1. |
+| A ghi với phiên bản dự kiến 1 | 2 | Cập nhật một hàng. |
+| B ghi với phiên bản dự kiến 1 | 2 | Cập nhật 0 hàng. Dữ liệu của A vẫn còn. |
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Sau conflict có nên lấy version mới và gửi lại nguyên dữ liệu đã chỉnh từ bản cũ không?
+
+**Đáp án.** Chỉ khi nghiệp vụ xác định đó là merge hợp lệ. Nếu không, cần đọc lại, kiểm luật và cho phép người dùng giải quyết chồng lấn.
+
 Đọc thêm. [Cơ chế xung đột phiên bản trên Microsoft Learn](https://learn.microsoft.com/en-us/ef/core/saving/concurrency)
 
 ## Tình huống thực tế

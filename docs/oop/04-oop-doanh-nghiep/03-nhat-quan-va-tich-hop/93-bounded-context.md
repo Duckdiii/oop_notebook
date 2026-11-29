@@ -16,6 +16,20 @@ Trong ví dụ, đặt hàng biết giá bán và số lượng muốn giữ. T�
 
 Dùng chung một mô hình lớn có thể khiến thay đổi giá kéo theo thay đổi bên kho. Khi thiết kế ranh giới, xác định ai sở hữu dữ liệu, ai công bố hợp đồng và cách phát hiện khi thuật ngữ hai bên đã đổi nghĩa.
 
+### Cơ chế và hợp đồng
+
+Vẽ context map theo mục đích và quyền sở hữu dữ liệu. Đặt hàng biết giá, tồn kho biết lượng khả dụng, giao vận biết mã theo dõi. SKU có thể dùng chung như định danh tích hợp nhưng mỗi bên giữ thuộc tính phục vụ luật của riêng mình.
+
+### Đối chiếu thiết kế
+
+Bounded context có thể là module trong cùng một ứng dụng. Việc chọn triển khai riêng đòi hỏi lý do như triển khai độc lập hoặc tải khác nhau. Giữa context, dùng contract rõ như `ReservationRequested` và xác định trạng thái khi tồn kho từ chối hoặc trả chậm.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Một microservice có bắt buộc đúng một lớp Product chung với tất cả service khác không?
+
+**Đáp án.** Không. Kiểu Product có thể mang nghĩa khác ở từng context. Chia sẻ hợp đồng tích hợp tối thiểu thay vì ép chung mọi thuộc tính.
+
 Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
 
 ## Tình huống thực tế

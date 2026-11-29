@@ -16,6 +16,20 @@ Caller thêm dòng qua root. Khi tổng vượt giới hạn, cả danh sách v�
 
 Aggregate được chọn theo ranh giới nhất quán, không chỉ theo quan hệ dữ liệu. Gom quá nhiều đối tượng làm thao tác ghi và khóa nặng. Tách quá nhỏ có thể khiến quy tắc cần cập nhật đồng thời khó thực thi.
 
+### Cơ chế và hợp đồng
+
+Root chịu trách nhiệm cho thay đổi trong aggregate. Một dòng hàng có thể là kiểu nội bộ, nhưng bên ngoài ra lệnh qua đơn để đảm bảo hạn mức xét cả tổng lẫn dòng. Quy tắc gồm kiểm và cập nhật trong một ranh giới. Snapshot cho phép quan sát mà khó sửa lén cấu trúc.
+
+### Đối chiếu thiết kế
+
+Nhận diện bất biến bằng việc hỏi dữ liệu nào phải đúng ngay sau lệnh. Nếu một quy tắc chỉ cần đồng bộ về sau, dữ liệu có thể thuộc aggregate khác và trao đổi qua sự kiện. Nếu hai thao tác phải cạnh tranh cùng một giới hạn, xem lại version hoặc transaction bảo vệ ở nơi lưu.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Trả List không sửa được đủ bảo vệ nếu phần tử là Line mutable không?
+
+**Đáp án.** Chưa. Caller vẫn có thể sửa trường trên Line. Trả snapshot bất biến của dòng hoặc cung cấp truy vấn hẹp.
+
 Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
 
 ## Tình huống thực tế

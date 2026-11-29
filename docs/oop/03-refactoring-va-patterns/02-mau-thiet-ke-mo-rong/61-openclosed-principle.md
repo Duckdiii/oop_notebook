@@ -16,6 +16,20 @@ Open–Closed Principle khuyến khích bổ sung biến thể qua một điểm
 
 Giữ test cho giao thường và giao nhanh để chứng minh mở rộng không đổi hành vi cũ. Khi chỉ có một biến thể và chưa thấy thay đổi, giữ thiết kế đơn giản rồi tách điểm mở rộng lúc có yêu cầu cụ thể.
 
+### Cơ chế và hợp đồng
+
+Xác định loại thay đổi muốn bảo vệ. Thêm loại phí là mở rộng tập triển khai `FeePolicy`, còn đổi đơn vị đầu vào từ gam sang một cấu trúc mới làm thay đổi cả hợp đồng. OCP không đòi mọi yêu cầu tương lai đều thêm class mà không chỉnh mã.
+
+### Đối chiếu thiết kế
+
+Một thiết kế có thể đặt kiểm điều kiện chung trong quote và giữ biến thể ở policy. Lắp policy mới ở biên, rồi chạy test cũ. Nếu mới chỉ cần một công thức, thêm điểm mở rộng trước thời điểm có biến thể có thể tạo phụ thuộc dư. Quan sát loại thay đổi lặp lại trước khi tách.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Thêm phí nhận tại quầy 0 đồng và đổi chính sách đầu vào chung có cùng mức tác động không?
+
+**Đáp án.** Không. Ca đầu thêm biến thể. Ca sau đổi điều các policy cùng cam kết và có thể cần cập nhật hợp đồng, adapter và tests.
+
 ## Tình huống thực tế
 
 Cửa hàng thêm hình thức nhận tại quầy miễn phí bên cạnh giao thường và giao nhanh, trong khi các công thức cũ vẫn áp dụng.

@@ -16,6 +16,20 @@ Template Method để lớp cha giữ trình tự thuật toán, còn lớp con 
 
 Nếu importer cần dùng nhiều bộ đọc thay đổi lúc chạy, composition với một reader được tiêm có thể phù hợp hơn một phân cấp lớp. Template Method phù hợp khi quy trình chung ổn định và các biến thể là phần nhỏ của quy trình.
 
+### Cơ chế và hợp đồng
+
+Ghi quy trình thành các bước có quyền rõ: bước bắt buộc như validate nằm trong template, bước khác theo định dạng như read là hook. Phương thức final có thể giữ thứ tự đọc → kiểm → lưu. Nếu read thất bại, hậu điều kiện là không có dòng mới.
+
+### Đối chiếu thiết kế
+
+Hook nên nhận và trả dữ liệu cần thiết, hạn chế quyền sửa trạng thái lưu trữ. Nếu nhiều thuật toán phải phối hợp theo cấu hình runtime, tiêm reader qua composition giúp đổi biến thể mà không tăng cây lớp. Cả hai cần test đường lỗi để xác nhận bước sau không chạy.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Nếu để subclass override toàn bộ phương thức importRow, tính chất nào có thể mất?
+
+**Đáp án.** Trình tự chung không còn được bảo đảm. Một subclass có thể lưu trước khi xác thực.
+
 ## Tình huống thực tế
 
 Hệ thống nhận danh mục từ dòng văn bản và dạng khóa=giá trị. Cả hai phải bỏ qua bước lưu nếu không lấy được giá trị hợp lệ.

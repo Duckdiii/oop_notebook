@@ -16,6 +16,27 @@ Trong ví dụ, cùng khóa cùng payload trả snapshot ban đầu. Xác nhận
 
 Với production, đặt lịch sử khóa, thay đổi đơn và outbox vào các transaction phù hợp với từng lệnh. Kiểm riêng gửi lặp, ghi cạnh tranh, rollback và khởi động lại. CQRS, event sourcing hoặc saga nên được chọn khi yêu cầu đọc, truy vết hoặc phối hợp nhiều ranh giới cho thấy cần thiết.
 
+### Cơ chế và hợp đồng
+
+Dự án tổng hợp nên có ma trận sự cố. Request lặp bảo vệ bằng khóa và phản hồi gốc. Hai caller ghi dựa vào version cũ xử lý bằng ghi có điều kiện. Đơn thành công nhưng chưa phát event xử lý bằng outbox cùng commit. Ba điều kiện cần bằng chứng riêng, không suy một cái thay cái khác.
+
+### Đối chiếu thiết kế
+
+Bắt đầu lõi Java thuần với snapshot, quy tắc chuyển trạng thái và policy. Thêm adapter lưu theo hợp đồng, rồi kiểm dữ liệu qua restart và rollback thật. Đo nhu cầu đọc trước CQRS, nhu cầu dựng lịch sử trước event sourcing và chỉ dùng saga khi quy trình cắt qua các transaction độc lập.
+
+| Ca kiểm thử | Dấu hiệu đạt |
+| --- | --- |
+| Cùng khóa, cùng nội dung | Cùng kết quả ban đầu, chỉ có một đơn. |
+| Cùng khóa, khác nội dung | Báo xung đột và giữ đơn cũ. |
+| Xác nhận với phiên bản đã cũ | Từ chối ghi và không thêm sự kiện. |
+| Lỗi khi chuẩn bị outbox | Trạng thái và danh sách sự kiện giữ nguyên. |
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Nếu đã có outbox thì hai request cùng khóa có được chống tạo hai đơn tự động không?
+
+**Đáp án.** Không. Outbox giữ việc khai báo sự kiện cùng thay đổi đã commit. Cần khóa lũy đẳng ở ranh giới lệnh để chứng minh chỉ tạo một đơn.
+
 ## Tình huống thực tế
 
 Lúc cao điểm, kết nối chập chờn làm khách gửi lại yêu cầu và hai tiến trình cùng xác nhận. Đơn cần được tạo một lần và sự kiện phải khớp với trạng thái đã lưu.

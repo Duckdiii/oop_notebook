@@ -16,6 +16,20 @@ Một setter gán trạng thái mới trực tiếp. Một hành động nghiệ
 
 Giá trị tồn 5 và lệnh xuất 6 cho thấy trường hợp lỗi giữ nguyên trạng thái. Trong kho thật nhiều luồng, đối tượng trong Java chỉ bảo vệ được phạm vi nó kiểm soát. Cần thêm cơ chế ghi có điều kiện hoặc khóa tại kho dùng chung.
 
+### Cơ chế và hợp đồng
+
+Mô tả nhập và xuất như lệnh miền giúp phân biệt cùng một số lượng với hai ý định trái chiều. Nhập đặt hậu điều kiện `tồn mới = tồn cũ + lượng nhập`. Xuất yêu cầu lượng dương và không vượt tồn, rồi mới thay số. Setter có thể chặn số âm nhưng không diễn tả lý do, người thực hiện hay hiệu ứng cần ghi.
+
+### Đối chiếu thiết kế
+
+Nếu cần điều chỉnh do kiểm kê, thêm hành động riêng thay vì lách qua setter. Một bảng lịch sử nhập–xuất có thể ghi mã thao tác và mức thay đổi cùng lần cập nhật tồn. Với nhiều người cùng xuất, khóa tại cơ sở dữ liệu hoặc phép cập nhật có điều kiện mới bảo vệ được số dư dùng chung.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Một setter kiểm `stock >= 0` thay hoàn toàn lệnh xuất được không?
+
+**Đáp án.** Nó giữ một điều kiện của giá trị cuối nhưng bỏ nghĩa của lệnh và đường tính từ tồn cũ. Caller còn có thể quyết định sai khi dựa trên số tồn đã cũ.
+
 ## Tình huống thực tế
 
 Nhân viên kho quét nhập tám sản phẩm và lấy ba sản phẩm để soạn đơn. Một yêu cầu lấy sáu chiếc phải bị từ chối khi chỉ còn năm.

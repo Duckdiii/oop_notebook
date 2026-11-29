@@ -16,6 +16,20 @@ Trong bài, `sameOrderAs` so riêng mã, còn `equals` của record snapshot so 
 
 Một kiểu dữ liệu có thể đóng vai trò khác ở ngữ cảnh khác. Địa chỉ trên đơn có thể là giá trị, trong khi một địa điểm nhận hàng cần theo dõi lịch sử bằng mã. Định danh dựa trên vòng đời miền.
 
+### Cơ chế và hợp đồng
+
+Câu hỏi phân loại hữu ích là nếu hai bản có thuộc tính giống nhau, nghiệp vụ có phân biệt chúng không? Hai đơn cùng giá vẫn là hai đơn nếu mã khác. Hai địa chỉ có thành phần đã chọn giống nhau có thể dùng thay nhau trong việc in nhãn.
+
+### Đối chiếu thiết kế
+
+Một entity được theo dõi qua thay đổi. Một snapshot record có thể giữ cả mã và trạng thái, với equals của snapshot so toàn bộ dữ liệu. Định nghĩa `sameOrderAs` cho câu hỏi về identity. Nếu dùng entity làm khóa, tránh đưa trạng thái mutable vào phép băm.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Hai snapshot cùng đơn nhưng khác trạng thái có phải cùng bản quan sát không?
+
+**Đáp án.** Không, chúng là hai ảnh trạng thái khác nhau của cùng thực thể. So theo identity hoặc theo toàn bộ snapshot tùy câu hỏi.
+
 Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
 
 ## Tình huống thực tế

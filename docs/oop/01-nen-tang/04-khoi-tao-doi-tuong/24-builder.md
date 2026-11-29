@@ -16,6 +16,20 @@ Kiểm tra ở builder có thể báo sớm từng tham số, nhưng constructor
 
 Một builder có CPU và RAM tạo cấu hình thiếu ổ đĩa. Thêm tùy chọn ổ đĩa sau đó chỉ đổi lần build tiếp theo. Khi chỉ có một vài tham số rõ nghĩa, factory có tên hoặc constructor có thể diễn đạt đủ ý với ít mã hơn.
 
+### Cơ chế và hợp đồng
+
+Builder và đối tượng sản phẩm có vòng đời riêng. Builder có thể giữ field chưa đầy đủ cho tới lúc build, còn Computer phải hợp lệ sau constructor. API fluent trên builder chỉ mô tả cách điền dữ liệu, không phải bằng chứng sản phẩm bất biến.
+
+### Đối chiếu thiết kế
+
+Nếu thêm danh sách ổ đĩa hoặc thiết bị, cần sao snapshot khi build để cấu hình cũ không bị đổi bởi thao tác tiếp theo. Nếu trợ giúp có mặc định, ghi rõ giá trị nào cố định và giá trị có thể đặt lại. Đối tượng với vài trường bắt buộc có thể dùng factory tên rõ thay cho builder.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Build hai lần từ một builder rồi sửa RAM, bản đã build trước có đổi không?
+
+**Đáp án.** Không, nếu sản phẩm giữ trạng thái riêng và sao dữ liệu con mutable tại thời điểm build.
+
 ## Tình huống thực tế
 
 Màn hình lắp máy có nhiều thành phần tùy chọn. Người dùng có thể lưu hai phương án khác ổ đĩa từ cùng lựa chọn ban đầu.

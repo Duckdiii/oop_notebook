@@ -16,6 +16,20 @@ Bài đồng bộ trên mỗi instance `Order`, nên kiểm và tăng tổng k�
 
 `synchronized` chỉ phối hợp các luồng dùng cùng instance trong một tiến trình. Nếu nhiều tiến trình dùng cùng database, cần transaction tương ứng hoặc ghi có điều kiện và kiểm lại bất biến khi phiên bản xung đột. Chọn ranh giới nhỏ nhất vẫn bảo vệ được quy tắc.
 
+### Cơ chế và hợp đồng
+
+Tìm ranh giới bằng một bất biến phải đúng ngay sau lệnh. Nếu muốn giữ hạn mức của tổng đơn, root cần đọc và đổi các dòng đang tham gia tổng như một thay đổi nhất quán. Hai đơn độc lập không cùng tiêu thụ một hạn mức trừ khi miền có thêm quy tắc chung.
+
+### Đối chiếu thiết kế
+
+Ví dụ khóa theo từng instance. Hai giao dịch đọc cùng tổng cũ ở database cần condition theo version hoặc khóa đọc–ghi tại kho. Hạn mức của nhiều đơn có thể thuộc aggregate hạn mức riêng hoặc cần cách phối hợp khác. Dùng sự kiện chỉ khi luật cho phép nhất quán về sau, kèm chính sách bù khi không giữ được.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Chia mỗi Line thành một aggregate độc lập thì root nào chịu trách nhiệm tổng đơn?
+
+**Đáp án.** Cần một nơi bảo vệ hạn mức qua thao tác ghi nhất quán. Nếu mỗi dòng sửa độc lập mà không có cơ chế đó, việc chia đã làm mất bất biến tổng.
+
 Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
 
 ## Tình huống thực tế

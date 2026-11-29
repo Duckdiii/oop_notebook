@@ -16,6 +16,20 @@ Dependency Inversion nói về hướng phụ thuộc giữa chính sách và ch
 
 Dependency injection là cách đưa triển khai vào, còn Dependency Inversion quyết định hợp đồng thuộc về đâu và mang ngôn ngữ nào. Chỉ thêm interface mang nguyên kiểu dữ liệu của SDK vẫn giữ phụ thuộc từ core vào chi tiết.
 
+### Cơ chế và hợp đồng
+
+DIP là hướng mũi tên phụ thuộc trong mã nguồn. Tầng quy tắc định nghĩa `NotificationPort` bằng kiểu dữ liệu nghiệp vụ. Adapter import cổng và chuyển sang SDK. Trong thời gian chạy core gọi adapter qua interface, dù trong mã adapter mới phụ thuộc kiểu của core.
+
+### Đối chiếu thiết kế
+
+Đặt interface lớn chứa `query(sql)` vẫn khiến core biết SQL. Cổng nên đặt theo câu hỏi ứng dụng như tìm đơn hoặc báo đã xác nhận. Tiêm triển khai là kỹ thuật lắp ghép. Đảo hướng phụ thuộc là quyết định về ai sở hữu hợp đồng và loại dữ liệu nào đi qua.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Một lớp core nhận interface qua constructor, nhưng tham số interface là đối tượng từ SDK. Đã đạt DIP đầy đủ chưa?
+
+**Đáp án.** Chưa. Core vẫn cần kiểu SDK. Ánh xạ sang dữ liệu của core ở adapter.
+
 ## Tình huống thực tế
 
 Hệ thống thêm nhà cung cấp gửi thông báo mới, trong khi cách tính phí và lúc xác nhận đơn vẫn thuộc ứng dụng.

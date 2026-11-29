@@ -16,6 +16,20 @@ Constructor là điểm thiết lập trạng thái đầu tiên. Compact constr
 
 Với điều kiện `score < 0 || score > 10`, hai đầu mút 0 và 10 đều hợp lệ. `isBlank()` loại cả chuỗi chỉ có khoảng trắng. Nếu kiểu về sau cho sửa điểm, thao tác sửa cũng phải giữ miền giá trị đã chọn.
 
+### Cơ chế và hợp đồng
+
+Bất biến trả lời cái gì luôn đúng trên một hồ sơ. `0 <= score && score <= 10` là bất biến. `score >= passingScore` là câu hỏi nghiệp vụ và điểm rớt vẫn có thể hợp lệ. Một phương thức `summary()` có thể gọi `isPassed()` trên cùng instance thay vì nhúng lại ngưỡng, giúp đổi ngưỡng ở một nơi.
+
+### Đối chiếu thiết kế
+
+Constructor nên kiểm trạng thái cần tồn tại suốt vòng đời. Quy tắc phụ thuộc lớp học hoặc một ngày cụ thể có thể thuộc policy bên ngoài. Với số nguyên, cận dưới và cận trên cần test riêng. Nếu thêm điểm lẻ bằng double, NaN sẽ cần kiểm tường minh vì hai phép so thứ tự đơn giản không bắt được nó.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Có nên chặn tạo hồ sơ điểm 4 nếu ngưỡng đạt là 5?
+
+**Đáp án.** Không. Điểm 4 nằm trong miền hợp lệ. Quy tắc đạt hay không được quyết định riêng bằng hành vi hoặc policy.
+
 Đọc thêm. [Đặc tả Java 17 về lớp](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html)
 
 ## Tình huống thực tế

@@ -16,6 +16,20 @@ Hợp đồng trả lỗi nên diễn tả kết quả mà caller dùng để qu
 
 Dùng kênh giả đếm lời gọi để chứng minh lúc nào đường dự phòng chạy. Khi số nhà cung cấp tăng, giữ phân loại lỗi trong adapter và quyết định thử lại ở nơi điều phối theo hợp đồng chung.
 
+### Cơ chế và hợp đồng
+
+Thất bại nghiệp vụ vĩnh viễn và thất bại kỹ thuật tạm thời dẫn đến hành động khác. Sai địa chỉ yêu cầu sửa dữ liệu. Network timeout có thể là chưa có xác nhận. Lỗi tạm thời có thể được thử lại với giới hạn hoặc chuyển sang kênh dự phòng theo hợp đồng.
+
+### Đối chiếu thiết kế
+
+Nếu thông báo đã gửi nhưng phản hồi bị mất, fallback có thể gửi lần nữa. Xác định mã thông báo, cách nhận diện lần gửi lặp và cơ chế đối soát với nhà cung cấp. Chỉ thử lại khi tác dụng phụ chịu được việc lặp hoặc có cơ chế giảm trùng.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Khi nào fallback nên chạy trong ví dụ, và điều gì cần bổ sung cho production?
+
+**Đáp án.** Chỉ khi trạng thái trả về là TIMEOUT. Hệ thật còn cần chính sách xác định gửi trùng và cách xử lý nếu lần gửi chính thực ra đã hoàn tất.
+
 ## Tình huống thực tế
 
 Dịch vụ nhắc lịch chuyển sang kênh phụ khi nhà cung cấp chính không phản hồi. Địa chỉ sai cần sửa dữ liệu khách hàng.

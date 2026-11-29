@@ -16,6 +16,20 @@ Temporal coupling xuất hiện khi một thao tác chỉ hợp lệ sau một b
 
 Một quy trình có giai đoạn tự nhiên, như đơn nháp rồi xác nhận, vẫn cần thứ tự. Khi đó mô hình trạng thái hoặc các kiểu riêng có thể diễn tả bước nào hợp lệ, thay vì yêu cầu caller nhớ thứ tự qua tài liệu.
 
+### Cơ chế và hợp đồng
+
+Temporal coupling thường thể hiện thành `new → init → use`. Chữ ký cho phép caller quên init, đồng thời test dễ dựng một object chưa hợp lệ. Chuyển dữ liệu bắt buộc vào constructor hoặc factory giữ tiền điều kiện trước lúc object xuất hiện trong API.
+
+### Đối chiếu thiết kế
+
+Nếu thật sự có quá trình bắt đầu và dừng như tài nguyên mạng, có thể biểu diễn trạng thái qua các phương thức có kiểm, hoặc các kiểu riêng như ConfiguredClient và RunningClient. Khi đó caller thấy hợp đồng theo từng bước. Chọn cách nhẹ nhất bao phủ các chuyển tiếp thực sự tồn tại.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Một Formatter cần prefix có nên chờ tới format mới báo prefix chưa cấu hình?
+
+**Đáp án.** Không nếu thiếu prefix là lỗi khởi tạo. Từ chối tại constructor để đảm bảo mọi Formatter có thể dùng ngay.
+
 ## Tình huống thực tế
 
 Một dịch vụ định dạng mã hóa đơn được tạo khi khởi động. Caller phải dùng ngay được dù các bước dựng phụ thuộc thay đổi thứ tự.

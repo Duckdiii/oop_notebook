@@ -16,6 +16,20 @@ Mỗi lệnh chọn nguồn và đích, rồi `transition` kiểm trạng thái 
 
 Có thể lập bảng với một hàng cho mỗi trạng thái và cột cho mỗi lệnh. Điền đích cho lệnh được phép và lỗi cho trường hợp còn lại. Bảng là đầu vào tốt cho kiểm thử, đặc biệt khi thêm hoàn trả hoặc hủy sau xác nhận.
 
+### Cơ chế và hợp đồng
+
+Luật trạng thái và luật đường đi cần kiểm riêng. Enum có thể xác nhận giá trị SHIPPED thuộc tập trạng thái. Lịch sử nghiệp vụ còn đòi một lệnh xác nhận đã xảy ra trước khi giao. Một hàng hợp lệ trong cơ sở dữ liệu chưa chứng minh được đường chuyển đã đi qua.
+
+### Đối chiếu thiết kế
+
+Lập ma trận cho từng hành động với đích và lý do từ chối. Nếu cần khôi phục đối tượng từ lưu trữ, dùng đường rehydrate có kiểm trạng thái hợp lệ và giữ quyền thay đổi qua hành động miền. Ràng buộc lịch sử đặc biệt có thể cần trạng thái bổ sung, ví dụ đã giao bao nhiêu phần.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Sau một lệnh ship khi đơn còn nháp, nên test gì ngoài việc bắt ngoại lệ?
+
+**Đáp án.** Kiểm trạng thái vẫn nháp và không có tác dụng bên ngoài như ghi giờ giao hoặc phát sự kiện báo giao.
+
 ## Tình huống thực tế
 
 Ứng dụng giao nhận nhận lệnh giao từ một tiến trình tự động. Khi đơn còn nháp, tiến trình phải nhận lỗi và giữ bản nháp để xử lý tiếp.

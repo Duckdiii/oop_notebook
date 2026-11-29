@@ -16,6 +16,20 @@ Một giá trị `double` có thể chứa NaN và vô cực ngoài số hữu h
 
 Số thực nhị phân có sai số biểu diễn. Khi kiểm diện tích của hình bán kính 2, so độ lệch giữa kết quả và `4 * Math.PI` với một ngưỡng phù hợp. Với giá trị rất lớn, bán kính hữu hạn vẫn có thể làm kết quả bình phương tràn.
 
+### Cơ chế và hợp đồng
+
+`static final` phù hợp cho hằng số π dùng chung, còn `radius` thuộc từng hình. Java đã có `Math.PI`. Với trường tham chiếu, `final` chỉ cố định giá trị tham chiếu. Với bán kính kiểu nguyên thủy trong record, giá trị bán kính không đổi. Công thức chu vi `2 * Math.PI * radius` cũng dùng chung nhưng là thuộc tính dẫn xuất khác.
+
+### Đối chiếu thiết kế
+
+Thử bán kính NaN, dương vô cực, −0.0 và bán kính cực lớn. Hai giá trị đầu không hữu hạn và −0.0 không thỏa điều kiện lớn hơn 0. Bán kính cực lớn có thể qua constructor rồi khiến diện tích vô cực. Nếu nghiệp vụ đòi kết quả hữu hạn, hợp đồng cần chặn miền bán kính hoặc kiểm kết quả tính.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Tại sao `radius <= 0` không chặn NaN?
+
+**Đáp án.** Mọi phép so thứ tự với NaN đều trả false. Kiểm `Double.isFinite` trước rồi kiểm dương.
+
 ## Tình huống thực tế
 
 Công cụ ước tính vật liệu lấy bán kính ống làm đầu vào để tính tiết diện khi người dùng đổi kích cỡ.

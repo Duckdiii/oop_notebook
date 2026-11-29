@@ -16,6 +16,20 @@ Trả về chuỗi giữ việc tạo nội dung tách khỏi I/O. Caller có th
 
 Với cùng tên và cùng mẫu, phương thức trong bài cho cùng kết quả và không sửa trạng thái. Nếu lời chào cần nhiều ngôn ngữ, mẫu hoặc locale có thể thành đầu vào rõ ràng để kết quả có thể kiểm thử theo từng trường hợp.
 
+### Cơ chế và hợp đồng
+
+Đối tượng có thể cùng tham gia một lời gọi theo hai vai trò. Khi gọi `alice.greetingFor(bob)`, `this` là Alice, còn tham số là Bob. Một phiên bản tương tác có thể đọc `other.name()` để tạo lời chào người nhận và dùng `this.name()` để biết ai gửi.
+
+### Đối chiếu thiết kế
+
+Bản Java hiện tại luyện lời chào từ trạng thái của một instance. Bài nguồn mở rộng bằng đối tượng làm đối số. Nếu cần tiếp nhận nhiều định dạng lời chào, truyền formatter có thể hữu ích. Nếu câu chào chỉ dùng tên người nhận, chấp nhận tên như giá trị có thể đủ và giảm phụ thuộc kiểu.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Trong `alice.greetingFor(bob)`, đảo thành `bob.greetingFor(alice)` có đổi vai trò không?
+
+**Đáp án.** Có. Receiver trở thành Bob, tham số trở thành Alice. Truyền tham chiếu không chuyển quyền sở hữu đối tượng.
+
 ## Tình huống thực tế
 
 Trang web và email đều cần lời chào cho cùng khách hàng, nhưng một bên hiển thị HTML và bên kia tạo nội dung thư.

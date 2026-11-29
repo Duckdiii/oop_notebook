@@ -16,6 +16,20 @@ Các phương thức so trả dấu âm, 0 hoặc dấu dương. Dùng `Integer.
 
 Khi dùng `TreeSet` hay `TreeMap`, kết quả so 0 có thể khiến hai giá trị được xem là cùng khóa dù `equals` khác nhau. Công bố quan hệ giữa thứ tự tự nhiên và equals, đặc biệt khi kiểu dùng trong tập sắp xếp.
 
+### Cơ chế và hợp đồng
+
+Định nghĩa tự nhiên và theo từng ngữ cảnh riêng. Kiểu Entry có thể sắp tự nhiên theo mã rồi điểm. Bảng điểm lại chọn điểm trước rồi mã khi hòa. Sắp xếp có thể khác nhau mà dữ liệu đầu vào và phép equals vẫn giữ nguyên.
+
+### Đối chiếu thiết kế
+
+Hàm so nên đưa thứ tự bắc cầu. `a - b` có thể tràn ở hai đầu của int. `Comparator.comparingInt` bảo toàn dấu kết quả. Khi dùng collection sắp xếp, compare trả 0 thường được xem là cùng khóa, nên cần tiêu chí phụ nếu hai bản ghi không được gộp.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Nếu comparator của TreeSet chỉ so điểm, hai học viên cùng điểm có thể xảy ra gì?
+
+**Đáp án.** Tập xem chúng là tương đương về thứ tự, nên lần thêm thứ hai có thể không tạo phần tử mới.
+
 ## Tình huống thực tế
 
 Danh bạ hiển thị mặc định theo mã, còn bảng điểm sắp theo kết quả rồi theo mã khi hòa.

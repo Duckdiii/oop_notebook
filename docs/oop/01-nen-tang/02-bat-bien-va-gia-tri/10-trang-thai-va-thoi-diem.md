@@ -16,6 +16,20 @@ Bài dùng quy ước còn hiệu lực khi `now.isBefore(expiresAt)`. Đây là
 
 Với hạn 10:00 UTC, 09:59:59.999999999 vẫn hợp lệ còn 10:00:00 thì hết hạn. Nếu nghiệp vụ quy định theo ngày địa phương, chọn múi giờ trước khi đổi ngày sang mốc so sánh.
 
+### Cơ chế và hợp đồng
+
+Vé có hai chiều mô hình khác nhau: định danh vé và hiệu lực theo thời gian. Bản Java của notebook minh họa hiệu lực bằng `Instant`. Bài nguồn minh họa kiểu dữ liệu lớp bằng bộ đếm tạo mã. Trường instance giữ mã từng vé, còn bộ đếm `static` nếu có được dùng chung trong phạm vi lớp đã nạp.
+
+### Đối chiếu thiết kế
+
+Bộ đếm đơn lẻ trong JVM có thể cấp số cho ví dụ. Nếu nhiều luồng, cần tránh hai lần tăng trùng. Nếu nhiều tiến trình hoặc cần mã tồn tại qua khởi động lại, dùng nguồn định danh bền vững. Quy tắc hết hạn vẫn nên so hai instant và độc lập với cách cấp mã.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Nếu khởi động lại tiến trình, bộ đếm static vừa dùng có tự tiếp tục từ giá trị đã cấp không?
+
+**Đáp án.** Không. Dữ liệu lớp khởi tạo lại. Mã cần tính duy nhất dài hạn phải được cấp hoặc lưu bằng cơ chế phù hợp.
+
 ## Tình huống thực tế
 
 Cổng vào sự kiện đóng quyền quét vé lúc 10:00 UTC. Máy quét ở nhiều múi giờ cần áp dụng cùng một mốc.

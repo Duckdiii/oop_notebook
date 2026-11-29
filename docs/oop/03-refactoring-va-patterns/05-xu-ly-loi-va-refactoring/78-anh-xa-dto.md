@@ -16,6 +16,20 @@ Bản ngày/tháng/năm dùng mẫu `dd/MM/uuuu` với xử lý nghiêm ngặt. 
 
 Chọn parser theo phiên bản công bố, tránh đoán dựa trên mơ hồ của chuỗi như 05/06. Nếu dữ liệu biểu diễn thời điểm thực với múi giờ, dùng kiểu có thông tin thích hợp thay vì làm mất mốc thời gian khi đổi sang LocalDate.
 
+### Cơ chế và hợp đồng
+
+DTO phục vụ một giao thức cụ thể. Mapper đổi cấu trúc và ngữ nghĩa sang kiểu miền, xử lý kiểu, null, mặc định, đơn vị và phiên bản tại biên. Dùng DTO đối tác trực tiếp trong miền biến thay đổi họ thành thay đổi nội bộ.
+
+### Đối chiếu thiết kế
+
+Ví dụ hai phiên bản ngày về cùng `LocalDate`. Dùng parse nghiêm để từ chối ngày không có thật. Nếu nguồn gửi thời điểm có offset, quyết định muốn giữ instant hay ngày nghiệp vụ trước khi đổi kiểu. Bổ sung fixture cho input mơ hồ và phiên bản không hỗ trợ.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Hai chuỗi `15/02/2026` và `2026-02-15` khác nhau. Có cần hai kiểu Reservation trong miền không?
+
+**Đáp án.** Không. Adapter biết phiên bản và có thể chuyển cả hai thành cùng ngày miền hợp lệ.
+
 ## Tình huống thực tế
 
 Đối tác gửi ngày hẹn dạng ngày/tháng/năm trên phiên bản cũ và ISO trên phiên bản mới. Miền vẫn thao tác trên cùng kiểu ngày.

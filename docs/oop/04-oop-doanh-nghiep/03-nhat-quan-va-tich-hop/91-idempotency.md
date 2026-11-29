@@ -16,6 +16,20 @@ Ví dụ map lưu phản hồi ban đầu dưới khóa khách hàng và khóa y
 
 Kho bền vững cần ràng buộc duy nhất, dấu vết payload và phản hồi để xử lý retry sau khi tiến trình dừng. Chọn thời hạn giữ khóa theo khoảng retry được hỗ trợ. Cần tính cả tình huống hai yêu cầu cùng đến trước khi bản ghi đầu tiên hoàn tất.
 
+### Cơ chế và hợp đồng
+
+Lỗi `check rồi mới thực hiện` xuất hiện khi hai request cùng đọc chưa có khóa, rồi cả hai tạo hiệu ứng. Một synchronized trong JVM hoặc một unique constraint bền vững chỉ giúp nếu việc giành quyền và ghi hiệu ứng cùng giữ hợp đồng đã chọn. Với kho thật, có thể dùng bản ghi đang xử lý hoặc cùng giao dịch với tạo đơn.
+
+### Đối chiếu thiết kế
+
+Khóa có phạm vi tenant, thao tác và thời hạn. Payload cần chuẩn hóa theo hợp đồng trước khi tạo dấu vết nếu thứ tự trường hoặc khoảng trắng không mang nghĩa. Xác định xử lý lại khi đang chạy, khi đã thành công và khi tác dụng bên ngoài chưa chắc hoàn thành. Phản hồi có thể được lưu để trả lần sau.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Hai yêu cầu cùng khóa nhưng chạy trên hai tiến trình có được bảo vệ chỉ bởi synchronized trên từng service không?
+
+**Đáp án.** Không. Chúng không chia sẻ ổ khóa. Dùng cơ chế phối hợp bền vững ở kho chung hoặc giao thức phù hợp.
+
 Đọc thêm. [Ví dụ API idempotency của Stripe](https://docs.stripe.com/api/idempotent_requests)
 
 ## Tình huống thực tế

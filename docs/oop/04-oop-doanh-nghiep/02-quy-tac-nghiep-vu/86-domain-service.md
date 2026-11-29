@@ -16,6 +16,20 @@ Domain service là nơi đặt một hành vi nghiệp vụ có ý nghĩa nhưng
 
 Tránh chuyển mọi quy tắc ra service chỉ vì entity có nhiều phương thức. Nếu quy tắc bảo vệ trạng thái của một đơn, đặt vào đơn có thể phù hợp hơn. Service miền hữu ích khi phép định giá phối hợp nhiều giá trị độc lập hoặc chính sách riêng.
 
+### Cơ chế và hợp đồng
+
+Đặt hành vi ở entity nếu nó sở hữu trạng thái và bất biến cần sửa, ví dụ `Account.withdraw` bảo vệ số dư. Domain service phù hợp khi một quy tắc thuần phối hợp nhiều giá trị mà không thuộc một thực thể riêng, như định giá cả giỏ theo chính sách áp dụng.
+
+### Đối chiếu thiết kế
+
+Application service lấy dữ liệu và gọi quy tắc theo trình tự của use case. Để domain service nhận dữ liệu đã có và trả kết quả giúp kiểm định giá không cần database. Nếu service liên tục chỉnh field riêng của entity qua setter, xem lại nơi bảo vệ bất biến. Nếu domain service cần tra dữ liệu, chọn cổng rõ theo nhu cầu miền hoặc truyền snapshot đã đọc.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Có nên đưa tất cả phương thức của Order vào OrderService vì dễ lắp qua framework không?
+
+**Đáp án.** Không. Giữ chuyển trạng thái và bất biến với Order nếu Order sở hữu chúng. Service phối hợp việc đọc, gọi hành động và lưu.
+
 Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
 
 ## Tình huống thực tế

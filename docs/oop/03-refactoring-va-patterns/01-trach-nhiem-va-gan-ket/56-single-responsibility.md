@@ -16,6 +16,20 @@ Single Responsibility Principle xét lý do thay đổi, thường xuất phát 
 
 Dùng test cũ làm tiêu chuẩn trước khi tách. Tránh đếm số phương thức để quyết định trách nhiệm, vì nhiều phương thức có thể cùng bảo vệ một bất biến. Tách khi hai nhóm thay đổi có thể tiến hóa độc lập.
 
+### Cơ chế và hợp đồng
+
+Khi xét trách nhiệm, hỏi ai yêu cầu thay đổi và một thay đổi kéo theo những gì. Thuế do quy định tài chính, bố cục do nhóm hiển thị. Một application service có thể điều phối cả hai mà vẫn có một mục đích nếu chi tiết phép tính và trình bày thuộc cộng tác viên riêng.
+
+### Đối chiếu thiết kế
+
+Kiểm bằng hai thay đổi thử. Đổi nhãn Total thành Amount không đổi số tính. Đổi chính sách tiền không đổi cách trình bày. Khi hai thao tác luôn cùng bảo vệ một bất biến, giữ chúng gần nhau. Việc tách lớp chỉ vì thấy nhiều dòng có thể làm quy tắc phải nhảy qua nhiều lớp khó đọc.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Một hàm phát hành hóa đơn gọi tính tiền và render có tự động vi phạm SRP không?
+
+**Đáp án.** Không. Nếu hàm chỉ điều phối use case, trách nhiệm quyết định thuế và định dạng có thể nằm riêng và thay đổi độc lập.
+
 ## Tình huống thực tế
 
 Bộ phận kế toán đổi quy tắc thuế, còn nhóm giao diện đổi câu hiển thị trên hóa đơn. Hai thay đổi cần được triển khai độc lập.

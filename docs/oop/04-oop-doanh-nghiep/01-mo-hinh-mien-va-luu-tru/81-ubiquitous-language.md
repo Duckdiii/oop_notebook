@@ -16,6 +16,20 @@ Ví dụ `countsAsRevenue` diễn tả tiêu chí gồm đã thanh toán và đ�
 
 Hai báo cáo có thể hợp lệ khi dùng hai định nghĩa khác nhau, ví dụ tiền đã thu và doanh thu ghi nhận theo kỳ. Khi đó đặt tên riêng cho mỗi phép tính, dùng các ví dụ có đơn hủy hoặc được hoàn tiền để xác nhận phạm vi.
 
+### Cơ chế và hợp đồng
+
+Cùng một từ có thể hợp lệ theo nhiều quy tắc. Kế toán theo ngày ghi nhận và tổng đài theo tiền đã thu có thể nhìn cùng một đơn nhưng hỏi hai số khác nhau. Đặt tên theo câu hỏi, viết ví dụ có đơn hủy hoặc hoàn tiền và cho người nghiệp vụ xác nhận.
+
+### Đối chiếu thiết kế
+
+Tạo ma trận trạng thái → có cộng hay không, rồi ánh xạ thành hàm mang nghĩa. Mã lưu trữ hoặc ordinal chỉ hỗ trợ chuyển dữ liệu và có thể đổi khi thêm enum. Khi tên nghiệp vụ đổi, rà đồng thời thuật ngữ trong test, báo cáo và cổng tích hợp liên quan.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Nếu chèn trạng thái REFUNDED ở cuối enum, một phép `status.ordinal() >= 2` có thể gây lỗi gì?
+
+**Đáp án.** Nó có thể cộng tiền đã hoàn. Dùng tiêu chí có tên dựa vào chính sách của báo cáo rồi test REFUNDED riêng.
+
 Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
 
 ## Tình huống thực tế

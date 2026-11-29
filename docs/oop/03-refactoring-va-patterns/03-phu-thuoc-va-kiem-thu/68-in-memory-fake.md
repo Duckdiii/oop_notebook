@@ -16,6 +16,20 @@ Dùng cùng contract test cho map và adapter tệp. Nếu fake dùng `put` cho 
 
 Bài kiểm cả reopen tệp để chứng minh lưu thành công qua một instance mới. Adapter tệp minh họa một writer và dữ liệu nhỏ. Các đảm bảo ghi nguyên tử, nhiều tiến trình và giao dịch cần test với adapter production.
 
+### Cơ chế và hợp đồng
+
+Stub trả dữ liệu được dựng sẵn, mock thường kiểm tương tác đã kỳ vọng, còn fake chạy một mô hình nhỏ của hợp đồng. Với kho, fake cần đúng tạo trùng, cập nhật thiếu và đọc snapshot. Không cần ép thứ tự từng dòng gọi nếu caller chỉ quan tâm kết quả.
+
+### Đối chiếu thiết kế
+
+Contract test chạy trên fake và adapter tệp trong bài. Nếu adapter thật còn unique constraint, isolation hoặc rollback, thêm test trên nó. Kiểm hợp đồng qua lượt đọc sau cập nhật và sau khi mở lại kho, thay vì chỉ kiểm `save` đã được gọi một lần.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Nếu fake kiểm create trùng còn adapter tệp ghi đè, test nghiệp vụ dùng fake có thể bỏ sót vấn đề gì?
+
+**Đáp án.** Nó qua ở bộ nhớ nhưng mất giá trị cũ khi tích hợp. Chạy cùng contract test cho cả hai adapter.
+
 ## Tình huống thực tế
 
 Đội dự án muốn test nghiệp vụ nhanh bằng bộ nhớ và có một phép thử hợp đồng chứng minh cách lưu thật xử lý cùng quy tắc tạo mới.

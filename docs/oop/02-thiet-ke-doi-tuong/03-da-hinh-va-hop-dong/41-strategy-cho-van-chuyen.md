@@ -16,6 +16,20 @@ Phương thức báo giá xác thực khối lượng theo đơn vị chung, r�
 
 Thêm phí giao hỏa tốc chỉ cần thêm strategy và cấu hình cách chọn. Nếu lựa chọn chỉ có một điều kiện nhỏ, một hàm hoặc lambda đã đủ. Tách thêm lớp khi công thức hoặc trạng thái của từng chính sách cần đứng riêng.
 
+### Cơ chế và hợp đồng
+
+Strategy cho phép chọn thuật toán theo yêu cầu. Khi người dùng đổi từ giao thường sang giao nhanh, giữ dữ liệu đơn và truyền policy khác vào phép báo giá. So với một nhánh kế thừa cho mỗi loại đơn, cách này cho các lựa chọn thay đổi độc lập với kiểu đối tượng.
+
+### Đối chiếu thiết kế
+
+Hợp đồng cần đơn vị đầu vào, tiền điều kiện và loại tiền của đầu ra. Với phí chuẩn 10.000 + 2 × số gam, 1.000 g cho 12.000. Nếu nhận 1 kg nhưng caller truyền 1 thay vì 1.000 thì đa hình vẫn biên dịch và kết quả sai. Dùng kiểu trọng lượng rõ đơn vị khi rủi ro cao.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Strategy khác handler registry ở điểm nào?
+
+**Đáp án.** Strategy là thuật toán thay thế được. Registry có thể là cách tra strategy theo khóa. Bạn có thể truyền strategy trực tiếp mà không có registry.
+
 ## Tình huống thực tế
 
 Đơn vị vận chuyển có gói giao thường và giao nhanh. Người dùng đổi gói trước khi xác nhận mà không cần tạo lớp đơn hàng mới.

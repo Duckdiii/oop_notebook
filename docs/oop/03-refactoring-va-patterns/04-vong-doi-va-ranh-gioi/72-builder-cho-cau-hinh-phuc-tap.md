@@ -16,6 +16,20 @@ Ngày nhắc là tùy chọn nhưng nếu có thì phải không muộn hơn ng�
 
 Kiểm trường hợp bỏ qua ngày nhắc, ngày trùng mốc và ngày sau mốc. Có thể dùng record hoặc factory có tên cho ít tham số. Builder hữu ích khi chuỗi thiết lập giúp caller hiểu các lựa chọn đang phối hợp ra sao.
 
+### Cơ chế và hợp đồng
+
+Builder cải thiện khả năng đọc khi nhiều tham số có cùng kiểu hoặc nhiều tùy chọn. Đặt dữ liệu luôn bắt buộc ngay khi dựng builder để giảm đường thiếu. Khi build, kiểm cả tổ hợp. Nếu một thuộc tính có mặc định, tài liệu và test phải cho biết nó được áp dụng khi nào.
+
+### Đối chiếu thiết kế
+
+Mẫu ngày nhắc cho thấy hai ngày riêng lẻ đều parse được nhưng tổ hợp sau hạn không dùng được. Builder có thể cho sửa lựa chọn nhiều lần trước build. Sản phẩm đã build giữ riêng dữ liệu. Với ít tham số hoặc ngôn ngữ có tùy chọn tên rõ, factory có thể đủ.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Validator chỉ đặt ở reminder(value) có đủ để giữ quy tắc giữa reminder và end không?
+
+**Đáp án.** Không nếu end có thể đổi sau đó hoặc có đường tạo khác. Kiểm toàn bộ cặp khi tạo sản phẩm.
+
 ## Tình huống thực tế
 
 Người dùng cấu hình gói dùng thử với hạn kết thúc và có thể bật nhắc gia hạn vào một ngày trước đó.

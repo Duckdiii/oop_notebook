@@ -16,6 +16,20 @@ Chuẩn hóa trước khi tra giúp ` vnd ` và `VND` chọn cùng giá trị. `
 
 Tập mã cấu hình thay đổi khi chạy có thể phù hợp với map bất biến được nạp từ cấu hình hơn enum. Khi đó, cần xác định cách phát hiện mã trùng và quy tắc xử lý bản cấu hình mới.
 
+### Cơ chế và hợp đồng
+
+Registry có thể chọn từ tập đóng như enum, hoặc là map cấu hình. Bài nguồn còn chỉ ra cache theo mã có thể trả lại cùng instance. Trả cùng instance là lựa chọn cài đặt khác với hợp đồng bình đẳng theo giá trị. Enum có danh tính ổn định trong phạm vi lớp đã nạp.
+
+### Đối chiếu thiết kế
+
+Với map nạp cấu hình, cần xác định việc thay cấu hình có tái sử dụng object hay tạo snapshot mới. Nếu dùng cache cho tập mã mở, cân nhắc giới hạn bộ nhớ và truy cập đồng thời. Nếu nghiệp vụ chỉ cần so mã, `equals` theo mã phù hợp hơn yêu cầu mọi lần tra có cùng identity.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Qua hai lần reload cấu hình, hai currency cùng mã có cần dùng `==` để so không?
+
+**Đáp án.** Chỉ nếu registry công bố cùng instance xuyên suốt reload. So mã hoặc giá trị thường bền vững hơn.
+
 ## Tình huống thực tế
 
 Tệp nhập liệu có cả vnd và VND, nhưng hệ thống thanh toán chỉ nhận danh sách tiền tệ đã được hỗ trợ.

@@ -16,6 +16,20 @@ Ví dụ `Eligibility` gom nhiều predicate. Một đường kiểm có đạt 
 
 Nếu đẩy truy vấn xuống SQL, predicate Java thường cần một biểu diễn hoặc mapper khác. Dùng fixture với null, biên số tiền và tổ hợp điều kiện để kiểm hai triển khai cùng nghĩa. Đo hiệu năng trước khi lọc toàn bộ bản ghi ở bộ nhớ.
 
+### Cơ chế và hợp đồng
+
+Specification có thể biểu diễn quy tắc có tên, kết hợp bằng phép logic và giải thích vì sao ứng viên trượt. Kiểm `đủ mức AND đúng vùng` khác với `đủ mức OR đúng vùng`. Nếu trả lỗi đầy đủ, bản giải thích phải theo đúng cách kết hợp, nhất là nhánh OR chỉ cần một điều kiện đạt.
+
+### Đối chiếu thiết kế
+
+Khi dùng cùng luật ở màn hình, job và truy vấn, giữ một mô hình biểu diễn hoặc đối chiếu các bản cài đặt. SQL dùng logic ba giá trị với null, còn predicate Java thường chỉ trả boolean. Dùng fixture ở đúng mốc và với dữ liệu thiếu để xác nhận hai bên chọn cùng tập.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Mức tối thiểu là 100 và rule dùng `>=`. Fixture nào phân biệt việc một nơi viết nhầm `>`?
+
+**Đáp án.** Bản ghi đúng 100 và thỏa các điều kiện còn lại. Nó phải được chọn ở mọi lối lọc.
+
 Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
 
 ## Tình huống thực tế

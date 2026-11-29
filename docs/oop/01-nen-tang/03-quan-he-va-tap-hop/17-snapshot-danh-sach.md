@@ -16,6 +16,26 @@ Một view chỉ đọc có thể vẫn nhìn thấy phần tử được thêm 
 
 Tên bài hát là `String` bất biến nên sao cấu trúc đủ cho ví dụ. Khi phần tử là object còn sửa được, có thể chuyển từng phần tử thành snapshot bất biến. `List.copyOf` cũng từ chối phần tử null.
 
+### Cơ chế và hợp đồng
+
+Cần phân biệt ba kiểu trả danh sách: trả tham chiếu gốc, trả lớp bọc chỉ đọc trên danh sách gốc, và trả snapshot không sửa được. Cả lớp bọc và snapshot chặn caller thêm qua API đó, nhưng chỉ snapshot giữ cấu trúc lúc đọc trong khi bên sở hữu tiếp tục sửa.
+
+### Đối chiếu thiết kế
+
+Chi phí tạo snapshot thường O(n) với danh sách mutable. Nếu đối tượng đã lưu một list bất biến thì có thể trả lại an toàn và không cần sao lần nữa. Với phần tử mutable, đổi dữ liệu của một bài hát vẫn có thể hiện trên snapshot cấu trúc. Chọn DTO bất biến nếu cần đóng băng cả nội dung.
+
+| Giá trị trả về | Caller sửa qua giá trị trả về? | Thấy thao tác thêm của bên sở hữu sau đó? |
+| --- | --- | --- |
+| Danh sách mutable gốc | Có | Có |
+| View từ `Collections.unmodifiableList` | Không | Có |
+| Snapshot từ `List.copyOf` | Không | Không đối với cấu trúc danh sách |
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** `Collections.unmodifiableList(source)` có nhìn thấy phần tử được thêm vào source sau đó không?
+
+**Đáp án.** Có. Đây là view. `List.copyOf(source)` giữ cấu trúc tại lúc chụp.
+
 Đọc thêm. [Tài liệu List.copyOf của Java 17](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html#copyOf%28java.util.Collection%29)
 
 ## Tình huống thực tế

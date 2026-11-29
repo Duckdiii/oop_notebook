@@ -16,6 +16,20 @@ Trong DDD, entity được nhận diện qua định danh và vòng đời. Valu
 
 Chọn loại từ các câu hỏi nghiệp vụ như cần truy vết thay đổi của cái gì, có cần một mã qua nhiều lần sửa không, và khi nào hai giá trị thay thế cho nhau. `record` là kỹ thuật Java và có thể dùng để biểu diễn snapshot của cả hai loại.
 
+### Cơ chế và hợp đồng
+
+Có hai phép thử khi chọn kiểu. Nếu cập nhật toàn bộ thuộc tính nhưng nghiệp vụ vẫn xem là cùng vật, cần identity bền. Nếu hai bản có giá trị giống nhau và thay thế được trong mọi thao tác đang xét, mô hình theo value phù hợp hơn. Kiểu Java record chỉ là phương tiện lưu dữ liệu.
+
+### Đối chiếu thiết kế
+
+Địa chỉ in nhãn là snapshot. Điểm nhận có lịch mở, trạng thái hoạt động và mã qua nhiều lần chuyển địa chỉ. Giá trị snapshot có thể bằng nhau theo thành phần. Entity dùng định danh rõ, còn snapshot của entity có thể so toàn dữ liệu để phục vụ test hoặc đối soát.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Một địa chỉ giao có cần ID chỉ vì database cấp khóa cho bảng địa chỉ không?
+
+**Đáp án.** Không nhất thiết. Khóa kỹ thuật của storage không quyết định vai trò miền. Xem nghiệp vụ có theo dõi vòng đời chính địa chỉ đó hay chỉ cần nội dung tại một thời điểm.
+
 Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
 
 ## Tình huống thực tế

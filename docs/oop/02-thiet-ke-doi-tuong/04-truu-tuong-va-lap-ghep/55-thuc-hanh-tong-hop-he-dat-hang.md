@@ -16,6 +16,20 @@ Một ứng dụng đặt hàng nhỏ có thể ghép giá trị bất biến, h
 
 Thử đơn rỗng, dòng không hợp lệ và thêm sau xác nhận để kiểm các bất biến độc lập. Commit ra database, idempotency và xử lý cạnh tranh là các bước mở rộng. Dự án tổng hợp đặt các yêu cầu đó ở một ranh giới khác với logic tại lớp.
 
+### Cơ chế và hợp đồng
+
+Luồng đi qua các vai trò rõ: dòng hàng giữ giá trị, đơn giữ bất biến và trạng thái, policy cung cấp cách tính, application service điều phối và repository lưu. `Clock` đặt thời gian ở thời điểm đã xác định. Một lỗi ở validation phải xảy ra trước thao tác lưu đã xác nhận.
+
+### Đối chiếu thiết kế
+
+Chạy ví dụ theo đường số cụ thể. Tổng 200 + 100 là 300, giảm 10% còn 270. Sau xác nhận, không thể thêm dòng qua API của snapshot. Nếu policy trả tiền âm hoặc hơn tổng, service phải từ chối thay vì lưu một đơn có giá sai.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Khi thêm policy giảm theo ngưỡng, nên kiểm biên nào ngoài một đơn đạt ngưỡng?
+
+**Đáp án.** Kiểm ngay dưới và đúng ngưỡng, khoản giảm vượt tổng, đơn rỗng và trạng thái sau lỗi. Như vậy biết luật giá và bất biến đơn đều được giữ.
+
 ## Tình huống thực tế
 
 Một cửa hàng áp dụng giảm giá khi chốt đơn, sau đó giữ bản đã xác nhận để đối soát số tiền và thời điểm.

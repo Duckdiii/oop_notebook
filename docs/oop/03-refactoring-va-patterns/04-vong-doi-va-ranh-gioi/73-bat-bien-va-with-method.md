@@ -16,6 +16,20 @@ With-method mô tả cập nhật bất biến. Phương thức trả một đ�
 
 Hai bản shipment có thể giữ cùng dữ liệu mặt hàng vì phần tử là String. Nếu danh sách rất lớn và thường xuyên thay đổi, cân nhắc chi phí sao và kiểu dữ liệu phù hợp, nhưng vẫn phải giữ nghĩa snapshot của API.
 
+### Cơ chế và hợp đồng
+
+With-method tạo bản mới qua constructor của kiểu giá trị. Nhờ vậy, các luật tạo vẫn chạy sau cập nhật. Có thể chia sẻ giá trị con bất biến giữa hai snapshot. Nếu có collection mutable, cần sao hoặc chuyển kiểu trước khi lưu để đảm bảo cả bản cũ và mới độc lập.
+
+### Đối chiếu thiết kế
+
+Giữ nghĩa thao tác: `withAddress` chỉ đổi địa chỉ, còn danh sách hàng giữ giá trị. Khi có quy tắc giữa địa chỉ và vùng, constructor cần suy lại hoặc kiểm cả hai. Với đối tượng lớn, cân nhắc chia thành các giá trị bất biến nhỏ thay vì sao toàn bộ đồ thị đối tượng mỗi lần.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Nếu withAddress tạo đối tượng mới nhưng truyền chung một ArrayList biến đổi, bất biến có được bảo đảm không?
+
+**Đáp án.** Chưa. Hai phiên bản có thể cùng đổi nội dung qua tham chiếu danh sách. Chụp snapshot ở constructor.
+
 ## Tình huống thực tế
 
 Kho tạo phương án giao sang địa chỉ khác để báo phí, trong khi vẫn cần xem cấu hình giao hiện tại.

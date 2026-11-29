@@ -16,6 +16,20 @@ Bài dùng danh sách có thứ tự và gom các vi phạm. Chế độ gom h�
 
 Giữ rule thuần để chạy riêng và tránh việc thứ tự vô tình thay đổi dữ liệu. Quy tắc có phụ thuộc cần ghi rõ tiền điều kiện hoặc gom thành một bước. Mã lỗi ổn định giúp caller ánh xạ sang thông báo theo ngôn ngữ.
 
+### Cơ chế và hợp đồng
+
+Một danh sách rule nhỏ tạo chỗ mở rộng khi điều kiện độc lập, có thể lắp theo use case. Mỗi rule phát hiện một vi phạm và trả mã thay vì in ra hoặc tự ghi dữ liệu. Bộ điều phối quyết định trình tự và chiến lược gom lỗi.
+
+### Đối chiếu thiết kế
+
+Nếu rule kiểm tổng chỉ hợp lệ sau khi mọi giá được parse, không nên chạy nó trên số liệu lỗi. Chia bước xác thực cấu trúc và bước luật miền. Với vài điều kiện bắt buộc và ổn định, những if trực tiếp có thể rõ hơn registry nhiều lớp.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Thêm một rule mới có cần cập nhật mọi màn hình không?
+
+**Đáp án.** Không nếu các màn hình đã dùng tập rule phù hợp và cùng hiểu mã lỗi. Nếu màn hình hiển thị thông báo theo mã, cần bổ sung ánh xạ cho lỗi mới.
+
 ## Tình huống thực tế
 
 Biểu mẫu nhập đơn có thể báo cùng lúc lỗi đơn trống và lỗi dòng dữ liệu để nhân viên sửa một lượt.

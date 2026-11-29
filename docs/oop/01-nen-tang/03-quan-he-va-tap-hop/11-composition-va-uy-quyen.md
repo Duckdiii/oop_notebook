@@ -16,6 +16,20 @@ Dependency có thể được truyền khi tạo xe. Lõi xe chỉ biết hành 
 
 Quan hệ có-một khác với quan hệ là-một. Xe cần hành vi của động cơ nhưng vẫn có API riêng. Việc kiểm số lần chuyển tiếp ở đây xác nhận trách nhiệm điều phối của xe, còn từng loại động cơ cần kiểm cách khởi động của nó.
 
+### Cơ chế và hợp đồng
+
+Quan hệ có-một không tự khẳng định vòng đời. Car nhận Engine từ ngoài trong notebook để có thể thay bằng bản đếm lời gọi. Bài nguồn minh họa Car tự tạo và quản lý Engine. Nếu xe sở hữu bộ phận và không cho dùng chung, có thể biểu diễn quan hệ toàn thể–bộ phận chặt hơn.
+
+### Đối chiếu thiết kế
+
+Phân biệt ba câu hỏi: ai tạo Engine, ai được chia sẻ nó và ai chịu trách nhiệm dừng hoặc đóng nếu nó giữ tài nguyên. Tiêm từ ngoài chỉ trả lời câu tạo hoặc lắp ghép. Hợp đồng sở hữu vẫn cần rõ nếu hai xe có thể cùng nhận một engine.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Động cơ được truyền qua constructor có luôn là tài nguyên dùng chung không?
+
+**Đáp án.** Không. Một caller có thể cấp một instance riêng và chuyển quyền sở hữu. Quy tắc chia sẻ phải được xác định độc lập với cú pháp truyền.
+
 ## Tình huống thực tế
 
 Nhà sản xuất dùng cùng quy trình khởi động xe cho động cơ điện và động cơ xăng, mỗi loại nhận lệnh theo cách riêng.

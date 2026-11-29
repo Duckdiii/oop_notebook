@@ -16,6 +16,20 @@ Lớp cha giữ balance riêng, cung cấp `canCover` cho subclass và để `wi
 
 Mỗi phương thức protected trở thành một phần mà subclass có thể phụ thuộc. Chỉ công bố khả năng cần dùng. Nếu hành vi cần chia sẻ cho nhiều loại không thuộc cùng phân cấp, thử tách qua một đối tượng chính sách.
 
+### Cơ chế và hợp đồng
+
+Bốn lựa chọn thông dụng của Java là private, package-private, protected và public. Package-private không viết từ khóa. Protected cho truy cập trong package, và với subclass khác package truy cập thành viên instance qua tham chiếu bị giới hạn theo kiểu subclass theo quy tắc Java.
+
+### Đối chiếu thiết kế
+
+Giữ trường riêng bảo vệ mọi đường cập nhật. Đưa thao tác mức cao cho subclass như `canCover` thay cho đưa nguyên dữ liệu để chỉnh. Khi API public được dùng ngoài module, đổi quyền hoặc chữ ký có thể phá caller. Protected cũng là hợp đồng với subclass, cần xem khi refactor.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Protected có nghĩa chỉ subclass đọc được không?
+
+**Đáp án.** Không. Thành viên protected cũng truy cập được từ cùng package. Ngoài package, áp dụng quy tắc truy cập của Java đối với subclass.
+
 ## Tình huống thực tế
 
 Một tài khoản ưu đãi cần kiểm ngưỡng số dư để xác định quyền lợi, còn lớp cơ sở giữ quyền thực hiện việc rút tiền.

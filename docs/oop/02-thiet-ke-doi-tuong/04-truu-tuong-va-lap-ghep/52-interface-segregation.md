@@ -16,6 +16,20 @@ Tách interface giúp caller chỉ được thấy thao tác liên quan. Adapter
 
 Chia quá nhỏ thành một interface cho mỗi phương thức có thể làm việc lắp ghép khó theo dõi. Gom những thao tác mà cùng nhóm caller thường dùng, rồi chỉ tách khi quyền hoặc lý do thay đổi khác nhau.
 
+### Cơ chế và hợp đồng
+
+Tách interface theo caller sử dụng dữ liệu, không theo số phương thức tùy ý. Màn hình cần find, luồng ghi cần save, còn công cụ quản trị có thể dùng cả hai. Một adapter vẫn có thể triển khai hai interface để tái sử dụng cài đặt mà kiểu của caller giữ quyền hẹp.
+
+### Đối chiếu thiết kế
+
+Nếu một thao tác bắt đầu vừa đọc vừa ghi trong cùng ranh giới nghiệp vụ, có thể nhận cả hai cổng hoặc dùng hợp đồng hợp lý cho use case đó. Tách quá nhỏ làm tăng wiring và không giúp gì nếu mọi caller đều cần mọi phương thức. Quan sát quyền, luồng thay đổi và nhu cầu test.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Một adapter có cả find và save có thể phục vụ màn hình chỉ nhận OrderReader không?
+
+**Đáp án.** Có. Kiểu OrderReader chỉ công bố thao tác dùng để đọc. Bản cài đặt phía sau có thể có thêm khả năng.
+
 ## Tình huống thực tế
 
 Màn hình tra cứu đơn cho tổng đài chỉ cần đọc thông tin đơn. Adapter dùng cho màn hình có thể trỏ đến bản sao chỉ đọc.

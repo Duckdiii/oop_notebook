@@ -16,6 +16,20 @@ Association là quan hệ giữa các đối tượng hay định danh, ví dụ
 
 Một ánh xạ đơn phù hợp khi mỗi nhân viên thuộc tối đa một phòng. Nếu cần nhiều phòng hoặc lịch sử điều chuyển, mô hình quan hệ cần lưu thêm vai trò, thời gian hiệu lực hoặc một bản ghi riêng cho mỗi lần gán.
 
+### Cơ chế và hợp đồng
+
+Association có thể được thể hiện bằng tham chiếu hoặc bằng mã. Nhân viên vẫn tồn tại sau khi phòng ban giải thể, nên vòng đời của hai thực thể độc lập. Một phòng có nhiều người, nhưng nếu một người chỉ được thuộc một phòng thì quan hệ hiện tại cần một nơi sở hữu cập nhật.
+
+### Đối chiếu thiết kế
+
+Map từ mã người đến phòng phù hợp với cập nhật một bước. Nếu dùng hai chiều `employee.department` và `department.members`, một service hoặc root phải đổi cả hai cùng lúc và xử lý lỗi giữa chừng. Trong SQL, khóa ngoại trên nhân viên có thể là nguồn thông tin đang thuộc phòng nào.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Nếu cần tra lịch sử từng lần chuyển phòng, map hiện tại đủ không?
+
+**Đáp án.** Không. Nó ghi đè phòng cũ. Dùng bản ghi điều chuyển có thời điểm hoặc khoảng hiệu lực.
+
 ## Tình huống thực tế
 
 Bộ phận nhân sự chuyển nhân viên sang nhóm mới trong khi hai quản lý đang xem danh sách riêng của phòng mình.

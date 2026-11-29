@@ -16,6 +16,20 @@ Ví dụ định nghĩa `CredentialSummary` chỉ chứa mã và `toString` xây
 
 Dùng giá trị giả để kiểm chuỗi log và DTO. Việc bỏ bí mật khỏi hai biểu diễn ở ví dụ chỉ bảo vệ hai đường đó. Khi áp dụng thực tế, kiểm thêm log có cấu trúc, thông báo lỗi và cơ chế serialization tại biên.
 
+### Cơ chế và hợp đồng
+
+Quyền truy cập trường và quyền công bố thông tin là hai ranh giới. Một record sinh `toString` từ thành phần của nó, còn lớp thường kế thừa cách biểu diễn mặc định nếu không override. Framework log có thể gọi toString, introspect getter hoặc serialize dữ liệu theo cấu hình riêng.
+
+### Đối chiếu thiết kế
+
+Tạo kiểu tóm tắt có danh sách trường cho phép, chẳng hạn mã khóa. Redaction phải áp dụng cả khi có lỗi và các đường log có cấu trúc. Kỹ thuật so chuỗi bí mật hoặc cách lưu khóa là bài toán riêng. Ví dụ này chỉ minh họa ngăn chính giá trị bí mật đi vào hai biểu diễn debug đã chọn.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Gắn `private` lên secret có đủ ngăn một serializer ghi nó không?
+
+**Đáp án.** Không. Cấu hình và cơ chế của serializer quyết định nó đọc được gì. Test trên đúng biểu diễn mà hệ thống thực sự phát.
+
 ## Tình huống thực tế
 
 Dịch vụ tích hợp lưu thông tin định danh của khóa API để hỗ trợ gỡ lỗi. Log vận hành chỉ cần mã khóa để tra cứu sự cố.

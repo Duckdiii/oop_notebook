@@ -16,6 +16,20 @@ Trạng thái mượn thuộc về bản sao vì thao tác quét diễn ra trên
 
 Nếu có hai bản COPY-A và COPY-B cùng mã BOOK-1, sau khi mượn A, B vẫn sẵn sàng. Trong kho dữ liệu, khóa duy nhất của bản sao có thể kết hợp với khóa tham chiếu đầu sách để giữ quan hệ một–nhiều.
 
+### Cơ chế và hợp đồng
+
+`toString()` là điểm mở rộng để cung cấp thông tin gỡ lỗi. Lớp bản sao sách có thể hiển thị mã bản sao, mã đầu sách và trạng thái. Giữ định danh rõ giúp phân biệt hai quyển trùng nhan đề. Dạng mặc định `ClassName@... ` từ `Object` không cam kết xuất nội dung miền hay địa chỉ vật lý.
+
+### Đối chiếu thiết kế
+
+Phân biệt chuỗi debug với định dạng tích hợp. Nếu đối tác cần đọc mã bản sao, dùng DTO hay serialization có trường ổn định. Chuỗi `toString` có thể đổi cách trình bày giữa các bản và cần bỏ dữ liệu người mượn nếu không cần thiết.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Một cuốn đổi trạng thái sang đã mượn thì có cần đổi mã bản sao không?
+
+**Đáp án.** Không. Trạng thái có thể đổi theo vòng đời. Mã bản sao giữ nguyên để theo dõi đúng thực thể.
+
 ## Tình huống thực tế
 
 Thư viện có ba bản của một nhan đề. Khi quét mã vạch một bản, hai bản kia vẫn xuất hiện ở danh sách sẵn sàng.

@@ -16,6 +16,20 @@ Dependency injection nghĩa là đưa cộng tác viên từ ngoài vào đối 
 
 Tiêm clock cố định và bộ sinh mã tất định giúp test không phụ thuộc lúc chạy. Dùng constructor cho các dependency bắt buộc để đối tượng dùng được ngay, rồi bàn giao lựa chọn production cho nơi lắp ghép.
 
+### Cơ chế và hợp đồng
+
+Dependency injection thủ công không cần container. Constructor khai báo dependencies mà lớp cần, và composition root tạo phiên bản phù hợp. `Clock` và bộ tạo mã minh họa hai dependency dễ bị dùng ẩn qua lời gọi static hoặc ngẫu nhiên. Cấu hình đặt bên ngoài khiến test chọn được giá trị nhất quán.
+
+### Đối chiếu thiết kế
+
+Ví dụ cùng 20:00 UTC là 03:00 hôm sau tại UTC+7. Nếu tính ngày báo cáo theo zone máy chủ thì kết quả có thể đổi khi deploy. Dùng fixed clock ở test, clock với zone nghiệp vụ ở production và chọn nơi lắp ghép một lần.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Viết test dựa vào `LocalDate.now()` lúc chạy thực có bắt được biên đổi ngày đáng tin không?
+
+**Đáp án.** Không. Đưa Clock vào rồi cố định instant sát ranh giới và chọn zone rõ để lặp lại test bất kỳ lúc nào.
+
 Đọc thêm. [Tài liệu Clock của Java 17](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html)
 
 ## Tình huống thực tế

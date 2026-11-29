@@ -16,6 +16,20 @@ LIFO nghĩa là phần tử vào sau lấy ra trước. Bọc Deque giúp giấu
 
 Chọn và công bố hành vi khi rỗng. Ví dụ dùng `pop` ném `NoSuchElementException`. Một API khác có thể trả `Optional`. Lựa chọn ảnh hưởng cách người gọi phân biệt lỗi sử dụng và trạng thái rỗng dự kiến.
 
+### Cơ chế và hợp đồng
+
+Hỏi mỗi caller của kiểu cha có thể dùng kiểu con mà vẫn thấy hợp đồng được giữ không. Stack không cần hỗ trợ truy cập chỉ số hoặc chèn giữa, nên kế thừa List làm lộ bề mặt lớn hơn hành vi ta muốn. Bọc `Deque` cho phép đổi cấu trúc bên trong mà giữ API LIFO.
+
+### Đối chiếu thiết kế
+
+Kế thừa là quan hệ kiểu và kéo theo hành vi công khai của cha. Composition là dùng cộng tác viên. Có thể kiểm thứ tự push A, push B, pop B, pop A và lỗi khi pop rỗng. Kiểu ngăn xếp đặc biệt có thể giới hạn dung lượng mà không cần lộ collection.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Sử dụng `Deque` bên trong có buộc API cung cấp addLast không?
+
+**Đáp án.** Không. Kiểu bên trong chỉ phục vụ cài đặt. API công khai giữ các thao tác đã cam kết.
+
 ## Tình huống thực tế
 
 Chức năng hoàn tác giữ lệnh đã chạy và luôn lấy lệnh mới nhất để phục hồi trạng thái giao diện.

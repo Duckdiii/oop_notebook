@@ -16,6 +16,20 @@ Trong bài, `comparingInt(...).reversed()` đổi chiều của tiêu chí đi�
 
 Với A và B cùng 10 điểm, A đứng trước B theo mã. C có 9 điểm nên đứng sau cả hai. Tiêu chí phụ cố định giúp cùng tập dữ liệu cho cùng thứ tự dù thứ tự đầu vào thay đổi.
 
+### Cơ chế và hợp đồng
+
+Thứ tự tự nhiên nằm trên kiểu qua `Comparable`. Một bảng xếp hạng cụ thể có thể dùng `Comparator` riêng để hướng điểm và tiêu chí hòa khác với nơi khác. Chọn nơi đặt thứ tự dựa vào việc nó là thuộc tính ổn định của kiểu hay chính sách của màn hình.
+
+### Đối chiếu thiết kế
+
+Điểm giảm dần nhưng mã tăng dần cần đảo riêng bộ so điểm trước khi nối mã. Sắp n phần tử thường cần O(n log n) phép so. Nếu chỉ cần vài người đứng đầu trong dữ liệu rất lớn, có thể chọn cấu trúc top-k hoặc dùng truy vấn có tiêu chí cùng nghĩa.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Nếu đảo comparator sau khi đã nối mã, tiêu chí nào bị đảo?
+
+**Đáp án.** Cả điểm lẫn mã. Muốn mã tăng thì đảo bộ so điểm trước khi thenComparing theo mã.
+
 ## Tình huống thực tế
 
 Bảng xếp hạng trường học cần thứ tự nhất quán ở điểm hòa dù dữ liệu từ nhiều lớp được gửi theo thứ tự khác nhau.

@@ -16,6 +16,20 @@ Bản sao danh sách tạo ranh giới cho các dòng của hóa đơn. Tổng r
 
 Dòng 3 × 10 và dòng 2 × 20 cho tổng 70. Trong ví dụ các khoản dùng cùng một đơn vị ngầm định. Khi chấp nhận nhiều loại tiền, cần biểu diễn rõ đơn vị ở từng khoản và kiểm tương thích trước khi cộng.
 
+### Cơ chế và hợp đồng
+
+Bài nguồn thêm một đường nhập đơn giản cho cùng dòng hóa đơn. Có thể định nghĩa `addItem(sku, price)` chuyển đến `addItem(sku, 1, price)` để cung cấp số lượng mặc định. Trình biên dịch chọn overload theo số và kiểu tham số. Cùng chỗ xử lý đầy đủ sẽ bảo vệ bất biến ở cả hai đường.
+
+### Đối chiếu thiết kế
+
+Notebook dùng hóa đơn bất biến có danh sách dòng. Hóa đơn mutable hữu ích nếu người dùng đang nhập và sửa nhiều dòng, còn snapshot phù hợp khi chốt. Sau chốt, lưu cả số lượng và đơn giá đã dùng nếu cần tái hiện số tiền khi giá sản phẩm đổi.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Nếu chỉ overload ít tham số kiểm giá dương, gọi overload đầy đủ sẽ ra sao?
+
+**Đáp án.** Có thể bỏ qua luật. Đưa xác thực vào đường tạo chung mà mọi overload đều phải gọi.
+
 ## Tình huống thực tế
 
 Hóa đơn bán lẻ gồm nhiều SKU với đơn giá khác nhau. Tổng in trên hóa đơn phải khớp tổng các dòng chi tiết.

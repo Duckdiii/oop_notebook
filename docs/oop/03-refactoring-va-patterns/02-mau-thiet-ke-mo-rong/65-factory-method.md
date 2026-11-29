@@ -16,6 +16,20 @@ CSV và văn bản đều đi qua `importDocument`. Subclass chọn reader, còn
 
 Nếu cần đổi reader lúc chạy hoặc kiểu importer không có quan hệ kế thừa tự nhiên, có thể nhận reader qua constructor. Ví dụ CSV đơn giản chỉ tách trường không có dấu quote. Dữ liệu CSV đầy đủ cần bộ phân tích đúng chuẩn.
 
+### Cơ chế và hợp đồng
+
+Phân biệt ba cách tạo. Static factory gọi bằng tên kiểu và có thể kiểm, đặt tên hoặc trả phiên bản có sẵn. Simple factory chọn kiểu từ input hay cấu hình. Factory Method theo GoF để creator lớp cơ sở gọi hook có thể override để lấy một sản phẩm qua interface.
+
+### Đối chiếu thiết kế
+
+Notebook minh họa GoF với Importer và Reader. Bài nguồn mở rộng lý do gom logic tạo theo mã thanh toán, phù hợp với factory có tên hoặc simple factory tùy cài đặt. Nếu có đối số gây lỗi, validate ở ranh giới tạo. Nếu các biến thể chỉ đổi parser, tiêm parser qua constructor là một lựa chọn ít lớp hơn.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Một `static createReader(format)` có tự động là mẫu Factory Method của GoF không?
+
+**Đáp án.** Không. Nó là một phương thức tạo static, có thể là simple factory. Mẫu GoF ở bài có creator gọi hook mà subtype override.
+
 ## Tình huống thực tế
 
 Hệ thống nhập danh mục cần giữ cùng bước xử lý phần dữ liệu đầu tiên cho tệp văn bản và CSV đơn giản.

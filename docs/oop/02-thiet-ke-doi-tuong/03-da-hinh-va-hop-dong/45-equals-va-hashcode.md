@@ -16,6 +16,20 @@ Map dùng hash để tìm vùng chứa khóa rồi so `equals` với các ứng 
 
 Để trường tham gia hai hàm bất biến khi dùng làm khóa. Thử ghi bằng một instance và đọc bằng instance khác cùng SKU sẽ bắt lỗi mà test chỉ dùng lại đúng tham chiếu có thể bỏ sót.
 
+### Cơ chế và hợp đồng
+
+Một triển khai equals cần phản xạ, đối xứng, bắc cầu, nhất quán theo dữ liệu ổn định và bằng false với null. Khi mã SKU là định danh cho khóa, dùng đúng một bộ thành phần trong cả equals và hashCode. Đối tượng bằng nhau luôn phải băm giống nhau.
+
+### Đối chiếu thiết kế
+
+Bộ kiểm nên tạo nhiều instance: cùng mã, khác mã, null và kiểu khác. Thử lưu trong HashMap rồi tìm bằng một instance mới cùng mã. Tránh logic equals giữa cha và con khiến một phía thấy bằng còn phía kia từ chối. Kiểu khóa final giúp giới hạn dạng mở rộng cần xét.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Nếu hai object bằng nhau nhưng hashCode khác, HashMap có bắt buộc tìm được không?
+
+**Đáp án.** Không. Cài đặt đã vi phạm hợp đồng và có thể tra vào vùng khác trước khi gọi equals.
+
 Đọc thêm. [Hợp đồng Object trong Java 17](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html)
 
 ## Tình huống thực tế

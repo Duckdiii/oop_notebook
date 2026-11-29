@@ -16,6 +16,20 @@ Bài yêu cầu `id` là chuỗi có nội dung, đồng thời bỏ qua trườ
 
 Cần phân biệt thiếu, null và giá trị mặc định nếu giao thức gán nghĩa khác nhau cho chúng. Khi trường mới là bắt buộc hoặc thay đổi ngữ nghĩa cũ, chọn kế hoạch phiên bản hoặc di trú phù hợp.
 
+### Cơ chế và hợp đồng
+
+Không phải mọi dữ liệu chưa biết đều là lỗi. Fail fast đúng cho thông tin bắt buộc để nghiệp vụ chạy an toàn, ví dụ ID sai kiểu. Tolerant reader phù hợp khi giao thức cho mở rộng với trường tùy chọn. Xác định đầu vào nào là lỗi, trường nào được bỏ qua và nơi báo.
+
+### Đối chiếu thiết kế
+
+Một client cũ có thể đọc DTO mới khi field bổ sung không đổi nghĩa cũ. Nhưng trường giống tên, đổi kiểu hoặc đổi mặc định vẫn có thể phá hợp đồng. Nếu bản ghi thiếu ID, chặn tại adapter thay vì tạo entity nửa hợp lệ. Nếu đầu vào batch, có thể ghi lỗi từng dòng thay vì làm hỏng cả lô nếu nghiệp vụ cho phép.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Một trường trạng thái có mã mới có nên bị bỏ qua như một field mới không?
+
+**Đáp án.** Không nhất thiết. Đó là giá trị lạ của trường đã biết và có thể ảnh hưởng quyết định. Quy định xử lý theo hợp đồng phiên bản.
+
 ## Tình huống thực tế
 
 API hồ sơ bổ sung một trường cho client mới. Client cũ vẫn đọc được ID, còn bản ghi không có ID phải bị chặn.

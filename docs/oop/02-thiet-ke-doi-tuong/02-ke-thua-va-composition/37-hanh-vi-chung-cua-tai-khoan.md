@@ -16,6 +16,20 @@ Ví dụ kiểm tiền dương, phí không âm rồi dùng `Math.addExact` tín
 
 Số dư 100 với phí 5 không đủ để rút 98 nhưng vừa đủ để rút 95. Khi đổi biểu phí theo loại tài khoản, chỉ thay policy. Khi nghiệp vụ chấp nhận nhiều tiền tệ, khoản phí cũng cần cùng loại tiền trước khi cộng.
 
+### Cơ chế và hợp đồng
+
+Tài khoản có bất biến số dư, còn phí là quy tắc thay đổi theo loại. Bài nguồn chia sẻ quy trình rút ở lớp cha và dùng hook cho phí. Notebook nhận hàm phí qua composition. Cả hai phải bảo vệ cùng chuỗi tính phí → kiểm tổng → ghi một lần.
+
+### Đối chiếu thiết kế
+
+Với gói miễn phí, policy trả 0. Với gói thu phí, kiểm phí không âm và cộng có kiểm tràn. Nếu nghiệp vụ có giới hạn theo ngày, tính tổng cần đối chiếu cả số dư lẫn hạn mức ngày. Chọn kế thừa khi subtype giữ hợp đồng, policy riêng khi chỉ thuật toán phí thay đổi.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Tài khoản có 100, rút 95 và phí 5. Điều kiện đủ nên dùng `<` hay `<=`?
+
+**Đáp án.** Tổng phải nhỏ hơn hoặc bằng số dư nếu cho phép rút hết. Sau lệnh hợp lệ còn 0.
+
 ## Tình huống thực tế
 
 Ví thanh toán miễn phí cho gói cơ bản và thu một mức phí cho giao dịch khác. Số dư phải đủ cho cả hai phần của khoản rút.

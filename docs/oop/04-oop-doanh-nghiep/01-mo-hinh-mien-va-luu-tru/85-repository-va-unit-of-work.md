@@ -16,6 +16,20 @@ Ví dụ `transact` tạo một tập thay đổi tạm. Lệnh sửa bản đơ
 
 Trong hệ thật, tính nguyên tử phụ thuộc cả hai lần ghi tham gia cùng giao dịch của kho. Hai repository tự commit hoặc hai kho độc lập không tự có đảm bảo này. Kiểm thất bại ở lần ghi thứ hai để phát hiện ranh giới đặt sai.
 
+### Cơ chế và hợp đồng
+
+Repository diễn tả cách truy cập tập đối tượng miền. Unit of Work theo dõi các thay đổi mới, sửa hoặc xóa thuộc cùng lời gọi và phối hợp commit. Trong ORM, dirty tracking có thể hỗ trợ theo dõi nhưng phạm vi transaction cần được chọn theo use case, đặc biệt khi nhiều adapter tham gia.
+
+### Đối chiếu thiết kế
+
+Một cách kiểm là ghi đơn nháp, lỗi khi thêm outbox rồi đọc lại từ kho độc lập. Nếu repository của đơn tự commit trước thì rollback ở nơi điều phối không thể undo phần đã commit. Giữ cùng kết nối và giao dịch khi cần atomicity. Ví dụ bộ nhớ dùng snapshot thay vì bảo đảm durability.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Unit of Work tự bảo đảm atomicity khi ghi hai kho độc lập không?
+
+**Đáp án.** Không. Nó điều phối thay đổi nhưng cần cơ chế giao dịch chung hoặc giao thức nhất quán khác thích hợp giữa các kho.
+
 Đọc thêm. [Unit of Work của Martin Fowler](https://martinfowler.com/eaaCatalog/unitOfWork.html)
 
 ## Tình huống thực tế

@@ -16,6 +16,20 @@ Một phép dịch chuyển lấy tọa độ cũ cùng độ lệch và trả �
 
 Điểm (2, 3) dịch (−1, 4) tạo (1, 7). Hai điểm có thể chia sẻ tham chiếu an toàn nếu không có thành phần con mutable. Với record chứa danh sách, cần phòng vệ ở biên như [bài 17](../03-quan-he-va-tap-hop/17-snapshot-danh-sach.md).
 
+### Cơ chế và hợp đồng
+
+Có thể cung cấp nhiều cách khởi tạo điểm mà vẫn giữ một nơi xác thực. Với lớp Java thường, constructor mặc định gốc tọa độ có thể ủy quyền bằng `this(0, 0)`. Với record có constructor bổ sung, nó cũng phải chuyển về đường tạo chuẩn. Cách này tránh lặp bất biến khi có thêm kiểu khởi tạo.
+
+### Đối chiếu thiết kế
+
+Phân biệt sao giá trị và biến đổi: `new Point(p.x(), p.y())` tạo object có cùng dữ liệu, `p.translate(0, 0)` có thể cho giá trị bằng p. API bất biến nên hứa kết quả theo giá trị. Caller chỉ nên trông đợi cùng tham chiếu nếu hợp đồng công bố tối ưu đó.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Nếu bỏ qua kết quả của `p.translate(2, 0)` thì p đổi x không?
+
+**Đáp án.** Không. Phép gọi trả giá trị mới, nên caller phải nhận nó để dùng tọa độ mới.
+
 ## Tình huống thực tế
 
 Trình vẽ có thể giữ điểm gốc để hoàn tác thao tác kéo thả, trong khi hiển thị một điểm mới trên canvas.

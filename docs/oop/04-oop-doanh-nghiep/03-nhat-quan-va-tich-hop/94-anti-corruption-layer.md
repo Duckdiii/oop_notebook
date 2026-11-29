@@ -16,6 +16,20 @@ Ví dụ dịch mã của hãng giao sang `ShippingStatus`. Mã chưa biết tr�
 
 Dịch đúng có thể cần tập hợp nhiều trường hoặc xử lý cả lỗi, giờ và đơn vị. Đặt test hợp đồng tại biên với các ví dụ đã biết và phiên bản mới. Quy định rõ mã lạ bị từ chối, chờ xử lý hay ánh xạ thành trạng thái riêng.
 
+### Cơ chế và hợp đồng
+
+Lớp chống nhiễm chuyển đổi cả ngữ nghĩa lẫn hình dạng. Mã `DROP_OK` có thể là giao thành công. Mã `ON_ROUTE` là đang giao. Cần quy định mã lạ, đơn vị, múi giờ, ID ngoài và lý do lỗi tại một ranh giới để lõi không suy đoán mã đối tác.
+
+### Đối chiếu thiết kế
+
+Khi đối tác thêm mã, kiểm xem có thể ánh xạ đúng vào enum miền hay cần luồng xử lý thủ công. Tránh ép mã không biết thành trạng thái thành công. Contract test dùng fixture cả phiên bản cũ, mã chưa biết và dữ liệu thiếu. Log có thể giữ mã gốc để chẩn đoán mà không biến thành luật miền.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Có nên dùng phép so thứ tự các mã ngoài để tự đoán trạng thái mới không?
+
+**Đáp án.** Không nếu hợp đồng của đối tác không công bố thứ tự. Dùng bảng ánh xạ đã xác nhận và đường xử lý mã lạ rõ ràng.
+
 Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
 
 ## Tình huống thực tế

@@ -16,6 +16,20 @@ Trong bài, `Draft` biết cách xác nhận, `Confirmed` biết cách giao và 
 
 Khi ít trạng thái và mỗi lệnh chỉ chuyển đơn giản, enum với bảng chuyển có thể dễ đọc hơn. State Pattern hữu ích khi nhiều trạng thái có nhóm hành vi riêng cần phát triển độc lập. Vẫn nên kiểm mọi ô có ý nghĩa của bảng chuyển.
 
+### Cơ chế và hợp đồng
+
+Vẽ ma trận trạng thái và hành động trước khi chọn kiểu. Bảng nhỏ minh họa Draft cho confirm, Confirmed cho ship, Shipped từ chối hai lệnh đó. State Pattern đặt hành vi và chuyển tiếp gần state. Enum với switch hoặc bảng pháp lý có thể giản dị hơn khi quy tắc còn ngắn.
+
+### Đối chiếu thiết kế
+
+Tách giá trị trạng thái đang lưu khỏi object triển khai xử lý. Khi rehydrate từ database, ánh xạ mã công bố sang đúng state và phát hiện giá trị không hỗ trợ. Nếu chạy nhiều luồng, phiên bản của aggregate vẫn cần kiểm lúc ghi. State pattern chỉ sắp xếp hành vi, không tự xử lý cạnh tranh.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Thêm lệnh cancel vào API có tự động làm mọi state hỗ trợ hủy không?
+
+**Đáp án.** Không. Cần quyết định ô nào được phép, đích nào và hiệu ứng gì, rồi kiểm cả trường hợp được phép lẫn bị chặn.
+
 ## Tình huống thực tế
 
 Quy trình kho cho phép giao chỉ sau xác nhận. Các công việc như in nhãn hoặc hủy có thể được phân theo giai đoạn khi quy trình lớn dần.

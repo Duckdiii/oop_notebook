@@ -16,6 +16,20 @@ Bài đổi id của khóa từ 1 sang 2 sau khi chèn. `size()` vẫn là 1 nh�
 
 Một khóa có thể tham chiếu dữ liệu mutable miễn những dữ liệu đó không tham gia phép so. Khi định danh thực sự phải đổi, di chuyển giá trị bằng khóa cũ và khóa mới như một thao tác có kiểm soát.
 
+### Cơ chế và hợp đồng
+
+Khóa băm dẫn Map vào vùng lưu dựa trên hash lúc chèn. Sửa trường tham gia băm có thể đưa phép tra tới vùng khác dù dùng chính tham chiếu đã chèn. Entry vẫn giữ giá trị nên một cache có thể giữ dữ liệu ngoài dự kiến cho hết vòng đời.
+
+### Đối chiếu thiết kế
+
+Thiết kế khóa tách định danh bất biến khỏi entity mutable. Nếu cần đổi mã có thể xóa mapping theo khóa cũ rồi thêm khóa mới với xử lý xung đột rõ. Khi tái hiện lỗi, kiểm cả size, get và remove để thấy khác nhau giữa mất khả năng tra và entry thật sự đã bị xóa.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** `map.remove(mutatedKey)` có chắc giải phóng entry cũ không?
+
+**Đáp án.** Không. Phép remove cũng tìm theo khóa hiện tại. Tốt nhất tránh thay trường tham gia equals/hashCode sau khi chèn.
+
 ## Tình huống thực tế
 
 Cache gắn nhãn khách theo mã. Nếu sửa mã trên object đã làm khóa, bản ghi cũ vẫn nằm trong cache nhưng khó tìm lại.

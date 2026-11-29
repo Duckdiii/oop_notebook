@@ -16,6 +16,20 @@ Ví dụ chỉ kiểm cấu trúc tối thiểu như vị trí và số lượng
 
 Chuẩn hóa và bình đẳng phải phù hợp nhau. Nếu miền chọn chuẩn hóa phần tên miền, áp dụng trước khi tạo và kiểm nhất quán. Tránh chuyển toàn bộ địa chỉ sang chữ thường một cách mặc định nếu yêu cầu giữ nghĩa của phần trước @.
 
+### Cơ chế và hợp đồng
+
+Dùng kiểu riêng giải quyết primitive obsession khi hai tham số `String` có ý nghĩa khác nhau như mã người dùng và email. Constructor hoặc factory là nơi thống nhất điều kiện nhận. Một phương thức nhận `EmailAddress` có thể trông đợi quy tắc cấu trúc đã được kiểm ở biên.
+
+### Đối chiếu thiết kế
+
+Tách ba quyết định: chuỗi đúng cú pháp mà ứng dụng chấp nhận, chuẩn hóa dùng để so, và xác minh hộp thư. Kiểm tối thiểu trong notebook cho ví dụ dễ đọc và không phải bộ kiểm đầy đủ. Phạm vi chấp nhận thực tế nên khớp với hệ thống gửi và quy trình xác minh.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Nếu có hai form nhập email, nên chép regex vào cả hai và bỏ validate ở value object không?
+
+**Đáp án.** Không. Form có thể báo lỗi sớm cho UX, nhưng biên dựng value object cần một quy tắc chung cho mọi đường nhập.
+
 ## Tình huống thực tế
 
 Ứng dụng tuyển sinh nhận email từ biểu mẫu và tệp CSV. Cả hai lối nhập dùng chung một quy tắc trước khi lưu hồ sơ.

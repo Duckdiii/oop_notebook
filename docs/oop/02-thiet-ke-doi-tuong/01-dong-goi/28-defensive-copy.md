@@ -16,6 +16,20 @@ Defensive copy tách dữ liệu người gọi đang sở hữu khỏi trạng 
 
 Với roster cần giữ đúng danh sách khi chốt, hãy kiểm cả thao tác thay phần tử ở nguồn và sửa danh sách trả ra. Nếu số lượng phần tử lớn, cân nhắc chụp ở đúng ranh giới thay vì sao lại mỗi lần đọc.
 
+### Cơ chế và hợp đồng
+
+Quyền sửa có thể lọt qua alias dù field riêng và final. Có hai cửa: danh sách được caller truyền vào và danh sách lớp trả ra. Cắt alias tại đầu vào nếu cần snapshot, rồi chỉ công bố cấu trúc không sửa được hoặc truy vấn theo mục đích tại đầu ra.
+
+### Đối chiếu thiết kế
+
+Một shallow copy sao các vị trí nhưng giữ tham chiếu phần tử. Nếu roster giữ `Member` mutable và caller sửa tên qua một tham chiếu cũ, một `List.copyOf` vẫn thấy tên mới. Deep copy không phải luôn cần, nhưng lựa chọn phần tử bất biến phải khớp cam kết chụp dữ liệu.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Một danh sách immutable chứa `StringBuilder` có được xem là snapshot bất biến hoàn toàn không?
+
+**Đáp án.** Không. Danh sách không thay vị trí được, nhưng nội dung từng builder có thể bị sửa qua alias.
+
 Đọc thêm. [Tài liệu List.copyOf của Java 17](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html#copyOf%28java.util.Collection%29)
 
 ## Tình huống thực tế

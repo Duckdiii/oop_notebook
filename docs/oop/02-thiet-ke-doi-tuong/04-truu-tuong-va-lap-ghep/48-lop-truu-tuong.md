@@ -16,6 +16,20 @@ Trong `Plan`, constructor giữ ngày hết hạn, còn `activeOn` áp dụng c�
 
 Lớp trừu tượng có thể cho caller làm việc qua một kiểu chung mà vẫn có cài đặt dùng lại. Nếu loại mới chỉ chia sẻ một vai trò và không cần trạng thái hay quy trình chung, một interface thường nhẹ hơn.
 
+### Cơ chế và hợp đồng
+
+Abstract class phù hợp khi kiểu cha có ý nghĩa nhưng cần thông tin subtype để hoàn thành hành vi. Constructor cha vẫn chạy mỗi khi dựng subtype. Nó có thể cất trạng thái chung và từ chối dữ liệu làm hỏng hợp đồng.
+
+### Đối chiếu thiết kế
+
+`Plan.activeOn` dùng ngày kết thúc chung, còn giá tháng phải do kiểu cụ thể cung cấp. Giữ activeOn final khi mọi subtype phải dùng đúng ranh giới ngày. Bản cài đặt mới có thể mở rộng phép tính giá mà không cần thêm nhánh trong caller.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Khai báo `Plan p = new Basic(...)` có hợp lệ dù Plan abstract không?
+
+**Đáp án.** Có. Biến mang kiểu cha, còn đối tượng được tạo là Basic cụ thể.
+
 Đọc thêm. [Đặc tả Java 17 về lớp](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html)
 
 ## Tình huống thực tế

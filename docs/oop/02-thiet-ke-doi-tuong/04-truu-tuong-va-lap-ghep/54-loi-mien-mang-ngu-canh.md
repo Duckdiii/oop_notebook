@@ -16,6 +16,20 @@ Lỗi miền diễn tả quy tắc nghiệp vụ bị vi phạm. Một mã ổn 
 
 Tách lỗi miền dự kiến với ngoại lệ kỹ thuật như kho tạm mất kết nối. Khi thiết kế lỗi, chỉ mang dữ liệu cần xử lý và xác định nơi quyết định thông báo. Không dùng nguyên văn message như một khóa giao thức.
 
+### Cơ chế và hợp đồng
+
+Lỗi hữu ích cho caller khi chứa định danh lỗi ổn định, phạm vi tài nguyên và dữ liệu để phản hồi. Đơn bị khóa chỉnh sửa có thể trả code ORDER_NOT_EDITABLE cùng mã đơn, còn câu thông báo theo ngôn ngữ nằm ở biên. Giữ mã và hợp đồng lỗi có phiên bản như dữ liệu trả về.
+
+### Đối chiếu thiết kế
+
+Phân biệt lỗi nghiệp vụ thao tác bị từ chối với lỗi backend chưa xử lý xong. HTTP có thể ánh xạ trạng thái theo hợp đồng của endpoint. Không đưa thông tin nhạy cảm hoặc stack trace vào thông báo. Có thể dùng Result nếu lỗi dự kiến cần được xử lý ngay sau lời gọi.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Đổi câu thông báo từ tiếng Anh sang tiếng Việt có cần đổi mã lỗi không?
+
+**Đáp án.** Không. Mã nhận diện nguyên nhân vẫn giữ nguyên. Bên gọi xử lý theo mã, giao diện chọn thông báo.
+
 ## Tình huống thực tế
 
 Ứng dụng quản trị cần chuyển lỗi đơn đã xác nhận thành thông báo đúng ngôn ngữ, đồng thời ghi mã đơn cho nhóm hỗ trợ.

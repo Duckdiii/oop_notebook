@@ -16,6 +16,26 @@ Transactional outbox ghi thay đổi nghiệp vụ và một bản ghi chờ ph�
 
 Ví dụ gộp trạng thái và outbox vào snapshot bộ nhớ để quan sát lỗi trước khi công bố. Với hệ thật, test rollback transaction và cơ chế giao lại bằng adapter bền vững. Khi xử lý thông điệp, lưu dấu đã nhận cùng hiệu ứng của consumer nếu cần tính nguyên tử.
 
+### Cơ chế và hợp đồng
+
+Command yêu cầu một hành động có thể bị từ chối, còn event xác nhận điều đã xảy ra. `ConfirmOrder` là yêu cầu và `OrderConfirmed` là sự kiện. Khi đưa sự kiện ra ngoài, thêm mã sự kiện và thông tin schema mà consumer cần để xử lý khi giao lại hoặc triển khai không cùng lúc.
+
+### Đối chiếu thiết kế
+
+Ba mốc quan trọng là trước commit, sau commit trước publish, và sau publish trước xác nhận đã gửi. Outbox tránh mất ý định phát ở mốc giữa bằng cách lưu cùng giao dịch. Mốc cuối vẫn có thể giao lặp. Consumer cần lưu dấu xử lý cùng hiệu ứng nếu yêu cầu nhất quán, hoặc áp dụng khóa lũy đẳng ở hệ thống nhận.
+
+| Tiến trình dừng ở đâu? | Điều cần quan sát khi chạy lại |
+| --- | --- |
+| Trước commit | Đơn và bản ghi chờ phát đều chưa được công bố. |
+| Sau commit, trước gửi | Worker còn bản ghi chờ phát để tiếp tục. |
+| Sau gửi, trước đánh dấu | Có thể gửi lại. Consumer phải xử lý cùng mã mà không tạo tác dụng lần hai. |
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Worker đã gửi rồi dừng trước khi đánh dấu đã gửi. Lần khởi động lại có thể phát cùng event không?
+
+**Đáp án.** Có. Đây là lý do dùng event ID ổn định và thiết kế phía nhận chịu được giao lặp.
+
 Đọc thêm. [Transactional Outbox trên Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/databases/guide/transactional-out-box-cosmos)
 
 ## Tình huống thực tế

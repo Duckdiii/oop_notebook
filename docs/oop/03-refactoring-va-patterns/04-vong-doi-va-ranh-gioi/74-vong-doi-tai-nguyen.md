@@ -16,6 +16,20 @@ Nếu có nhiều tài nguyên, Java đóng theo thứ tự ngược với lúc 
 
 Bài dùng tài nguyên giả đếm close để kiểm nhánh lỗi mà không cần tệp thật. Khi hàm nhận tài nguyên từ caller, xác định rõ bên nào sở hữu việc đóng. Tránh đóng một tài nguyên mà bên gọi còn cần sử dụng.
 
+### Cơ chế và hợp đồng
+
+Quyền sở hữu quyết định nơi đóng tài nguyên. Biến khai báo trong try-with-resources sẽ được đóng sau phần thân, theo thứ tự ngược nếu có nhiều tài nguyên. Nếu mở tài nguyên thứ hai lỗi, tài nguyên đầu đã mở vẫn được đóng. Cách này giữ vòng đời ngay cạnh nơi sử dụng.
+
+### Đối chiếu thiết kế
+
+Khi lỗi đọc và lỗi đóng xảy ra cùng lúc, Java giữ lỗi đọc làm chính và lỗi đóng nằm trong danh sách suppressed. Test với fake có thể đo số lần đóng, thứ tự và lỗi bị báo. Với tài nguyên được caller quản lý, chỉ đóng nếu API nói đã chuyển giao quyền sở hữu.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Nếu thân try ném lỗi, close có bị bỏ qua không?
+
+**Đáp án.** Không với tài nguyên đã khởi tạo trong try-with-resources. Java vẫn chạy close và giữ lỗi chính theo quy tắc suppressed.
+
 Đọc thêm. [Đặc tả Java 17 về try-with-resources](https://docs.oracle.com/javase/specs/jls/se17/html/jls-14.html#jls-14.20.3)
 
 ## Tình huống thực tế

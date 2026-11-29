@@ -16,6 +16,20 @@ Biến kiểu tham chiếu giữ một tham chiếu đến đối tượng. Gán
 
 Khi gọi `a.area()`, phép tính lấy hai cạnh từ đối tượng `a`. Trong bài này `Rectangle` là record, một dạng lớp phù hợp để biểu diễn hai kích thước cố định. Giá trị như kích thước nên được lưu trên instance. Một hằng số dùng chung mới phù hợp với `static`.
 
+### Cơ chế và hợp đồng
+
+Trong Java, trường của instance được truy cập qua đối tượng nhận lời gọi. Nếu triển khai `Rectangle` bằng class thường, constructor có thể gán hai trường `private final` và `area()` đọc chúng. Record trong ví dụ công bố thêm accessor theo tên thành phần và tự sinh phép so giá trị. Hai cách đều giữ chung công thức mà mỗi hình vẫn có dữ liệu riêng. Với kiểu `int`, `Math.multiplyExact` còn định nghĩa rõ cách xử lý diện tích vượt miền biểu diễn.
+
+### Đối chiếu thiết kế
+
+Phân biệt `a = b` với tạo một hình mới có chiều rộng và cao bằng b. Phép gán không sao chép đối tượng. Một kiểu bất biến cho hai biến chia sẻ an toàn. Nếu chiều rộng thay đổi được thì chọn trách nhiệm sửa qua API và kiểm alias. Trong công cụ đo, cũng cần thống nhất đơn vị vì `2 × 3` có thể là 6 m² hoặc 6 cm².
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Với `a = new Rectangle(2, 3), b = a, c = new Rectangle(2, 3)`, những cặp nào cùng tham chiếu và cùng giá trị?
+
+**Đáp án.** a và b cùng tham chiếu. a và c là hai đối tượng khác nhau nhưng equals của record trả true.
+
 Đọc thêm. [Đặc tả Java 17 về lớp](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html)
 
 ## Tình huống thực tế

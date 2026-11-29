@@ -16,6 +16,20 @@ Bộ tính phí hỏi `deliveryZone()` qua `DeliveryOrder`. Một đơn lấy v�
 
 Số dấu chấm chỉ là dấu hiệu. Chuỗi builder hoặc phép xử lý dữ liệu có thể hợp lý trong khi một chuỗi ngắn vẫn lộ cấu trúc miền. Nên đặt câu hỏi theo khái niệm nghiệp vụ mà đối tượng có thể trả lời tự nhiên.
 
+### Cơ chế và hợp đồng
+
+Một caller đi qua `order.customer().address().district()` phụ thuộc đường dẫn qua ba đối tượng. Nếu chuyển vùng giao sang kho hoặc thông tin nhận tại quầy, nó phải thay code dù nghiệp vụ chỉ hỏi vùng. Đưa khả năng `deliveryZone()` vào cổng diễn tả nhu cầu thật.
+
+### Đối chiếu thiết kế
+
+Định luật xét cộng tác viên và kiến thức về cấu trúc. Đếm dấu chấm thô sẽ nhầm với phép nối thao tác trên API dữ liệu, ví dụ pipeline xử lý chuỗi. Tuy nhiên cũng tránh thêm getter chuyển tiếp cho mọi trường. Ưu tiên phương thức mang mục đích như `quoteDelivery` hoặc `deliveryZone`.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Một chuỗi `text.strip().toLowerCase(...)` có đồng nghĩa vi phạm Demeter không?
+
+**Đáp án.** Không. Nó thao tác lên các giá trị của hợp đồng chuỗi và không đi qua mạng nội bộ các đối tượng miền.
+
 ## Tình huống thực tế
 
 Đơn giao tận nhà lưu địa chỉ đầy đủ, còn đơn nhận tại điểm hẹn lưu vùng trực tiếp. Công cụ báo phí xử lý cả hai mà không cần biết cấu trúc lưu.

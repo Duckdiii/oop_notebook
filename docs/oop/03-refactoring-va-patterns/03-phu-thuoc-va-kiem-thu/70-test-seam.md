@@ -16,6 +16,20 @@ Bài đưa `Output` vào hàm export để test lưu chuỗi vào danh sách. D�
 
 Chọn seam sát tác dụng ngoài hệ thống để phần nghiệp vụ còn chạy thật. Giả cả quy trình sẽ bỏ qua hành vi cần xác minh. Việc thay đích ghi và việc thay định dạng là hai thay đổi nên được kiểm riêng.
 
+### Cơ chế và hợp đồng
+
+Seam là điểm có thể đổi hành vi từ ngoài, chẳng hạn truyền đối tượng `Output` để test ghi vào danh sách. Nó cho phép kiểm hệ thống cũ mà không phải thay đổi định dạng và thuật toán cùng lúc. Thường đặt seam sát I/O để phần còn lại vẫn chạy thật.
+
+### Đối chiếu thiết kế
+
+Có thể bắt đầu bằng wrapper mỏng quanh lời gọi thư viện hoặc tham số có mặc định giữ lối gọi cũ. Characterization test ghi kết quả quan sát được cho input tiêu biểu và lỗi. Khi có test bảo vệ, di chuyển công việc từng phần. Dùng so đầu ra thay vì chỉ assert một mock đã được gọi.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Nếu chỉ mock toàn bộ export để test caller, phần định dạng CSV có được kiểm không?
+
+**Đáp án.** Không. Đặt seam ở đích ghi và để logic định dạng chạy, rồi kiểm chuỗi đã thu.
+
 ## Tình huống thực tế
 
 Một job báo cáo cũ ghi ra đích khó quan sát trong test. Chuyển đích qua hợp đồng mỏng giúp chụp kết quả mà không cần đổi định dạng.

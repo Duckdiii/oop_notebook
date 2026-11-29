@@ -16,6 +16,20 @@ Ví dụ map vùng sang tỷ lệ `BigDecimal`. Khi tính phí bằng VND, kết
 
 Nếu công thức chung chỉ khác các tỷ lệ, bảng cấu hình đủ đơn giản. Nếu mỗi vùng cần quy tắc khác, policy có thể có triển khai riêng. Nêu rõ làm tròn từng dòng hay làm tròn sau khi cộng vì hai cách có thể cho tổng khác.
 
+### Cơ chế và hợp đồng
+
+Tách đầu vào chính sách, cách chọn và công thức. Tỷ lệ giống công thức nhưng khác vùng có thể nằm trong bảng. Điều kiện miễn phí hoặc phí tối thiểu phức tạp có thể cần policy riêng. Công bố thêm ngày hiệu lực nếu kết quả cũ cần tái tạo sau khi thay cấu hình.
+
+### Đối chiếu thiết kế
+
+Phân biệt vùng hợp lệ có phí 0 với mã không hỗ trợ. Nếu fallback 0 cho vùng lạ, caller có thể báo giá miễn phí sai. Làm tròn ở đúng bước. Với hai dòng cùng phí thô 1,5 đồng, làm tròn riêng cho tổng 4, còn cộng thô trước rồi làm tròn cho 3.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Nếu khách gửi mã vùng không có trong cấu hình, có nên luôn trả 0?
+
+**Đáp án.** Không. 0 có thể là mức phí có chủ đích. Báo trạng thái không hỗ trợ hoặc dùng quy tắc fallback đã công bố.
+
 Đọc thêm. [Tài liệu BigDecimal của Java 17](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html)
 
 ## Tình huống thực tế

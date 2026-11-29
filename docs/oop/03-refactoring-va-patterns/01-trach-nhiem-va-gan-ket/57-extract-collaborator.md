@@ -16,6 +16,20 @@ Extract Collaborator chuyển một phần công việc có nhiệm vụ rõ ra 
 
 Chốt dữ liệu vào, kết quả và những hiệu ứng quan sát được trước khi tách. Bản cấp mã tất định giúp test phát hiện nếu thứ tự lời gọi đổi. Nếu collaborator chỉ có một phép tính thuần cố định, tách thành phương thức nhỏ có thể đã đủ.
 
+### Cơ chế và hợp đồng
+
+Tìm một cụm dữ liệu và phép toán thường đi cùng nhau. Bài nguồn dùng mã vùng và số điện thoại/fax làm dấu hiệu trích một kiểu giá trị có xác thực và định dạng chung. Notebook tách nguồn cấp mã vé để minh họa collaborator cho một hành vi. Hai cách đều giữ API công khai ổn định.
+
+### Đối chiếu thiết kế
+
+Chốt hành vi hiện tại trước, tạo collaborator, chuyển từng phép toán rồi cho API cũ ủy quyền. Với cấp mã, kiểm lệnh ghế không hợp lệ không tiêu thụ mã. Với dữ liệu điện thoại, kiểm mỗi cặp dùng cùng chính sách mà vẫn giữ được định dạng cũ.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Nếu sau khi tách, mã vé của lần đặt hợp lệ thứ hai nhảy từ T-2 sang T-3, nên kiểm đâu?
+
+**Đáp án.** Kiểm thứ tự xác thực và cấp mã. Một lời gọi bị từ chối có thể đã vô tình trừ mất một lượt cấp.
+
 Đọc thêm. [Refactoring của Martin Fowler](https://martinfowler.com/books/refactoring.html)
 
 ## Tình huống thực tế
