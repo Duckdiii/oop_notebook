@@ -10,7 +10,35 @@ Lộ trình lập trình hướng đối tượng bằng tiếng Việt với 10
 | [OOP trong doanh nghiệp](docs/oop/04-oop-doanh-nghiep.md) | 81–100 | Mô hình hóa miền, nhận biết ranh giới nhất quán và xử lý yêu cầu lặp. |
 | [Dự án đặt hàng](docs/oop/05-du-an-dat-hang.md) | Tổng hợp | Chạy ví dụ Java và mở rộng từ kho bộ nhớ sang adapter có lưu trữ. |
 
-Mỗi bài giải thích một khái niệm, đưa ra bài thực hành với kết quả cần kiểm tra và dẫn tới ví dụ tại nguồn. Xem [thư mục tài liệu và giấy phép](docs/materials/README.md) để đọc giáo trình, bài báo và mã nguồn tham khảo.
+Mỗi bài có bài thực hành, lời giải Java từng bước, mã nguồn tự kiểm tra và liên kết tới ví dụ tại nguồn. Xem [thư mục tài liệu và giấy phép](docs/materials/README.md) để đọc thêm.
+
+## Chạy ví dụ Java
+
+Từ thư mục gốc, chạy từng bài bằng JDK 17 trở lên. Ví dụ bài 01 in `Lesson 001: OK` sau khi các kiểm tra chạy xong.
+
+```sh
+java --source 17 docs/oop/examples/solutions/Lesson001.java
+```
+
+Chạy cả 100 bài trong PowerShell.
+
+```powershell
+$sources = (Get-ChildItem docs/oop/examples/solutions -Filter '*.java').FullName
+$output = Join-Path ([IO.Path]::GetTempPath()) ('oop-lessons-' + [guid]::NewGuid())
+New-Item -ItemType Directory -Path $output | Out-Null
+javac -encoding UTF-8 --release 17 -d $output $sources
+if ($LASTEXITCODE -eq 0) { java -cp $output RunLessons }
+```
+
+Trên Bash hoặc Zsh, dùng lệnh sau.
+
+```sh
+output=$(mktemp -d)
+javac -encoding UTF-8 --release 17 -d "$output" docs/oop/examples/solutions/*.java &&
+  java -cp "$output" RunLessons
+```
+
+Kết quả mong đợi là `100 Java lessons passed`. Các bài về doanh nghiệp dùng bộ nhớ hoặc adapter giả lập để kiểm tra quy tắc bằng Java thuần. Riêng bài 68 kiểm tra thêm một adapter tệp tạm.
 
 ## Chạy ví dụ tổng hợp
 
