@@ -56,10 +56,10 @@ Tra cứu theo bài toán. [Patterns of Enterprise Application Architecture củ
 
 | Bộ bài tập | Bài | Tài liệu trong notebook |
 | --- | ---: | --- |
-| [OOP-Beginner](https://github.com/taovietducofficial/OOP-Beginner) | 01–25 | [Nền tảng](../oop/01-nen-tang.md) |
-| [OOP-Student](https://github.com/taovietducofficial/OOP-Student) | 26–55 | [Thiết kế đối tượng](../oop/02-thiet-ke-doi-tuong.md) |
-| [OOP-Junior](https://github.com/taovietducofficial/OOP-Junior) | 56–80 | [Refactoring và mẫu thiết kế](../oop/03-refactoring-va-patterns.md) |
-| [OOP-Competitive](https://github.com/taovietducofficial/OOP-Competitive) | 81–100 | [OOP trong doanh nghiệp](../oop/04-oop-doanh-nghiep.md) |
+| [OOP-Beginner](https://github.com/taovietducofficial/OOP-Beginner) | 01–25 | [Nền tảng](../oop/01-nen-tang/README.md) |
+| [OOP-Student](https://github.com/taovietducofficial/OOP-Student) | 26–55 | [Thiết kế đối tượng](../oop/02-thiet-ke-doi-tuong/README.md) |
+| [OOP-Junior](https://github.com/taovietducofficial/OOP-Junior) | 56–80 | [Refactoring và mẫu thiết kế](../oop/03-refactoring-va-patterns/README.md) |
+| [OOP-Competitive](https://github.com/taovietducofficial/OOP-Competitive) | 81–100 | [OOP trong doanh nghiệp](../oop/04-oop-doanh-nghiep/README.md) |
 
 ## Điều khoản sử dụng tài liệu
 
