@@ -4,14 +4,30 @@
 
 Adapter dịch dữ liệu của đối tác sang kiểu của miền. Miền có thể dùng mã lỗi và kiểu ngày độc lập.
 
-**Thực hành.** Ánh xạ hai phiên bản định dạng ngày. Cùng dữ liệu hợp lệ tạo cùng giá trị miền. [Bài tham khảo 78](https://github.com/taovietducofficial/OOP-Junior/tree/bdd0e9bf45989eb0abc7ebeecddaae0fa2d38ff3/78-dto-mapping)
+## Mục tiêu học
 
-**Lời giải Java từng bước.**
+Ánh xạ hai phiên bản DTO sang cùng LocalDate và dùng parser nghiêm ngặt để từ chối ngày không tồn tại.
+
+## Tình huống thực tế
+
+Đối tác gửi ngày hẹn dạng ngày/tháng/năm trên phiên bản cũ và ISO trên phiên bản mới. Miền vẫn thao tác trên cùng kiểu ngày.
+
+## Thực hành
+
+Ánh xạ hai phiên bản định dạng ngày. Cùng dữ liệu hợp lệ tạo cùng giá trị miền. [Bài tham khảo 78](https://github.com/taovietducofficial/OOP-Junior/tree/bdd0e9bf45989eb0abc7ebeecddaae0fa2d38ff3/78-dto-mapping)
+
+## Lời giải Java từng bước
 
 1. Đặt tên kiểu DTO theo đối tác và giữ `LocalDate` trong miền.
 2. Chọn parser theo phiên bản trước khi tạo giá trị miền.
 3. Dùng hai biểu diễn cho cùng ngày và thử một ngày không tồn tại.
 
 [Mã Java](vi-du-java/Lesson078.java) · Chạy `java --source 17 docs/oop/03-refactoring-va-patterns/05-xu-ly-loi-va-refactoring/vi-du-java/Lesson078.java` từ thư mục gốc.
+
+## Lỗi thường gặp
+
+Để miền dùng chuỗi theo từng đối tác làm quy tắc ngày phân tán. Chọn parser theo phiên bản ở adapter và giữ LocalDate trong miền.
+
+---
 
 [Bài trước · 77. Result và exception](77-result-va-exception.md) · [Bài tiếp · 79. Tiến hóa hợp đồng](79-tien-hoa-hop-dong.md)

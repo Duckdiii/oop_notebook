@@ -4,14 +4,30 @@
 
 Query đọc dữ liệu, command thay đổi dữ liệu. Một command có thể trả kết quả của chính thao tác nếu hợp đồng cần.
 
-**Thực hành.** Đọc giá trị hai lần và kiểm tra bộ đếm nghiệp vụ không đổi. Gọi command riêng rồi xác nhận thay đổi. [Bài tham khảo 59](https://github.com/taovietducofficial/OOP-Junior/tree/bdd0e9bf45989eb0abc7ebeecddaae0fa2d38ff3/59-command-query-separation)
+## Mục tiêu học
 
-**Lời giải Java từng bước.**
+Tách ghi doanh thu khỏi đọc tổng và chứng minh truy vấn lặp lại không tăng số giao dịch.
+
+## Tình huống thực tế
+
+Bảng điều khiển doanh thu tự tải lại mỗi phút. Mỗi lần xem tổng không được tạo một bản ghi bán hàng mới.
+
+## Thực hành
+
+Đọc giá trị hai lần và kiểm tra bộ đếm nghiệp vụ không đổi. Gọi command riêng rồi xác nhận thay đổi. [Bài tham khảo 59](https://github.com/taovietducofficial/OOP-Junior/tree/bdd0e9bf45989eb0abc7ebeecddaae0fa2d38ff3/59-command-query-separation)
+
+## Lời giải Java từng bước
 
 1. Dùng `recordSale` làm command và `total` làm query.
 2. Query trả giá trị hiện có mà không ghi thêm giao dịch.
 3. Đọc hai lần trước và sau một command để kiểm sự thay đổi đúng lúc.
 
 [Mã Java](vi-du-java/Lesson059.java) · Chạy `java --source 17 docs/oop/03-refactoring-va-patterns/01-trach-nhiem-va-gan-ket/vi-du-java/Lesson059.java` từ thư mục gốc.
+
+## Lỗi thường gặp
+
+Đưa cập nhật số liệu vào getter làm kết quả đổi theo số lượt đọc. Đặt thay đổi trong command và test hai lần query liên tiếp.
+
+---
 
 [Bài trước · 58. Cohesion](58-cohesion.md) · [Bài tiếp · 60. Law of Demeter](60-law-of-demeter.md)

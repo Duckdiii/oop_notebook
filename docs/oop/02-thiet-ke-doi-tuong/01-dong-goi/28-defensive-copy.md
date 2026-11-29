@@ -4,14 +4,30 @@
 
 List.copyOf tạo snapshot cấu trúc. Phần tử mutable vẫn có thể phải sao chép riêng.
 
-**Thực hành.** Đưa danh sách đầu vào vào roster, sửa danh sách gốc và đối chiếu snapshot trước đó. [Bài tham khảo 28](https://github.com/taovietducofficial/OOP-Student/tree/cde4a105d547e69723e09ff31e1bb613b4d203f1/28-defensive-copy)
+## Mục tiêu học
 
-**Lời giải Java từng bước.**
+Sao chép danh sách khi tạo roster và kiểm tra việc thay phần tử trong dữ liệu nguồn không làm đổi roster.
+
+## Tình huống thực tế
+
+Hệ thống thi gửi danh sách thí sinh cho giám thị trước giờ thi trong khi nhóm điều phối vẫn chỉnh danh sách nguồn.
+
+## Thực hành
+
+Đưa danh sách đầu vào vào roster, sửa danh sách gốc và đối chiếu snapshot trước đó. [Bài tham khảo 28](https://github.com/taovietducofficial/OOP-Student/tree/cde4a105d547e69723e09ff31e1bb613b4d203f1/28-defensive-copy)
+
+## Lời giải Java từng bước
 
 1. Sao chép cấu trúc danh sách tại biên.
 2. Dùng `Member` bất biến để snapshot không chia sẻ phần tử mutable.
 3. Sửa thành viên trong danh sách nguồn và thử ghi vào bản đã sao.
 
 [Mã Java](vi-du-java/Lesson028.java) · Chạy `java --source 17 docs/oop/02-thiet-ke-doi-tuong/01-dong-goi/vi-du-java/Lesson028.java` từ thư mục gốc.
+
+## Lỗi thường gặp
+
+Bản sao danh sách vẫn chia sẻ các phần tử nếu chúng mutable. Chọn Member bất biến, hoặc sao chép trạng thái của các phần tử tại biên.
+
+---
 
 [Bài trước · 27. Value object và kiểm tra đầu vào](27-value-object-va-kiem-tra-dau-vao.md) · [Bài tiếp · 29. Thuộc tính tính toán](29-thuoc-tinh-tinh-toan.md)

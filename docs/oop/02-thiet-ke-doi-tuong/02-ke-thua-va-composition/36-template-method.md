@@ -4,14 +4,30 @@
 
 Lớp cha giữ thứ tự các bước cố định. Lớp con cung cấp phần phụ thuộc định dạng.
 
-**Thực hành.** Viết quy trình đọc, kiểm tra, nhập với hai nguồn. Đầu vào lỗi phải dừng trước bước lưu. [Bài tham khảo 36](https://github.com/taovietducofficial/OOP-Student/tree/cde4a105d547e69723e09ff31e1bb613b4d203f1/36-template-method)
+## Mục tiêu học
 
-**Lời giải Java từng bước.**
+Dùng Template Method để hai importer chung thứ tự đọc, kiểm tra và lưu, rồi thử dòng không hợp lệ.
+
+## Tình huống thực tế
+
+Hệ thống nhận danh mục từ dòng văn bản và dạng khóa=giá trị. Cả hai phải bỏ qua bước lưu nếu không lấy được giá trị hợp lệ.
+
+## Thực hành
+
+Viết quy trình đọc, kiểm tra, nhập với hai nguồn. Đầu vào lỗi phải dừng trước bước lưu. [Bài tham khảo 36](https://github.com/taovietducofficial/OOP-Student/tree/cde4a105d547e69723e09ff31e1bb613b4d203f1/36-template-method)
+
+## Lời giải Java từng bước
 
 1. Đặt thứ tự đọc, xác thực, lưu trong `importRow()` cuối cùng.
 2. Mỗi adapter con cung cấp bước đọc theo định dạng.
 3. Cho hai dòng hợp lệ đi qua và kiểm tra dòng lỗi không được lưu.
 
 [Mã Java](vi-du-java/Lesson036.java) · Chạy `java --source 17 docs/oop/02-thiet-ke-doi-tuong/02-ke-thua-va-composition/vi-du-java/Lesson036.java` từ thư mục gốc.
+
+## Lỗi thường gặp
+
+Cho lớp con override toàn bộ quy trình có thể bỏ qua bước validate. Để lớp cha giữ phương thức điều phối final và chỉ mở hook đọc định dạng.
+
+---
 
 [Bài trước · 35. Override và overload](35-override-va-overload.md) · [Bài tiếp · 37. Hành vi chung của tài khoản](37-hanh-vi-chung-cua-tai-khoan.md)

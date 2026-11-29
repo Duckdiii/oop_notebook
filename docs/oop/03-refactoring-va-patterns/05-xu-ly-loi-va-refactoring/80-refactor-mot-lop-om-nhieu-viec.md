@@ -4,14 +4,30 @@
 
 Chốt hành vi trước, tách từng nhóm công việc, rồi đo lại bằng cùng phép đo.
 
-**Thực hành.** Dùng [dự án đặt hàng](../../05-du-an-dat-hang/README.md) để thử thêm adapter hoặc policy. Ghi trước và sau số phép gọi I/O cần cho test tính tiền. [Bài tham khảo 80](https://github.com/taovietducofficial/OOP-Junior/tree/bdd0e9bf45989eb0abc7ebeecddaae0fa2d38ff3/80-capstone-refactor)
+## Mục tiêu học
 
-**Lời giải Java từng bước.**
+So đầu ra và thứ tự I/O trước, sau khi tách phép tính giá khỏi bước lưu và thông báo.
+
+## Tình huống thực tế
+
+Một dịch vụ checkout khó test giá vì mỗi lần tính đều cần kho lưu và hệ thống gửi tin. Tách phần tính giúp thử quy tắc giá riêng.
+
+## Thực hành
+
+Dùng [dự án đặt hàng](../../05-du-an-dat-hang/README.md) để thử thêm adapter hoặc policy. Ghi trước và sau số phép gọi I/O cần cho test tính tiền. [Bài tham khảo 80](https://github.com/taovietducofficial/OOP-Junior/tree/bdd0e9bf45989eb0abc7ebeecddaae0fa2d38ff3/80-capstone-refactor)
+
+## Lời giải Java từng bước
 
 1. Ghi lại kết quả của lớp ôm tính giá, lưu đơn và thông báo.
 2. Tách `price()` thành phép tính thuần rồi giữ orchestration trong dịch vụ.
 3. Chạy lại checkout và dùng bộ đếm để so I/O của riêng phép tính trước và sau.
 
 [Mã Java](vi-du-java/Lesson080.java) · Chạy `java --source 17 docs/oop/03-refactoring-va-patterns/05-xu-ly-loi-va-refactoring/vi-du-java/Lesson080.java` từ thư mục gốc.
+
+## Lỗi thường gặp
+
+Chỉ đo giảm số dòng hoặc gọi I/O sau refactor có thể bỏ qua thay đổi hành vi. Giữ cùng kiểm thử đầu ra, thứ tự hiệu ứng và đo phần tính độc lập.
+
+---
 
 [Bài trước · 79. Tiến hóa hợp đồng](79-tien-hoa-hop-dong.md) · [Bài tiếp · 81. Ubiquitous Language](../../04-oop-doanh-nghiep/01-mo-hinh-mien-va-luu-tru/81-ubiquitous-language.md)

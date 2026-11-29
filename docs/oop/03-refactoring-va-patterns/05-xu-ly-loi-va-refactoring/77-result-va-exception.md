@@ -4,14 +4,30 @@
 
 Result có kiểu phù hợp với kết quả nghiệp vụ thường gặp. Exception truyền lỗi kỹ thuật bất thường tới tầng có cách phục hồi.
 
-**Thực hành.** Phân biệt hết chỗ với mất kết nối. Kiểm tra client thấy hai kết quả khác nhau. [Bài tham khảo 77](https://github.com/taovietducofficial/OOP-Junior/tree/bdd0e9bf45989eb0abc7ebeecddaae0fa2d38ff3/77-result-vs-exception)
+## Mục tiêu học
 
-**Lời giải Java từng bước.**
+Biểu diễn hết chỗ bằng giá trị kết quả và giữ lỗi hạ tầng tách biệt để caller có thể phục hồi đúng.
+
+## Tình huống thực tế
+
+Màn hình bán vé thông báo đã bán hết khi kho trả 0. Nếu kho mất kết nối, màn hình cần báo thử lại thay vì nói hết vé.
+
+## Thực hành
+
+Phân biệt hết chỗ với mất kết nối. Kiểm tra client thấy hai kết quả khác nhau. [Bài tham khảo 77](https://github.com/taovietducofficial/OOP-Junior/tree/bdd0e9bf45989eb0abc7ebeecddaae0fa2d38ff3/77-result-vs-exception)
+
+## Lời giải Java từng bước
 
 1. Diễn tả hết chỗ bằng kết quả nghiệp vụ mà người gọi có thể dự đoán.
 2. Để lỗi đọc từ hạ tầng truyền tới tầng có thể khôi phục.
 3. Chạy tình huống còn chỗ, hết chỗ và adapter bị lỗi.
 
 [Mã Java](vi-du-java/Lesson077.java) · Chạy `java --source 17 docs/oop/03-refactoring-va-patterns/05-xu-ly-loi-va-refactoring/vi-du-java/Lesson077.java` từ thư mục gốc.
+
+## Lỗi thường gặp
+
+Bắt ngoại lệ rồi trả SOLD_OUT che sự cố lưu trữ. Dùng kết quả cho trường hợp nghiệp vụ dự kiến, chuyển lỗi kỹ thuật đến tầng xử lý.
+
+---
 
 [Bài trước · 76. Fail fast và đầu vào tương thích](76-fail-fast-va-dau-vao-tuong-thich.md) · [Bài tiếp · 78. Ánh xạ DTO](78-anh-xa-dto.md)

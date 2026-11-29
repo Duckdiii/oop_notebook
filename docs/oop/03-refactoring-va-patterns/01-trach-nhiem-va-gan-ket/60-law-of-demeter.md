@@ -4,14 +4,30 @@
 
 Tránh phụ thuộc vào cấu trúc sâu của object khác. Đặt câu hỏi theo nghiệp vụ ở nơi biết dữ liệu phù hợp.
 
-**Thực hành.** Thay chuỗi truy xuất địa chỉ bằng thao tác tính phí theo vùng. Kiểm tra thay đổi cách lưu địa chỉ không phải sửa caller. [Bài tham khảo 60](https://github.com/taovietducofficial/OOP-Junior/tree/bdd0e9bf45989eb0abc7ebeecddaae0fa2d38ff3/60-law-of-demeter)
+## Mục tiêu học
 
-**Lời giải Java từng bước.**
+Đặt câu hỏi về vùng giao qua một hợp đồng cấp nghiệp vụ và chứng minh hai cách lưu vùng cho cùng mức phí.
+
+## Tình huống thực tế
+
+Đơn giao tận nhà lưu địa chỉ đầy đủ, còn đơn nhận tại điểm hẹn lưu vùng trực tiếp. Công cụ báo phí xử lý cả hai mà không cần biết cấu trúc lưu.
+
+## Thực hành
+
+Thay chuỗi truy xuất địa chỉ bằng thao tác tính phí theo vùng. Kiểm tra thay đổi cách lưu địa chỉ không phải sửa caller. [Bài tham khảo 60](https://github.com/taovietducofficial/OOP-Junior/tree/bdd0e9bf45989eb0abc7ebeecddaae0fa2d38ff3/60-law-of-demeter)
+
+## Lời giải Java từng bước
 
 1. Đưa câu hỏi về vùng giao vào đối tượng đơn hàng.
 2. Để bộ tính phí chỉ gọi `deliveryZone()` thay vì duyệt hồ sơ và địa chỉ.
 3. Kiểm tra adapter giữ vùng dưới hai biểu diễn cho cùng phí.
 
 [Mã Java](vi-du-java/Lesson060.java) · Chạy `java --source 17 docs/oop/03-refactoring-va-patterns/01-trach-nhiem-va-gan-ket/vi-du-java/Lesson060.java` từ thư mục gốc.
+
+## Lỗi thường gặp
+
+Truy cập chuỗi thuộc tính sâu khiến caller phải đổi khi cấu trúc địa chỉ đổi. Yêu cầu đối tượng cung cấp thông tin vùng ở mức nghiệp vụ.
+
+---
 
 [Bài trước · 59. Command–Query Separation](59-commandquery-separation.md) · [Bài tiếp · 61. Open–Closed Principle](../02-mau-thiet-ke-mo-rong/61-openclosed-principle.md)

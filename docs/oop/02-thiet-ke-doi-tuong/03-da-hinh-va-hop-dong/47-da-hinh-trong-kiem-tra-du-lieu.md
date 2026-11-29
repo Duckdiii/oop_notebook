@@ -4,14 +4,30 @@
 
 Mỗi quy tắc có thể trả lỗi có mã, rồi lớp điều phối kết hợp các kết quả theo thứ tự công bố.
 
-**Thực hành.** Kiểm tra đơn trống và dòng hàng lỗi cùng lúc. Quy định rõ dừng ở lỗi đầu hay trả cả hai. [Bài tham khảo 47](https://github.com/taovietducofficial/OOP-Student/tree/cde4a105d547e69723e09ff31e1bb613b4d203f1/47-polymorphic-validation)
+## Mục tiêu học
 
-**Lời giải Java từng bước.**
+Viết nhiều Rule độc lập và xác nhận kết quả lỗi giữ thứ tự đăng ký đã công bố.
+
+## Tình huống thực tế
+
+Biểu mẫu nhập đơn có thể báo cùng lúc lỗi đơn trống và lỗi dòng dữ liệu để nhân viên sửa một lượt.
+
+## Thực hành
+
+Kiểm tra đơn trống và dòng hàng lỗi cùng lúc. Quy định rõ dừng ở lỗi đầu hay trả cả hai. [Bài tham khảo 47](https://github.com/taovietducofficial/OOP-Student/tree/cde4a105d547e69723e09ff31e1bb613b4d203f1/47-polymorphic-validation)
+
+## Lời giải Java từng bước
 
 1. Dùng mỗi `Rule` để kiểm một điều kiện và trả mã lỗi có thể vắng mặt.
 2. Kết hợp tất cả theo thứ tự đăng ký thay vì dừng ở lỗi đầu.
 3. Kiểm tra một đơn trống đồng thời có dòng lỗi và một đơn hợp lệ.
 
 [Mã Java](vi-du-java/Lesson047.java) · Chạy `java --source 17 docs/oop/02-thiet-ke-doi-tuong/03-da-hinh-va-hop-dong/vi-du-java/Lesson047.java` từ thư mục gốc.
+
+## Lỗi thường gặp
+
+Đưa cả kiểm tra lẫn hiệu ứng phụ vào chuỗi luật làm thứ tự ảnh hưởng ngoài dự kiến. Giữ quy tắc chỉ trả mã lỗi và quyết định rõ gom hết hay dừng ở lỗi đầu.
+
+---
 
 [Bài trước · 46. Comparable và Comparator](46-comparable-va-comparator.md) · [Bài tiếp · 48. Lớp trừu tượng](../04-truu-tuong-va-lap-ghep/48-lop-truu-tuong.md)

@@ -4,14 +4,30 @@
 
 Kiểm tra số tiền và hạn mức trước khi cập nhật đảm bảo lần rút bị từ chối giữ nguyên số dư.
 
-**Thực hành.** Nạp 100, rút 40, thử rút tiếp 70 và thử nạp 0. Số dư cuối là 60. [Bài tham khảo 06](https://github.com/taovietducofficial/OOP-Beginner/tree/c371aa474e1800dcf0cb8b0f69c393d9f97b49f3/06-bank-account)
+## Mục tiêu học
 
-**Lời giải Java từng bước.**
+Kiểm tra số tiền và số dư trước khi ghi, rồi chứng minh giao dịch bị từ chối giữ nguyên số dư.
+
+## Tình huống thực tế
+
+Ví trả trước chỉ thực hiện thanh toán nếu số dư đủ cho khoản chi, kể cả khi khách gửi một số tiền âm do nhập sai.
+
+## Thực hành
+
+Nạp 100, rút 40, thử rút tiếp 70 và thử nạp 0. Số dư cuối là 60. [Bài tham khảo 06](https://github.com/taovietducofficial/OOP-Beginner/tree/c371aa474e1800dcf0cb8b0f69c393d9f97b49f3/06-bank-account)
+
+## Lời giải Java từng bước
 
 1. Chỉ cho phép đổi số dư qua `deposit` và `withdraw`.
 2. Kiểm tra số tiền và hạn mức trước khi trừ.
 3. Kiểm tra hai lệnh lỗi giữ số dư ở 60.
 
 [Mã Java](vi-du-java/Lesson006.java) · Chạy `java --source 17 docs/oop/01-nen-tang/02-bat-bien-va-gia-tri/vi-du-java/Lesson006.java` từ thư mục gốc.
+
+## Lỗi thường gặp
+
+Trừ trước rồi mới kiểm tra sẽ lưu số dư sai nếu có ngoại lệ. Chặn số tiền không dương và tính đủ điều kiện trước khi đổi trạng thái.
+
+---
 
 [Bài trước · 05. Phương thức và dữ liệu của instance](../01-lop-va-doi-tuong/05-phuong-thuc-va-du-lieu-cua-instance.md) · [Bài tiếp · 07. Đối tượng bất biến](07-doi-tuong-bat-bien.md)

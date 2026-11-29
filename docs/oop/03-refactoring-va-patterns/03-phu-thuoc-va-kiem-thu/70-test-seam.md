@@ -4,14 +4,30 @@
 
 Chỗ nối kiểm thử cho phép thay thế I/O với thay đổi nhỏ. Characterization test lưu lại hành vi đang có trước khi refactor.
 
-**Thực hành.** Bọc lời gọi xuất báo cáo bằng một interface và kiểm tra định dạng đầu ra trước, sau khi tách. [Bài tham khảo 70](https://github.com/taovietducofficial/OOP-Junior/tree/bdd0e9bf45989eb0abc7ebeecddaae0fa2d38ff3/70-test-seam)
+## Mục tiêu học
 
-**Lời giải Java từng bước.**
+Tạo chỗ nối Output và chứng minh định dạng xuất ra vẫn giống hành vi cũ bằng một kỳ vọng chung.
+
+## Tình huống thực tế
+
+Một job báo cáo cũ ghi ra đích khó quan sát trong test. Chuyển đích qua hợp đồng mỏng giúp chụp kết quả mà không cần đổi định dạng.
+
+## Thực hành
+
+Bọc lời gọi xuất báo cáo bằng một interface và kiểm tra định dạng đầu ra trước, sau khi tách. [Bài tham khảo 70](https://github.com/taovietducofficial/OOP-Junior/tree/bdd0e9bf45989eb0abc7ebeecddaae0fa2d38ff3/70-test-seam)
+
+## Lời giải Java từng bước
 
 1. Chốt chuỗi đầu ra bằng test hành vi của bản cũ.
 2. Tạo seam `Output` để viết vào đích thay thế rồi tách phần xuất.
 3. Thu đầu ra sau khi tách và dùng lại cùng kỳ vọng.
 
 [Mã Java](vi-du-java/Lesson070.java) · Chạy `java --source 17 docs/oop/03-refactoring-va-patterns/03-phu-thuoc-va-kiem-thu/vi-du-java/Lesson070.java` từ thư mục gốc.
+
+## Lỗi thường gặp
+
+Viết lại toàn bộ lớp trước khi chốt hành vi có thể phá output mà test không phát hiện. Ghi kỳ vọng cũ rồi tách điểm gọi I/O nhỏ nhất.
+
+---
 
 [Bài trước · 69. Temporal coupling](69-temporal-coupling.md) · [Bài tiếp · 71. Aggregate Root](../04-vong-doi-va-ranh-gioi/71-aggregate-root.md)

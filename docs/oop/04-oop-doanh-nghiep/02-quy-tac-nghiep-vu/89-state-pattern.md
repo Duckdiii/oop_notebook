@@ -4,14 +4,30 @@
 
 Mỗi trạng thái có thể sở hữu nhóm hành vi riêng khi máy trạng thái phức tạp. Enum cùng bảng chuyển hợp lệ đủ dùng cho hành vi nhỏ.
 
-**Thực hành.** Vẽ bảng lệnh cho nháp, đã xác nhận và đã giao. Kiểm tra mỗi trạng thái từ chối các lệnh ngoài bảng. [Bài tham khảo 89](https://github.com/taovietducofficial/OOP-Competitive/tree/42b19c6f19c6a9c98ab373f6a640cd403fd8e6cf/89-state-pattern)
+## Mục tiêu học
 
-**Lời giải Java từng bước.**
+Cài mỗi trạng thái với hành động cho phép, rồi kiểm cả đường nháp–xác nhận–giao lẫn lệnh bị cấm ở mỗi mốc.
+
+## Tình huống thực tế
+
+Quy trình kho cho phép giao chỉ sau xác nhận. Các công việc như in nhãn hoặc hủy có thể được phân theo giai đoạn khi quy trình lớn dần.
+
+## Thực hành
+
+Vẽ bảng lệnh cho nháp, đã xác nhận và đã giao. Kiểm tra mỗi trạng thái từ chối các lệnh ngoài bảng. [Bài tham khảo 89](https://github.com/taovietducofficial/OOP-Competitive/tree/42b19c6f19c6a9c98ab373f6a640cd403fd8e6cf/89-state-pattern)
+
+## Lời giải Java từng bước
 
 1. Đặt thao tác chuyển trạng thái vào triển khai riêng của mỗi state.
 2. Cho hợp đồng mặc định từ chối lệnh mà state không hỗ trợ.
 3. Chạy mọi lệnh bị cấm ở các mốc và kiểm tra đường đúng nháp–xác nhận–giao.
 
 [Mã Java](vi-du-java/Lesson089.java) · Chạy `java --source 17 docs/oop/04-oop-doanh-nghiep/02-quy-tac-nghiep-vu/vi-du-java/Lesson089.java` từ thư mục gốc.
+
+## Lỗi thường gặp
+
+Cài mặc định bỏ qua lệnh sai khiến caller tưởng giao hàng thành công. Cho trạng thái mặc định từ chối và viết test theo bảng chuyển.
+
+---
 
 [Bài trước · 88. Policy object](88-policy-object.md) · [Bài tiếp · 90. Money và currency](90-money-va-currency.md)
