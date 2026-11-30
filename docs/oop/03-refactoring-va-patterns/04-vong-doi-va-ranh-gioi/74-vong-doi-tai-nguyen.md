@@ -36,6 +36,23 @@ Khi lỗi đọc và lỗi đóng xảy ra cùng lúc, Java giữ lỗi đọc l
 
 Job nhập tệp gặp bản ghi lỗi ở giữa. Tệp cần được đóng để lần chạy sau và tiến trình khác vẫn mở được nó.
 
+## Sơ đồ minh họa
+
+Tài nguyên đã vào phạm vi try-with-resources. Khi `consume()` thất bại, Java vẫn gọi `close()`, sau đó lỗi ban đầu truyền về caller. Ví dụ kiểm bộ đếm đóng bằng 1.
+
+```mermaid
+sequenceDiagram
+    participant C as Bên gọi
+    participant U as Hàm use
+    participant R as TrackedResource
+    C->>U: use(resource)
+    U->>R: consume()
+    R-->>U: IllegalStateException
+    U->>R: close()
+    R-->>U: Đã đóng một lần
+    U-->>C: Truyền lỗi consume ban đầu
+```
+
 ## Thực hành
 
 Dùng AutoCloseable giả ném lỗi trong quá trình xử lý. Kiểm tra close được gọi đúng một lần. [Bài tham khảo 74](https://github.com/taovietducofficial/OOP-Junior/tree/bdd0e9bf45989eb0abc7ebeecddaae0fa2d38ff3/74-resource-lifecycle)

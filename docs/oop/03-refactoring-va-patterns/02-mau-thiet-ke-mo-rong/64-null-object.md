@@ -34,6 +34,21 @@ So `Optional<Customer>` khi kết quả có thể thiếu với `Logger.NONE` kh
 
 Một bài kiểm thử checkout chỉ quan tâm kết quả, nên có thể dùng logger không ghi gì. Phương thức giao vẫn cần có để xử lý đơn.
 
+## Sơ đồ minh họa
+
+`Logger.NONE` dùng cùng interface với logger thực và bỏ qua thao tác ghi. Kiểm tra phương thức giao hàng nằm ở constructor của `Checkout` và vẫn áp dụng với logger trung tính.
+
+```mermaid
+flowchart LR
+    C["Tạo Checkout"] --> V{"Có phương thức giao?"}
+    V -->|Không| E["Từ chối cấu hình"]
+    V -->|Có| F["finish gọi logger.info"]
+    F -->|Logger.NONE| N["Bỏ qua ghi log"]
+    F -->|Logger có cài đặt ghi| L["Ghi thông tin"]
+    N --> R["Trả phương thức giao"]
+    L --> R
+```
+
 ## Thực hành
 
 Dùng logger trống trong test. Vẫn báo lỗi nếu thiếu phương thức giao hàng bắt buộc. [Bài tham khảo 64](https://github.com/taovietducofficial/OOP-Junior/tree/bdd0e9bf45989eb0abc7ebeecddaae0fa2d38ff3/64-null-object)

@@ -36,6 +36,21 @@ Nếu thêm trường vào event, reader cần hiểu bản cũ hoặc chuyển 
 
 Một nhóm cần dựng lại số lượng đặt tại một version để đối soát. Projection có thể đọc lại một đoạn sau khi khởi động lại.
 
+## Sơ đồ minh họa
+
+Cùng chuỗi sự kiện phục vụ hai mục tiêu. `replay` áp dụng theo `sequence` để dựng snapshot. Projection có quy tắc riêng là bỏ qua event ID đã thấy khi nhận giao lặp.
+
+```mermaid
+flowchart LR
+    E["Dòng sự kiện đã lưu"] --> R["replay kiểm sequence liền kề"]
+    R -->|Đúng thứ tự| S["Snapshot version và quantity"]
+    R -->|Sai thứ tự| F["Từ chối dựng snapshot"]
+    E --> P["Projection.accept"]
+    P --> Q{"Đã thấy event ID?"}
+    Q -->|Có| N["Bỏ lượt lặp"]
+    Q -->|Không| U["Cộng delta và nhớ ID"]
+```
+
 ## Thực hành
 
 Replay các sự kiện để dựng lại đơn, thử phát lại hai lần với projection và kiểm tra quy tắc chống ghi trùng. [Bài tham khảo 96](https://github.com/taovietducofficial/OOP-Competitive/tree/42b19c6f19c6a9c98ab373f6a640cd403fd8e6cf/96-event-sourcing)

@@ -41,6 +41,24 @@ Bắt đầu lõi Java thuần với snapshot, quy tắc chuyển trạng thái 
 
 Lúc cao điểm, kết nối chập chờn làm khách gửi lại yêu cầu và hai tiến trình cùng xác nhận. Đơn cần được tạo một lần và sự kiện phải khớp với trạng thái đã lưu.
 
+## Sơ đồ minh họa
+
+Luồng tổng hợp cho thấy ba điểm kiểm khác nhau. `place()` xử lý lặp yêu cầu. `confirm()` kiểm phiên bản và trạng thái. Bản cập nhật chỉ được ghi khi cả đơn mới và mục outbox đã sẵn sàng trong ví dụ bộ nhớ.
+
+```mermaid
+flowchart TD
+    P["place theo khóa yêu cầu"] --> K{"Đã có khóa?"}
+    K -->|Có, nội dung giống| R["Trả đơn ban đầu"]
+    K -->|Có, nội dung khác| E["Báo xung đột khóa"]
+    K -->|Chưa có| D["Lưu đơn DRAFT"]
+    D --> C["confirm với phiên bản dự kiến"]
+    C --> V{"Phiên bản khớp và đơn đang DRAFT?"}
+    V -->|Không| X["Từ chối ghi, giữ trạng thái cũ"]
+    V -->|Có| T["Chuẩn bị CONFIRMED và OrderConfirmed"]
+    T -->|Outbox lỗi| X
+    T -->|Thành công| A["Ghi đơn mới và outbox cùng lúc"]
+```
+
 ## Thực hành
 
 Chạy [bài tổng hợp Java](../../05-du-an-dat-hang/README.md), sau đó thiết kế adapter SQL với transaction và viết tiêu chí cho replay, khởi động lại và xử lý lỗi. [Bài tham khảo 100](https://github.com/taovietducofficial/OOP-Competitive/tree/42b19c6f19c6a9c98ab373f6a640cd403fd8e6cf/100-capstone-order-system)

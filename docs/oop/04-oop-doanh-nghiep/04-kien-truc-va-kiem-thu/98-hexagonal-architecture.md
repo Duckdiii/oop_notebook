@@ -36,6 +36,34 @@ Việc đặt tên thư mục domain hay adapter chưa đủ chứng minh kiến
 
 Hệ thống nhận đơn từ HTTP và từ một tác vụ nhập liệu. Hai lối vào cần áp dụng cùng quy tắc số lượng trước khi lưu.
 
+## Sơ đồ minh họa
+
+Mũi tên đi từ nơi dùng đến hợp đồng. `RequestAdapter` gọi cổng vào `PlaceOrder`. Use case triển khai cổng này và dùng cổng ra `Orders`. Cài đặt ra trong ví dụ là tham chiếu phương thức `storage::put`.
+
+```mermaid
+classDiagram
+    class RequestAdapter {
+        post(id, quantity)
+    }
+    class PlaceOrder {
+        <<interface>>
+        +place(id, quantity)
+    }
+    class PlaceOrderUseCase {
+        +place(id, quantity)
+    }
+    class Orders {
+        <<interface>>
+        +save(id, quantity)
+    }
+    class MemoryAdapter
+    RequestAdapter --> PlaceOrder : cổng vào
+    PlaceOrder <|.. PlaceOrderUseCase
+    PlaceOrderUseCase --> Orders : cổng ra
+    Orders <|.. MemoryAdapter
+    note for MemoryAdapter "Trong Java: storage::put"
+```
+
 ## Thực hành
 
 Chạy use case qua adapter bộ nhớ, rồi lập thiết kế adapter HTTP sử dụng cùng hợp đồng. [Bài tham khảo 98](https://github.com/taovietducofficial/OOP-Competitive/tree/42b19c6f19c6a9c98ab373f6a640cd403fd8e6cf/98-hexagonal)

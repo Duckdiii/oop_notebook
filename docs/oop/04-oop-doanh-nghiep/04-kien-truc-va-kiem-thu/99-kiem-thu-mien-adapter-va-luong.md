@@ -34,6 +34,18 @@ Ví dụ bộ nhớ minh họa stale version và endpoint nhỏ. Để chứng m
 
 Nhóm phát triển cần tìm nhanh lỗi đơn trống, lỗi ghi đè phiên bản và lỗi ánh xạ request để sửa đúng tầng.
 
+## Sơ đồ minh họa
+
+Ba đường kiểm tra quan sát ba ranh giới. Trong ví dụ, cổng lưu chạy bằng `MemoryOrders` và biên nhận yêu cầu là `Endpoint`. Kiểm thử SQL hoặc giao dịch thật cần adapter thật.
+
+```mermaid
+flowchart LR
+    A["Kiểm miền"] --> B["Order từ chối danh sách rỗng"]
+    C["Kiểm hợp đồng lưu"] --> D["Orders từ chối ghi phiên bản cũ"]
+    E["Kiểm luồng qua biên"] --> F["Endpoint.post"]
+    F --> G["Đơn đọc lại được qua Orders"]
+```
+
 ## Thực hành
 
 Kiểm tra đơn rỗng bằng test miền, cập nhật tranh chấp bằng test persistence, và luồng đặt thành công tại biên. [Bài tham khảo 99](https://github.com/taovietducofficial/OOP-Competitive/tree/42b19c6f19c6a9c98ab373f6a640cd403fd8e6cf/99-testing-the-domain)

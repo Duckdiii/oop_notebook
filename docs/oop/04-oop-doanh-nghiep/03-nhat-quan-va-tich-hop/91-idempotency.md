@@ -36,6 +36,19 @@ Khóa có phạm vi tenant, thao tác và thời hạn. Payload cần chuẩn h�
 
 Ứng dụng đặt hàng gửi lại sau khi chờ phản hồi quá lâu. Cửa hàng cần trả lại mã đơn cũ nếu lần đầu thực ra đã được xử lý.
 
+## Sơ đồ minh họa
+
+Hình giả định khóa và số lượng đã hợp lệ. Cùng khóa trong phạm vi khách hàng chỉ tạo kết quả lần đầu. Khi gửi lại, `Checkout` trả biên nhận cũ nếu số lượng khớp hoặc báo xung đột nếu đã đổi.
+
+```mermaid
+flowchart TD
+    I["Khách gửi khóa và số lượng"] --> Q{"Có biên nhận cho khách và khóa này?"}
+    Q -->|Không| C["Tạo và lưu biên nhận"]
+    Q -->|Có| P{"Số lượng trùng yêu cầu cũ?"}
+    P -->|Có| R["Trả biên nhận đã lưu"]
+    P -->|Không| E["Báo xung đột khóa"]
+```
+
 ## Thực hành
 
 Gửi cùng lệnh hai lần và chỉ tạo một đơn. Sau đó đổi số lượng với cùng khóa và kiểm tra bị từ chối. [Bài tham khảo 91](https://github.com/taovietducofficial/OOP-Competitive/tree/42b19c6f19c6a9c98ab373f6a640cd403fd8e6cf/91-idempotency)

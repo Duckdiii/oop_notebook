@@ -34,6 +34,26 @@ Giữ hợp đồng `Exporter` cấp ứng dụng, còn từng adapter chọn b�
 
 Công cụ xuất danh mục cần xử lý mô tả chứa dấu phẩy, ngoặc kép và xuống dòng trước khi gửi cho hệ thống khác.
 
+## Sơ đồ minh họa
+
+Hai exporter cùng nhận một chuỗi. `CsvExporter` xử lý cách thoát ký tự cho một ô CSV. `Base64Exporter` chuyển chuỗi sang byte UTF-8 rồi mã hóa Base64, nên bên giải mã cần dùng lại UTF-8.
+
+```mermaid
+classDiagram
+    class Exporter {
+        <<interface>>
+        +export(value) String
+    }
+    class CsvExporter {
+        +export(value) String
+    }
+    class Base64Exporter {
+        +export(value) String
+    }
+    Exporter <|.. CsvExporter
+    Exporter <|.. Base64Exporter
+```
+
 ## Thực hành
 
 Dùng dữ liệu có dấu phẩy, ngoặc kép và xuống dòng. Round-trip ít nhất một định dạng. [Bài tham khảo 42](https://github.com/taovietducofficial/OOP-Student/tree/cde4a105d547e69723e09ff31e1bb613b4d203f1/42-report-exporter)

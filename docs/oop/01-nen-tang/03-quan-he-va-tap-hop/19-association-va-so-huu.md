@@ -34,6 +34,21 @@ Map từ mã người đến phòng phù hợp với cập nhật một bước.
 
 Bộ phận nhân sự chuyển nhân viên sang nhóm mới trong khi hai quản lý đang xem danh sách riêng của phòng mình.
 
+## Sơ đồ minh họa
+
+Đây là mô hình quan hệ nghiệp vụ. Một nhân viên có tối đa một phòng hiện tại và một phòng có thể có nhiều nhân viên. Ví dụ Java biểu diễn quan hệ bằng `Directory` và map từ mã nhân viên đến mã phòng.
+
+```mermaid
+classDiagram
+    class Employee {
+        employeeId
+    }
+    class Department {
+        departmentId
+    }
+    Department "0..1" -- "0..*" Employee : phân công hiện tại
+```
+
 ## Thực hành
 
 Chuyển nhân viên A sang phòng B. Phòng cũ mất một thành viên, phòng mới có đúng một bản ghi A. [Bài tham khảo 19](https://github.com/taovietducofficial/OOP-Beginner/tree/c371aa474e1800dcf0cb8b0f69c393d9f97b49f3/19-employee-department)

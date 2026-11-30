@@ -34,6 +34,23 @@ Không cho địa chỉ trống dùng như địa chỉ giao hợp lệ. Khi ch�
 
 Khách dọn nhà sau khi đã đặt một món cần giao về địa chỉ cũ. Lịch sử đơn vẫn phải phản ánh địa chỉ đã chọn lúc đặt.
 
+## Sơ đồ minh họa
+
+Hồ sơ chuyển sang một địa chỉ bất biến mới sau khi đặt đơn. Tham chiếu trên đơn cũ vẫn trỏ về giá trị địa chỉ đã chọn ban đầu.
+
+```mermaid
+flowchart LR
+    subgraph Before["Tại lúc đặt đơn"]
+        P1["Profile"] --> A1["Address A"]
+        O1["Order"] --> A1
+    end
+    subgraph After["Sau khi đổi hồ sơ"]
+        P2["Profile"] --> A2["Address B"]
+        O2["Order"] --> A3["Address A"]
+    end
+    Before --> After
+```
+
 ## Thực hành
 
 Đặt đơn, đổi địa chỉ hồ sơ và kiểm tra đơn vẫn giữ địa chỉ trước đó. [Bài tham khảo 21](https://github.com/taovietducofficial/OOP-Beginner/tree/c371aa474e1800dcf0cb8b0f69c393d9f97b49f3/21-customer-address)

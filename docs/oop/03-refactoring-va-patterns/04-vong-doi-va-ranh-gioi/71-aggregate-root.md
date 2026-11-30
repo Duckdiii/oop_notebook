@@ -36,6 +36,20 @@ Nhận diện bất biến bằng việc hỏi dữ liệu nào phải đúng ng
 
 Hệ thống mua sắm nội bộ đặt hạn mức theo đơn. Nhân viên chỉ được thêm mặt hàng nếu cả đơn vẫn trong hạn.
 
+## Sơ đồ minh họa
+
+Bên gọi đi qua `Order.addLine()` để kiểm hạn mức còn lại trước khi cập nhật. Sau đó, `lines()` cung cấp snapshot để đọc. Nhánh từ chối giữ nguyên cả danh sách lẫn tổng.
+
+```mermaid
+flowchart TD
+    C["Bên gọi yêu cầu thêm dòng"] --> O["Order.addLine"]
+    O --> V{"Số tiền dương và không vượt phần hạn mức còn lại?"}
+    V -->|Không| E["Báo lỗi, giữ tổng và danh sách cũ"]
+    V -->|Có| A["Thêm dòng và tăng tổng"]
+    C --> R["Order.lines"]
+    R --> S["Snapshot danh sách"]
+```
+
 ## Thực hành
 
 Thử thêm dòng vượt hạn mức. Danh sách và tổng tiền phải giữ nguyên. [Bài tham khảo 71](https://github.com/taovietducofficial/OOP-Junior/tree/bdd0e9bf45989eb0abc7ebeecddaae0fa2d38ff3/71-aggregate-root)

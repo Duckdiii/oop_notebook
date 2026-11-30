@@ -36,6 +36,19 @@ Nếu dùng projection bất đồng bộ, trả mã lệnh và thông báo ch�
 
 Trang quản trị cần danh sách mã đơn và tổng tiền. Việc tải toàn bộ dòng hàng từng đơn có thể làm một bảng nhỏ gọi kho nhiều lần.
 
+## Sơ đồ minh họa
+
+Luồng ghi lưu `Order` và luồng đọc trả `OrderRow`. Trong ví dụ, `refreshProjection()` được gọi rõ ràng, nên trang có thể tạm rỗng sau `place()`. Đường đọc gọi projection bằng một lần `page()`.
+
+```mermaid
+flowchart LR
+    C["Lệnh place"] --> W["Danh sách Order"]
+    W --> R["refreshProjection"]
+    R --> P["Projection OrderRow"]
+    Q["Truy vấn page"] --> P
+    P --> A["Trang danh sách"]
+```
+
 ## Thực hành
 
 Đọc một trang đơn với một lượt truy vấn. Nếu dùng projection bất đồng bộ, kiểm tra hành vi khi dữ liệu còn trễ. [Bài tham khảo 95](https://github.com/taovietducofficial/OOP-Competitive/tree/42b19c6f19c6a9c98ab373f6a640cd403fd8e6cf/95-cqrs-lite)

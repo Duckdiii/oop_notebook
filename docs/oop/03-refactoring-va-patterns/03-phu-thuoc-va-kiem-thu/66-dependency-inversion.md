@@ -34,6 +34,27 @@ DIP là hướng mũi tên phụ thuộc trong mã nguồn. Tầng quy tắc đ�
 
 Hệ thống thêm nhà cung cấp gửi thông báo mới, trong khi cách tính phí và lúc xác nhận đơn vẫn thuộc ứng dụng.
 
+## Sơ đồ minh họa
+
+`OrderService` khai báo điều cần gọi qua `NotificationPort`. `MemoryAdapter` thực hiện cổng. Vì vậy lớp nghiệp vụ phụ thuộc hợp đồng của chính ứng dụng, còn adapter mang chi tiết gửi vào triển khai.
+
+```mermaid
+classDiagram
+    class OrderService {
+        +fee(amount) int
+        +confirm(id)
+    }
+    class NotificationPort {
+        <<interface>>
+        +orderConfirmed(id)
+    }
+    class MemoryAdapter {
+        +orderConfirmed(id)
+    }
+    OrderService --> "1" NotificationPort : gọi qua cổng
+    NotificationPort <|.. MemoryAdapter
+```
+
 ## Thực hành
 
 Tách cổng gửi thông báo khỏi SDK. Biên dịch phần tính giá khi chưa có thư viện SDK. [Bài tham khảo 66](https://github.com/taovietducofficial/OOP-Junior/tree/bdd0e9bf45989eb0abc7ebeecddaae0fa2d38ff3/66-dependency-inversion)

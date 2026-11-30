@@ -36,6 +36,18 @@ Khi đối tác thêm mã, kiểm xem có thể ánh xạ đúng vào enum miề
 
 Một hãng vận chuyển dùng DROP_OK cho giao thành công, trong khi hệ thống đơn hàng dùng DELIVERED. Hãng có thể bổ sung mã mới.
 
+## Sơ đồ minh họa
+
+`fromCourier` chuyển mã đối tác tại ranh giới tích hợp. Chỉ hai mã đã biết chuyển thành trạng thái nội bộ. Mã mới được giữ trong `UnknownCode` để bên tích hợp quyết định cách xử lý.
+
+```mermaid
+flowchart LR
+    S["Mã trạng thái của hãng giao"] --> M["fromCourier"]
+    M -->|ON_ROUTE| T["Mapped: IN_TRANSIT"]
+    M -->|DROP_OK| D["Mapped: DELIVERED"]
+    M -->|Mã khác| U["UnknownCode: nhà cung cấp và mã gốc"]
+```
+
 ## Thực hành
 
 Dịch hai mã vận chuyển đã biết, gửi mã lạ và kiểm tra lỗi có cấu trúc. [Bài tham khảo 94](https://github.com/taovietducofficial/OOP-Competitive/tree/42b19c6f19c6a9c98ab373f6a640cd403fd8e6cf/94-anti-corruption-layer)

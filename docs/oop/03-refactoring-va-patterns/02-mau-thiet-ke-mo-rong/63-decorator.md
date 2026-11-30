@@ -34,6 +34,21 @@ Cache ngoài bộ đo thành phần sẽ che các cache hit khỏi bộ đo đó
 
 Nhóm vận hành muốn phân biệt số lượt truy cập tổng với số lượt thật sự xuống kho dữ liệu để xem cache giúp được bao nhiêu.
 
+## Sơ đồ minh họa
+
+Đọc hai nhánh từ trên xuống. Với hai lượt tra cùng khóa, đo ở ngoài cache đếm cả hai lượt. Đo ở trong cache chỉ đếm lượt mà cache phải gọi nguồn.
+
+```mermaid
+flowchart TD
+    A["Bên gọi tra cùng khóa hai lần"]
+    A -->|Đo ở ngoài cache| B["measured đếm 2"]
+    B --> C["cached"]
+    C -->|Chỉ khi cache miss| D["source"]
+    A -->|Đo ở trong cache| E["cached"]
+    E -->|Chỉ khi cache miss| F["measured đếm 1"]
+    F --> G["source"]
+```
+
 ## Thực hành
 
 Bọc lưu đệm và đo thời gian theo hai thứ tự. Kiểm tra lượt nào (cache hit hay cả cache miss) được đo trong mỗi cấu hình. [Bài tham khảo 63](https://github.com/taovietducofficial/OOP-Junior/tree/bdd0e9bf45989eb0abc7ebeecddaae0fa2d38ff3/63-decorator)

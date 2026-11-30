@@ -34,6 +34,26 @@ Nếu thêm danh sách ổ đĩa hoặc thiết bị, cần sao snapshot khi bui
 
 Màn hình lắp máy có nhiều thành phần tùy chọn. Người dùng có thể lưu hai phương án khác ổ đĩa từ cùng lựa chọn ban đầu.
 
+## Sơ đồ minh họa
+
+Các setter fluent trả lại `Builder` để nối thêm tùy chọn. Đến `build()`, giá trị hiện tại mới đi vào constructor của `Computer` để kiểm và tạo cấu hình độc lập.
+
+```mermaid
+classDiagram
+    class Builder {
+        +cpu(value) Builder
+        +ram(value) Builder
+        +disk(value) Builder
+        +build() Computer
+    }
+    class Computer {
+        +cpu() String
+        +ramGb() int
+        +diskGb() int
+    }
+    Builder ..> Computer : tạo tại build
+```
+
 ## Thực hành
 
 Xây cấu hình có CPU và RAM bắt buộc. Thiếu CPU bị từ chối, sửa builder sau đó không đổi cấu hình đã tạo. [Bài tham khảo 24](https://github.com/taovietducofficial/OOP-Beginner/tree/c371aa474e1800dcf0cb8b0f69c393d9f97b49f3/24-computer-builder)

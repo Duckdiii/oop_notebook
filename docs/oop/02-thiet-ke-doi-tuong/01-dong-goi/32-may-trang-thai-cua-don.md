@@ -34,6 +34,20 @@ Lập ma trận cho từng hành động với đích và lý do từ chối. N�
 
 Ứng dụng giao nhận nhận lệnh giao từ một tiến trình tự động. Khi đơn còn nháp, tiến trình phải nhận lỗi và giữ bản nháp để xử lý tiếp.
 
+## Sơ đồ minh họa
+
+Mũi tên ghi tên lệnh hợp lệ. Ví dụ cho phép hủy từ `DRAFT`, còn `ship()` chỉ chuyển được từ `CONFIRMED`. Một lệnh không có cạnh đi ra từ trạng thái hiện tại bị từ chối và giữ nguyên trạng thái.
+
+```mermaid
+stateDiagram-v2
+    [*] --> DRAFT
+    DRAFT --> CONFIRMED : confirm()
+    DRAFT --> CANCELLED : cancel()
+    CONFIRMED --> SHIPPED : ship()
+    SHIPPED --> [*]
+    CANCELLED --> [*]
+```
+
 ## Thực hành
 
 Kiểm tra xác nhận rồi giao, giao từ nháp, và xác nhận lại sau khi hủy. [Bài tham khảo 32](https://github.com/taovietducofficial/OOP-Student/tree/cde4a105d547e69723e09ff31e1bb613b4d203f1/32-order-state-machine)

@@ -34,6 +34,29 @@ Hợp đồng nên giữ đơn vị và tính hợp lệ giống nhau cho các s
 
 Công cụ dự toán sơn tổng hợp các vùng hình tròn và chữ nhật từ một bản vẽ để tính lượng vật liệu.
 
+## Sơ đồ minh họa
+
+Bên gọi giữ danh sách `Shape` và gọi `area()`. Mũi tên tam giác nét đứt chỉ việc hình tròn và hình chữ nhật triển khai cùng hợp đồng.
+
+```mermaid
+classDiagram
+    class Shape {
+        <<interface>>
+        +area() double
+    }
+    class Circle {
+        +radius() double
+        +area() double
+    }
+    class Rectangle {
+        +width() double
+        +height() double
+        +area() double
+    }
+    Shape <|.. Circle
+    Shape <|.. Rectangle
+```
+
 ## Thực hành
 
 Viết hình tròn và chữ nhật. Tính tổng diện tích qua List<Shape>. [Bài tham khảo 33](https://github.com/taovietducofficial/OOP-Student/tree/cde4a105d547e69723e09ff31e1bb613b4d203f1/33-shape-hierarchy)

@@ -36,6 +36,24 @@ Trong orchestration một bộ điều phối nêu bước tiếp theo. Trong ch
 
 Checkout giữ hàng trước khi yêu cầu thanh toán. Nếu thanh toán bị từ chối, hệ thống kho phải giải phóng phần giữ để khách khác mua.
 
+## Sơ đồ minh họa
+
+Ví dụ nhận thông báo thanh toán thất bại hai lần. Lần đầu `release()` tìm thấy bản giữ chỗ và trả hàng. Khi thông báo lặp, bản giữ chỗ đã bị xóa, nên số tồn giữ nguyên.
+
+```mermaid
+sequenceDiagram
+    participant P as Nguồn báo lỗi thanh toán
+    participant S as ReservationSaga
+    participant I as Inventory
+    Note over I: Đã giữ 3 món cho đơn A
+    P->>S: paymentFailed(A)
+    S->>I: release(A)
+    Note over I: Xóa giữ chỗ và hoàn 3 món
+    P->>S: paymentFailed(A) lặp
+    S->>I: release(A)
+    Note over I: Không còn giữ chỗ, tồn giữ nguyên
+```
+
 ## Thực hành
 
 Sau khi giữ hàng, mô phỏng thanh toán thất bại. Kiểm tra tồn kho được trả đúng một lần kể cả khi nhận lại sự kiện. [Bài tham khảo 97](https://github.com/taovietducofficial/OOP-Competitive/tree/42b19c6f19c6a9c98ab373f6a640cd403fd8e6cf/97-saga)

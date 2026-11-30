@@ -34,6 +34,26 @@ Nếu một thao tác bắt đầu vừa đọc vừa ghi trong cùng ranh giớ
 
 Màn hình tra cứu đơn cho tổng đài chỉ cần đọc thông tin đơn. Adapter dùng cho màn hình có thể trỏ đến bản sao chỉ đọc.
 
+## Sơ đồ minh họa
+
+Màn hình có đường phụ thuộc tới `OrderReader` qua constructor. Cổng ghi vẫn tồn tại cho caller có nhu cầu ghi. Hình thể hiện phạm vi hợp đồng công bố cho màn hình.
+
+```mermaid
+classDiagram
+    class OrderScreen {
+        +show(id) String
+    }
+    class OrderReader {
+        <<interface>>
+        +find(id)
+    }
+    class OrderWriter {
+        <<interface>>
+        +save(id, description)
+    }
+    OrderScreen --> "1" OrderReader : chỉ đọc
+```
+
 ## Thực hành
 
 Tạo màn hình chỉ nhận OrderReader. Kiểm tra nó có thể dùng một adapter không có khả năng ghi. [Bài tham khảo 52](https://github.com/taovietducofficial/OOP-Student/tree/cde4a105d547e69723e09ff31e1bb613b4d203f1/52-interface-segregation)

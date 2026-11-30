@@ -34,6 +34,23 @@ Notebook dùng hóa đơn bất biến có danh sách dòng. Hóa đơn mutable 
 
 Hóa đơn bán lẻ gồm nhiều SKU với đơn giá khác nhau. Tổng in trên hóa đơn phải khớp tổng các dòng chi tiết.
 
+## Sơ đồ minh họa
+
+`Invoice` giữ snapshot của danh sách dòng. Mỗi `Line` tính thành tiền và hóa đơn cộng các kết quả. Quan hệ một hóa đơn đến nhiều dòng trong hình mô tả cấu trúc dữ liệu. Các giá trị `Line` bất biến có thể được dùng lại.
+
+```mermaid
+classDiagram
+    class Invoice {
+        +total() long
+    }
+    class Line {
+        +quantity() int
+        +unitPrice() long
+        +total() long
+    }
+    Invoice --> "0..*" Line : snapshot dòng hàng
+```
+
 ## Thực hành
 
 Tạo hai dòng có thành tiền 30 và 40. Tổng là 70. Dòng có số lượng âm bị từ chối. [Bài tham khảo 14](https://github.com/taovietducofficial/OOP-Beginner/tree/c371aa474e1800dcf0cb8b0f69c393d9f97b49f3/14-invoice)

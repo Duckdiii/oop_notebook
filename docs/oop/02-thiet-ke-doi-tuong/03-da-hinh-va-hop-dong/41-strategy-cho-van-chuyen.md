@@ -34,6 +34,20 @@ Hợp đồng cần đơn vị đầu vào, tiền điều kiện và loại ti�
 
 Đơn vị vận chuyển có gói giao thường và giao nhanh. Người dùng đổi gói trước khi xác nhận mà không cần tạo lớp đơn hàng mới.
 
+## Sơ đồ minh họa
+
+Cả hai lựa chọn đều đi qua `quote`. Khi khối lượng hợp lệ, hàm chuyển dữ liệu sang `ShippingPolicy` đã chọn. Công thức thường và nhanh nằm ở hai strategy khác nhau.
+
+```mermaid
+flowchart TD
+    C["Bên gọi truyền khối lượng và policy"] --> Q["quote"]
+    Q --> V{"Khối lượng dương?"}
+    V -->|Không| E["Từ chối đầu vào"]
+    V -->|Có| P["Gọi policy.fee"]
+    P -->|Policy giao thường| S["Tính phí thường"]
+    P -->|Policy giao nhanh| F["Tính phí nhanh"]
+```
+
 ## Thực hành
 
 Chọn giao nhanh và giao thường cho cùng khối lượng. Chỉ thay đối tượng chính sách. [Bài tham khảo 41](https://github.com/taovietducofficial/OOP-Student/tree/cde4a105d547e69723e09ff31e1bb613b4d203f1/41-shipping-cost)

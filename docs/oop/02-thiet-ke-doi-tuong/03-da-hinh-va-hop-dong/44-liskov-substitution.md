@@ -36,6 +36,30 @@ Hình chữ nhật mutable hứa setWidth giữ chiều cao. Hình vuông giữ 
 
 Một trình bố cục cho phép thay chiều rộng của vùng và giả định chiều cao giữ nguyên. Một subtype ép hai cạnh bằng nhau sẽ làm vỡ giả định đó.
 
+## Sơ đồ minh họa
+
+`BrokenSquare` là ví dụ vi phạm hợp đồng đặt chiều rộng độc lập của `Rectangle`. Trong thiết kế chung phù hợp, `Square` chỉ cùng thực hiện `Shape` và chia sẻ thao tác đọc `area()` với `Rectangle`.
+
+```mermaid
+classDiagram
+    class Shape {
+        <<interface>>
+        +area() int
+    }
+    class Rectangle {
+        +setWidth(width)
+        +area() int
+    }
+    class BrokenSquare
+    class Square {
+        +area() int
+    }
+    Shape <|.. Rectangle
+    Rectangle <|-- BrokenSquare : ví dụ vi phạm
+    Shape <|.. Square
+    note for BrokenSquare "setWidth đổi cả chiều cao"
+```
+
 ## Thực hành
 
 Viết test hợp đồng đổi một cạnh. Thử cả hai hình rồi rút hợp đồng chỉ đọc ra kiểu chung. [Bài tham khảo 44](https://github.com/taovietducofficial/OOP-Student/tree/cde4a105d547e69723e09ff31e1bb613b4d203f1/44-liskov-substitution)

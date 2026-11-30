@@ -34,6 +34,23 @@ Repository dùng ngôn ngữ ứng dụng như `find(orderId)` hoặc `save(orde
 
 Ứng dụng đặt hàng cần xem đơn theo mã trong môi trường thử nghiệm dù hệ quản trị dữ liệu chưa được kết nối.
 
+## Sơ đồ minh họa
+
+Kiểm thử hợp đồng gọi `Repository`. Adapter bộ nhớ triển khai tìm và lưu theo đúng hợp đồng đó. Khi thêm adapter lưu trữ khác, dùng cùng kịch bản kiểm tra để đối chiếu hành vi.
+
+```mermaid
+classDiagram
+    class Repository {
+        <<interface>>
+        +find(id)
+        +save(order)
+    }
+    class MemoryRepository
+    class Order
+    Repository <|.. MemoryRepository
+    Repository ..> Order : đọc và lưu
+```
+
 ## Thực hành
 
 Dùng một contract test cho fake. Kiểm tra tìm theo mã thiếu và lưu một đơn rồi đọc lại. [Bài tham khảo 50](https://github.com/taovietducofficial/OOP-Student/tree/cde4a105d547e69723e09ff31e1bb613b4d203f1/50-repository-interface)

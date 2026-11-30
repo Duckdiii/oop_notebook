@@ -34,6 +34,22 @@ Kế thừa là quan hệ kiểu và kéo theo hành vi công khai của cha. Co
 
 Chức năng hoàn tác giữ lệnh đã chạy và luôn lấy lệnh mới nhất để phục hồi trạng thái giao diện.
 
+## Sơ đồ minh họa
+
+`Stack` bọc một `Deque` riêng và chỉ công bố `push` với `pop`. Hình thoi đặc ở phía `Stack` cho thấy deque nội bộ được tạo và quản lý bởi stack.
+
+```mermaid
+classDiagram
+    class Stack {
+        +push(value)
+        +pop() T
+    }
+    class Deque {
+        <<interface>>
+    }
+    Stack "1" *-- "1" Deque : lưu riêng
+```
+
 ## Thực hành
 
 Viết API stack nhỏ, kiểm tra LIFO và quy tắc pop khi rỗng. [Bài tham khảo 39](https://github.com/taovietducofficial/OOP-Student/tree/cde4a105d547e69723e09ff31e1bb613b4d203f1/39-composition-over-inheritance)

@@ -34,6 +34,26 @@ Hook nên nhận và trả dữ liệu cần thiết, hạn chế quyền sửa 
 
 Hệ thống nhận danh mục từ dòng văn bản và dạng khóa=giá trị. Cả hai phải bỏ qua bước lưu nếu không lấy được giá trị hợp lệ.
 
+## Sơ đồ minh họa
+
+`Importer` quyết định thứ tự đọc, kiểm tra và lưu. Lớp con chỉ cài `read(input)`. Đường dữ liệu rỗng kết thúc trước khi thêm vào danh sách.
+
+```mermaid
+sequenceDiagram
+    participant C as Bên gọi
+    participant I as Importer
+    participant H as Hook read của lớp con
+    C->>I: importRow(input)
+    I->>H: read(input)
+    H-->>I: row
+    alt row rỗng hoặc chỉ có khoảng trắng
+        I-->>C: IllegalArgumentException
+    else row hợp lệ
+        I->>I: Thêm row vào rows
+        I-->>C: Hoàn tất import
+    end
+```
+
 ## Thực hành
 
 Viết quy trình đọc, kiểm tra, nhập với hai nguồn. Đầu vào lỗi phải dừng trước bước lưu. [Bài tham khảo 36](https://github.com/taovietducofficial/OOP-Student/tree/cde4a105d547e69723e09ff31e1bb613b4d203f1/36-template-method)

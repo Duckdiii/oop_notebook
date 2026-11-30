@@ -34,6 +34,31 @@ Tách giá trị trạng thái đang lưu khỏi object triển khai xử lý. K
 
 Quy trình kho cho phép giao chỉ sau xác nhận. Các công việc như in nhãn hoặc hủy có thể được phân theo giai đoạn khi quy trình lớn dần.
 
+## Sơ đồ minh họa
+
+Các kiểu `Draft`, `Confirmed` và `Shipped` triển khai `State`. Hình tập trung vào những phương thức được từng lớp ghi đè. `Shipped` dùng hành vi mặc định từ chối cả hai lệnh.
+
+```mermaid
+classDiagram
+    class State {
+        <<interface>>
+        +confirm() State
+        +ship() State
+    }
+    class Draft {
+        +confirm() State
+    }
+    class Confirmed {
+        +ship() State
+    }
+    class Shipped
+    State <|.. Draft
+    State <|.. Confirmed
+    State <|.. Shipped
+    Draft ..> Confirmed : tạo sau confirm
+    Confirmed ..> Shipped : tạo sau ship
+```
+
 ## Thực hành
 
 Vẽ bảng lệnh cho nháp, đã xác nhận và đã giao. Kiểm tra mỗi trạng thái từ chối các lệnh ngoài bảng. [Bài tham khảo 89](https://github.com/taovietducofficial/OOP-Competitive/tree/42b19c6f19c6a9c98ab373f6a640cd403fd8e6cf/89-state-pattern)

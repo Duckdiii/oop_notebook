@@ -34,6 +34,28 @@ Phí thanh toán và tác dụng thu tiền có thể là hai hợp đồng. Ph�
 
 Cửa hàng đổi nhà cung cấp thanh toán cho một thị trường, nhưng màn hình checkout vẫn xử lý cùng hai kết quả nghiệp vụ.
 
+## Sơ đồ minh họa
+
+`Checkout` gọi `PaymentGateway` qua interface và nhận `Payment`. Nơi lắp ráp chọn gateway cụ thể. Hai gateway trong ví dụ là các lambda tuân cùng hợp đồng.
+
+```mermaid
+classDiagram
+    class Checkout {
+        +pay(amount) Payment
+    }
+    class PaymentGateway {
+        <<interface>>
+        +pay(amount) Payment
+    }
+    class Payment {
+        <<enumeration>>
+        ACCEPTED
+        DECLINED
+    }
+    Checkout --> "1" PaymentGateway : cổng được tiêm
+    PaymentGateway ..> Payment : trả kết quả
+```
+
 ## Thực hành
 
 Thêm cổng thanh toán giả. Kiểm tra checkout không phụ thuộc tên nhà cung cấp. [Bài tham khảo 40](https://github.com/taovietducofficial/OOP-Student/tree/cde4a105d547e69723e09ff31e1bb613b4d203f1/40-payment-method)

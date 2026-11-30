@@ -36,6 +36,19 @@ Application service lấy dữ liệu và gọi quy tắc theo trình tự của
 
 Bộ phận kinh doanh cần tính báo giá theo nhiều dòng và một chính sách giảm. Hai lối vào web và đặt tại quầy phải dùng cùng quy tắc.
 
+## Sơ đồ minh họa
+
+`Pricing` chỉ tính giá từ các dòng và policy, nên có thể kiểm bằng một lời gọi thuần. `Checkout` quyết định thời điểm chuyển kết quả sang cổng lưu.
+
+```mermaid
+flowchart LR
+    C["Checkout.place"] --> P["Pricing.quote"]
+    L["Dòng hàng"] --> P
+    R["Policy tính giá"] --> P
+    P -->|Kết quả định giá| C
+    C --> S["Cổng lưu LongConsumer"]
+```
+
 ## Thực hành
 
 Viết hàm định giá đầu vào là dòng hàng và chính sách. Test hàm không cần database. [Bài tham khảo 86](https://github.com/taovietducofficial/OOP-Competitive/tree/42b19c6f19c6a9c98ab373f6a640cd403fd8e6cf/86-domain-service)

@@ -34,6 +34,41 @@ Chạy ví dụ theo đường số cụ thể. Tổng 200 + 100 là 300, giảm
 
 Một cửa hàng áp dụng giảm giá khi chốt đơn, sau đó giữ bản đã xác nhận để đối soát số tiền và thời điểm.
 
+## Sơ đồ minh họa
+
+Checkout điều phối việc tạo đơn nháp, thêm dòng, gọi policy lúc xác nhận và lưu kết quả. Khi xác nhận ném lỗi, luồng dừng trước `Repository.save()`. Sơ đồ tập trung vào bước xác nhận với các dòng đã thêm hợp lệ.
+
+```mermaid
+sequenceDiagram
+    participant C as Bên gọi
+    participant A as Checkout
+    participant O as Order
+    participant P as Chính sách giá
+    participant R as Repository
+    C->>A: place(id, lines)
+    A->>O: Tạo Order nháp với thời điểm từ Clock
+    loop Thêm từng dòng hợp lệ
+        A->>O: addLine(amount)
+        O-->>A: Snapshot nháp mới
+    end
+    A->>O: confirm(pricePolicy)
+    alt Đơn rỗng
+        O-->>A: Ngoại lệ trước khi gọi policy
+        A-->>C: Yêu cầu thất bại, chưa lưu
+    else Đơn có dòng hàng
+        O->>P: applyAsLong(total)
+        P-->>O: Giá phải trả
+        alt Giá hợp lệ
+            O-->>A: Order đã xác nhận
+            A->>R: save(order)
+            A-->>C: Order đã xác nhận
+        else Giá ngoài khoảng
+            O-->>A: Ngoại lệ
+            A-->>C: Yêu cầu thất bại, chưa lưu
+        end
+    end
+```
+
 ## Thực hành
 
 Chạy rồi mở rộng [dự án Java](../../05-du-an-dat-hang/README.md). Thêm một chính sách giảm giá và kiểm tra cả đơn rỗng lẫn thao tác sau xác nhận. [Bài tham khảo 55](https://github.com/taovietducofficial/OOP-Student/tree/cde4a105d547e69723e09ff31e1bb613b4d203f1/55-capstone-order-system)

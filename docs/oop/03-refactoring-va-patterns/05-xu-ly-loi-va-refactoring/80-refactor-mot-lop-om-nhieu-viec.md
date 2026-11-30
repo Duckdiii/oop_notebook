@@ -36,6 +36,24 @@ Bài tách hàm giá thuần, còn checkout tiếp tục lưu trước khi thôn
 
 Một dịch vụ checkout khó test giá vì mỗi lần tính đều cần kho lưu và hệ thống gửi tin. Tách phần tính giúp thử quy tắc giá riêng.
 
+## Sơ đồ minh họa
+
+Đường A mô tả mã trước khi tách. Đường B đưa phép tính vào `price()`. Luồng checkout vẫn lưu trước khi gửi thông báo, còn bài kiểm tra giá gọi riêng `price()` và không làm I/O.
+
+```mermaid
+flowchart TD
+    subgraph Old["A. Trước khi tách"]
+        A["oldCheckout tính giá"] --> B["Lưu"]
+        B --> C["Thông báo"]
+    end
+    subgraph New["B. Sau khi tách"]
+        D["checkout"] --> E["price tính giá thuần"]
+        E --> F["Lưu"]
+        F --> G["Thông báo"]
+        T["Kiểm thử giá"] --> E
+    end
+```
+
 ## Thực hành
 
 Dùng [dự án đặt hàng](../../05-du-an-dat-hang/README.md) để thử thêm adapter hoặc policy. Ghi trước và sau số phép gọi I/O cần cho test tính tiền. [Bài tham khảo 80](https://github.com/taovietducofficial/OOP-Junior/tree/bdd0e9bf45989eb0abc7ebeecddaae0fa2d38ff3/80-capstone-refactor)

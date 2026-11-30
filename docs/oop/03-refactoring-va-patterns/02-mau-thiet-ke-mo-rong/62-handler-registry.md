@@ -34,6 +34,22 @@ Quyết định chuẩn hóa mã, phân biệt chữ hoa và xử lý thiếu. T
 
 Trang quản trị cho phép xuất báo cáo với các định dạng đăng ký qua cấu hình triển khai.
 
+## Sơ đồ minh họa
+
+Lỗi cấu hình được phát hiện khi dựng map. Lỗi tra cứu xuất hiện sau đó nếu caller yêu cầu mã chưa được đăng ký. Khi tìm được handler, registry chuyển phần render cho handler.
+
+```mermaid
+flowchart TD
+    H["Danh sách ReportHandler"] --> B["registry"]
+    B --> D{"Có mã trùng?"}
+    D -->|Có| E["Từ chối cấu hình"]
+    D -->|Không| M["Map không sửa được"]
+    M --> Q["output tra theo code"]
+    Q --> V{"Có handler?"}
+    V -->|Không| X["Từ chối mã lạ"]
+    V -->|Có| R["handler.render xử lý dữ liệu"]
+```
+
 ## Thực hành
 
 Đăng ký một loại báo cáo mới. Thử mã lạ và hai handler trùng mã. [Bài tham khảo 62](https://github.com/taovietducofficial/OOP-Junior/tree/bdd0e9bf45989eb0abc7ebeecddaae0fa2d38ff3/62-handler-registry)

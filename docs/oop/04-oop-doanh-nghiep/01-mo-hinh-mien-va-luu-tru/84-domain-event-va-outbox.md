@@ -42,6 +42,32 @@ Ba mốc quan trọng là trước commit, sau commit trước publish, và sau 
 
 Sau khi xác nhận đơn, dịch vụ gửi thông báo. Ghi đơn có thể thành công trong lúc broker tạm ngừng, nên yêu cầu gửi cần được lưu để thử lại.
 
+## Sơ đồ minh họa
+
+Đây là sơ đồ triển khai Transactional Outbox. Ví dụ Java mô phỏng bước ghi nguyên tử bằng một `Snapshot` và kiểm consumer với hai lần nhận cùng event. Worker, broker và kho lưu trong sơ đồ là các thành phần của phương án triển khai.
+
+```mermaid
+sequenceDiagram
+    participant U as Lệnh xác nhận
+    participant D as Kho đơn và outbox
+    participant W as Worker
+    participant B as Broker
+    participant C as Consumer
+    U->>D: Ghi đơn và outbox cùng giao dịch
+    alt Ghi lỗi
+        D-->>U: Rollback cả hai
+    else Commit thành công
+        D-->>U: Đơn và bản ghi chờ phát đã lưu
+        W->>D: Đọc bản ghi chưa gửi
+        D-->>W: Event với mã ổn định
+        W->>B: Phát sự kiện
+        B-->>W: Xác nhận đã nhận
+        W->>D: Đánh dấu đã gửi
+        B->>C: Giao sự kiện, có thể lặp
+        C->>C: Kiểm mã sự kiện và xử lý một lần
+    end
+```
+
 ## Thực hành
 
 Mô phỏng rollback và kiểm tra không có bản ghi để gửi. Mô phỏng gửi lặp để kiểm tra phía nhận. [Bài tham khảo 84](https://github.com/taovietducofficial/OOP-Competitive/tree/42b19c6f19c6a9c98ab373f6a640cd403fd8e6cf/84-domain-event)

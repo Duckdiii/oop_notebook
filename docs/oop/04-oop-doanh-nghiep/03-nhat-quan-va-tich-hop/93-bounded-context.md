@@ -36,6 +36,22 @@ Bounded context có thể là module trong cùng một ứng dụng. Việc ch�
 
 Đặt hàng quản lý giá bán, còn tồn kho quản lý số lượng khả dụng. Hai bên phối hợp giữ hàng mà bên tồn kho không cần biết giá.
 
+## Sơ đồ minh họa
+
+Mỗi ngữ cảnh giữ mô hình phục vụ quy tắc của mình. Bên đặt hàng gửi `ReservationRequested` gồm mã đơn, SKU và số lượng. Kho kiểm tồn mà không cần biết đơn giá hoặc cấu trúc dòng hàng.
+
+```mermaid
+flowchart LR
+    subgraph Sales["Đặt hàng"]
+        L["Ordering.Line chứa SKU, số lượng, giá"] --> A["Ordering.reserve"]
+    end
+    subgraph Stock["Tồn kho"]
+        B["Inventory.reserve"] --> W["Tồn khả dụng theo SKU"]
+    end
+    A --> M["ReservationRequested chứa mã đơn, SKU, số lượng"]
+    M --> B
+```
+
 ## Thực hành
 
 Vẽ hai module, mô tả ý nghĩa SKU và ký kết dữ liệu tối thiểu qua biên. [Bài tham khảo 93](https://github.com/taovietducofficial/OOP-Competitive/tree/42b19c6f19c6a9c98ab373f6a640cd403fd8e6cf/93-bounded-context)

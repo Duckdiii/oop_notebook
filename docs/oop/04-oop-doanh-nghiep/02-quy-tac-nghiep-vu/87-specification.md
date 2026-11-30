@@ -36,6 +36,18 @@ Khi dùng cùng luật ở màn hình, job và truy vấn, giữ một mô hình
 
 Nhóm bán hàng lọc đơn đủ ưu đãi theo mức tiền và vùng giao. Tổng đài cũng cần biết điều kiện nào khiến một đơn bị loại.
 
+## Sơ đồ minh họa
+
+Cả phép kiểm đạt và danh sách lý do đều dùng chung tập `Rule`. Với ví dụ kết hợp AND, chỉ cần có một quy tắc sai là ứng viên không đủ điều kiện.
+
+```mermaid
+flowchart TD
+    A["Applicant"] --> E["Eligibility"]
+    R["Danh sách Rule có mã"] --> E
+    E -->|isSatisfiedBy| B["Mọi rule đều đạt?"]
+    E -->|violations| V["Lấy mã của các rule không đạt"]
+```
+
 ## Thực hành
 
 Xây điều kiện đủ mức và đúng vùng. Trả danh sách điều kiện trượt rồi so với bộ lọc dữ liệu. [Bài tham khảo 87](https://github.com/taovietducofficial/OOP-Competitive/tree/42b19c6f19c6a9c98ab373f6a640cd403fd8e6cf/87-specification)

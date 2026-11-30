@@ -36,6 +36,23 @@ Ví dụ khóa theo từng instance. Hai giao dịch đọc cùng tổng cũ ở
 
 Phòng mua hàng cho hai nhân viên thêm dòng giá 60 vào cùng đơn có hạn mức 100. Các đơn riêng vẫn có thể nhận dòng độc lập.
 
+## Sơ đồ minh họa
+
+Một thứ tự chạy có thể xảy ra khi hai luồng dùng cùng `Order`. Lần đầu thêm được 60. Lần sau đọc tổng 60 và bị từ chối vì hạn mức 100. `synchronized` bao quanh cả phép kiểm lẫn cập nhật trên cùng instance.
+
+```mermaid
+sequenceDiagram
+    participant A as Luồng A
+    participant B as Luồng B
+    participant O as Cùng một Order
+    A->>O: add(60)
+    Note over O: Giữ khóa, tổng 0 thành 60
+    O-->>A: true
+    B->>O: add(60)
+    Note over O: Giữ khóa, tổng dự kiến 120 vượt 100
+    O-->>B: false, tổng vẫn 60
+```
+
 ## Thực hành
 
 Đặt hạn mức tổng cho đơn. So sánh thêm vào hai đơn riêng và thêm đồng thời vào cùng một đơn. [Bài tham khảo 83](https://github.com/taovietducofficial/OOP-Competitive/tree/42b19c6f19c6a9c98ab373f6a640cd403fd8e6cf/83-aggregate-boundary)

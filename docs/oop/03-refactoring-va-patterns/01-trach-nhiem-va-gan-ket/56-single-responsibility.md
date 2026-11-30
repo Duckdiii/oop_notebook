@@ -34,6 +34,18 @@ Kiểm bằng hai thay đổi thử. Đổi nhãn Total thành Amount không đ�
 
 Bộ phận kế toán đổi quy tắc thuế, còn nhóm giao diện đổi câu hiển thị trên hóa đơn. Hai thay đổi cần được triển khai độc lập.
 
+## Sơ đồ minh họa
+
+`Invoice.total()` quyết định phép tính. `render(invoice, label)` dùng tổng để tạo văn bản. Đổi nhãn chỉ ảnh hưởng bước trình bày.
+
+```mermaid
+flowchart LR
+    L["Danh sách dòng hàng"] --> I["Invoice.total"]
+    I -->|Tổng tiền| R["render"]
+    N["Nhãn hiển thị"] --> R
+    R --> T["Văn bản hóa đơn"]
+```
+
 ## Thực hành
 
 Tách cách trình bày khỏi tính tiền. Dùng cùng test tổng trước và sau thay đổi. [Bài tham khảo 56](https://github.com/taovietducofficial/OOP-Junior/tree/bdd0e9bf45989eb0abc7ebeecddaae0fa2d38ff3/56-single-responsibility)

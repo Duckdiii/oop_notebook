@@ -42,6 +42,25 @@ Hai phiên cùng đọc số 1, A commit thành 2, B gửi expected 1 và cập 
 
 Nhân viên tổng đài và khách đều mở một đơn. Nếu khách cập nhật trước, lần lưu từ bản cũ của nhân viên cần phát hiện xung đột.
 
+## Sơ đồ minh họa
+
+Hai caller đều đọc được phiên bản 1. Sau khi A ghi thành công, kho là phiên bản 2. Điều kiện phiên bản trong `save()` chặn việc B ghi đè dựa trên bản đọc cũ.
+
+```mermaid
+sequenceDiagram
+    participant A as Client A
+    participant B as Client B
+    participant S as VersionedStore
+    A->>S: read()
+    S-->>A: version 1
+    B->>S: read()
+    S-->>B: version 1
+    A->>S: save(1, 100)
+    S-->>A: true, version 2
+    B->>S: save(1, 200)
+    S-->>B: false, giữ giá trị 100
+```
+
 ## Thực hành
 
 Cho hai client đọc phiên bản 1, sau đó ghi lần lượt. Lần ghi sau báo xung đột và không ghi đè lần trước. [Bài tham khảo 92](https://github.com/taovietducofficial/OOP-Competitive/tree/42b19c6f19c6a9c98ab373f6a640cd403fd8e6cf/92-optimistic-concurrency)

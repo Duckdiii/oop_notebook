@@ -36,6 +36,28 @@ Sau khi tạo đối tượng, `super.someMethod()` là cách gọi trực tiế
 
 Hệ thống nhân sự nhập nhân viên chính thức và nhà thầu từ hai nguồn. Hai loại đều phải có mã trước khi xuất báo cáo.
 
+## Sơ đồ minh họa
+
+Mũi tên tam giác nét liền hướng về lớp cha. Cả `Staff` và `Contractor` đều gọi `super(id)`, vì vậy việc chặn mã rỗng diễn ra trong cùng một constructor.
+
+```mermaid
+classDiagram
+    class Employee {
+        <<abstract>>
+        id
+        Employee(id)
+    }
+    class Staff {
+        Staff(id)
+    }
+    class Contractor {
+        Contractor(id)
+    }
+    Employee <|-- Staff
+    Employee <|-- Contractor
+    note for Employee "Constructor kiểm mã nhân viên"
+```
+
 ## Thực hành
 
 Tạo hai loại nhân viên. Cả hai đều từ chối cùng một mã rỗng. [Bài tham khảo 34](https://github.com/taovietducofficial/OOP-Student/tree/cde4a105d547e69723e09ff31e1bb613b4d203f1/34-super-constructor)

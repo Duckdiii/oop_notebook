@@ -34,6 +34,23 @@ Ví dụ hai phiên bản ngày về cùng `LocalDate`. Dùng parse nghiêm đ�
 
 Đối tác gửi ngày hẹn dạng ngày/tháng/năm trên phiên bản cũ và ISO trên phiên bản mới. Miền vẫn thao tác trên cùng kiểu ngày.
 
+## Sơ đồ minh họa
+
+Hai phiên bản DTO đi qua parser khác nhau rồi cùng tạo `Reservation` chứa `LocalDate`. Lỗi phiên bản hoặc lỗi parse dừng ở biên.
+
+```mermaid
+flowchart LR
+    A["PartnerDto"] --> V{"Phiên bản?"}
+    V -->|v1| P1["Parser dd/MM/uuuu nghiêm ngặt"]
+    V -->|v2| P2["Parser ISO"]
+    V -->|Khác| E["Báo lỗi tại adapter"]
+    P1 --> D["LocalDate"]
+    P2 --> D
+    P1 -->|Ngày không hợp lệ| E
+    P2 -->|Ngày không hợp lệ| E
+    D --> R["Reservation"]
+```
+
 ## Thực hành
 
 Ánh xạ hai phiên bản định dạng ngày. Cùng dữ liệu hợp lệ tạo cùng giá trị miền. [Bài tham khảo 78](https://github.com/taovietducofficial/OOP-Junior/tree/bdd0e9bf45989eb0abc7ebeecddaae0fa2d38ff3/78-dto-mapping)

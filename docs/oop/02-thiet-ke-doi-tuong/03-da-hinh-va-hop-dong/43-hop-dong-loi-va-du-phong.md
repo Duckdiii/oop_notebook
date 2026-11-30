@@ -34,6 +34,28 @@ Nếu thông báo đã gửi nhưng phản hồi bị mất, fallback có thể 
 
 Dịch vụ nhắc lịch chuyển sang kênh phụ khi nhà cung cấp chính không phản hồi. Địa chỉ sai cần sửa dữ liệu khách hàng.
 
+## Sơ đồ minh họa
+
+Kênh phụ chỉ được gọi ở nhánh `TIMEOUT` của ví dụ. Nếu kênh chính trả `BAD_ADDRESS`, caller nhận kết quả đó để sửa dữ liệu. Hệ thống thật còn cần xét trường hợp kênh chính đã gửi nhưng phản hồi đến muộn.
+
+```mermaid
+sequenceDiagram
+    participant C as Bên gọi
+    participant S as Hàm send
+    participant P as Kênh chính
+    participant F as Kênh dự phòng
+    C->>S: send(address, primary, fallback)
+    S->>P: send(address)
+    P-->>S: Delivery
+    alt TIMEOUT
+        S->>F: send(address)
+        F-->>S: Kết quả của kênh phụ
+    else SENT hoặc BAD_ADDRESS
+        Note over S: Giữ kết quả của kênh chính
+    end
+    S-->>C: Kết quả gửi
+```
+
 ## Thực hành
 
 Mô phỏng timeout và địa chỉ không hợp lệ. Chỉ timeout kích hoạt kênh dự phòng. [Bài tham khảo 43](https://github.com/taovietducofficial/OOP-Student/tree/cde4a105d547e69723e09ff31e1bb613b4d203f1/43-notification-channel)

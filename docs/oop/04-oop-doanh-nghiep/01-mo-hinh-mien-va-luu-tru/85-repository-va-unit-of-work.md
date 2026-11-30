@@ -36,6 +36,29 @@ Một cách kiểm là ghi đơn nháp, lỗi khi thêm outbox rồi đọc lạ
 
 Quy trình xác nhận đơn ghi hai bảng. Khi gặp ràng buộc lỗi ở bảng sự kiện, bộ phận vận hành cần thấy đơn vẫn ở trạng thái cũ.
 
+## Sơ đồ minh họa
+
+`Store.transact()` tạo `UnitOfWork` trên bản trạng thái hiện tại. Các thao tác sửa bản tạm. Chỉ khi callback hoàn tất mới công bố snapshot chứa cả đơn lẫn outbox.
+
+```mermaid
+sequenceDiagram
+    participant C as Bên gọi
+    participant S as Store
+    participant U as UnitOfWork
+    C->>S: transact(operation)
+    S->>U: Tạo bản tạm từ State hiện tại
+    S->>C: Thực thi callback với bản tạm
+    C->>U: saveOrder(id) trong callback
+    C->>U: addEvent(event) trong callback
+    alt Callback hoàn tất
+        S->>S: Công bố State mới
+        S-->>C: Ghi thành công
+    else Có ngoại lệ
+        Note over S,U: Bỏ bản tạm và giữ State cũ
+        S-->>C: Truyền lỗi
+    end
+```
+
 ## Thực hành
 
 Lưu đơn và bản ghi outbox trong cùng transaction. Ép lỗi ở bước lưu thứ hai và kiểm tra cả hai được rollback. [Bài tham khảo 85](https://github.com/taovietducofficial/OOP-Competitive/tree/42b19c6f19c6a9c98ab373f6a640cd403fd8e6cf/85-repository-unit-of-work)

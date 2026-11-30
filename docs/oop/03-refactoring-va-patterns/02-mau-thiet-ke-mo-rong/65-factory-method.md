@@ -34,6 +34,32 @@ Notebook minh họa GoF với Importer và Reader. Bài nguồn mở rộng lý 
 
 Hệ thống nhập danh mục cần giữ cùng bước xử lý phần dữ liệu đầu tiên cho tệp văn bản và CSV đơn giản.
 
+## Sơ đồ minh họa
+
+`importDocument` giữ quy trình chung và gọi `createReader()` trên subclass đang dùng. Reader mà factory method trả về được sử dụng thông qua `DocumentReader`.
+
+```mermaid
+classDiagram
+    class Importer {
+        <<abstract>>
+        +importDocument(input) String
+        createReader() DocumentReader
+    }
+    class CsvImporter {
+        createReader() DocumentReader
+    }
+    class TextImporter {
+        createReader() DocumentReader
+    }
+    class DocumentReader {
+        <<interface>>
+        +firstField(input) String
+    }
+    Importer <|-- CsvImporter
+    Importer <|-- TextImporter
+    Importer ..> DocumentReader : dùng sản phẩm qua interface
+```
+
 ## Thực hành
 
 Viết một quy trình dùng cùng hợp đồng Document. Lớp con chọn trình đọc JSON hoặc CSV. [Bài tham khảo 65](https://github.com/taovietducofficial/OOP-Junior/tree/bdd0e9bf45989eb0abc7ebeecddaae0fa2d38ff3/65-factory-method)

@@ -34,6 +34,27 @@ Phân biệt ba câu hỏi: ai tạo Engine, ai được chia sẻ nó và ai ch
 
 Nhà sản xuất dùng cùng quy trình khởi động xe cho động cơ điện và động cơ xăng, mỗi loại nhận lệnh theo cách riêng.
 
+## Sơ đồ minh họa
+
+`Car` giữ một `Engine` đã được truyền vào và ủy quyền `start()`. Mũi tên nét đứt biểu diễn `CountingEngine` thực hiện interface. Ví dụ kiểm số lần ủy quyền và để ngỏ quyền sở hữu vòng đời động cơ.
+
+```mermaid
+classDiagram
+    class Car {
+        +start()
+    }
+    class Engine {
+        <<interface>>
+        +start()
+    }
+    class CountingEngine {
+        -int starts
+        +start()
+    }
+    Car --> "1" Engine : giữ tham chiếu
+    Engine <|.. CountingEngine : triển khai
+```
+
 ## Thực hành
 
 Dùng động cơ giả đếm lời gọi. Khởi động xe một lần phải chuyển đúng một lời gọi. [Bài tham khảo 11](https://github.com/taovietducofficial/OOP-Beginner/tree/c371aa474e1800dcf0cb8b0f69c393d9f97b49f3/11-car-engine)
