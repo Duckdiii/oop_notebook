@@ -18,14 +18,13 @@ Bên gọi giữ danh sách `Shape` và gọi `area()`. Mũi tên tam giác nét
 
 ```mermaid
 flowchart TD
-    S["Shape đặt hợp đồng area()"]
-    S -->|Circle triển khai| C["Circle tính πr²"]
-    S -->|Rectangle triển khai| R["Rectangle nhân hai cạnh"]
-    C ~~~ R
+    S["Shape: hợp đồng area()"]
+    S --> I["Circle và Rectangle cùng thực hiện area()"]
+    I --> C["Circle: tính πr²"]
+    C ~~~ R["Rectangle: nhân hai cạnh"]
+    R ~~~ MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
 
     %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
-    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
-    R ~~~ MobileSpace
     classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 

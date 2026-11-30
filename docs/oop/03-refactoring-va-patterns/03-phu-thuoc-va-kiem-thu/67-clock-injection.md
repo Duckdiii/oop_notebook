@@ -17,13 +17,11 @@ Bạn cần kiểm vé hết hạn và đo mất bao lâu để xử lý. Đó l
 ```mermaid
 flowchart TD
     A["Hai câu hỏi về thời gian"]
-    A -->|Đã hết hạn?| B["Clock so giờ với hạn<br/>Trước hạn: còn hiệu lực<br/>Đúng hạn: hết hiệu lực"]
-    A -->|Đã trôi qua bao lâu?| C["Đọc nguồn tick hai lần<br/>Tick sau trừ tick trước = 25"]
-    B ~~~ C
+    A --> B["Vé còn hạn? Dùng Clock<br/>Trước hạn: còn hiệu lực<br/>Đúng hạn: hết hiệu lực"]
+    B ~~~ C["Đã trôi qua bao lâu?<br/>Lấy hiệu hai tick: 25"]
+    C ~~~ MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
 
     %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
-    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
-    C ~~~ MobileSpace
     classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
@@ -41,7 +39,7 @@ Chọn Clock cho thời điểm lịch và nguồn tick đơn điệu cho thời
 
 [Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Lần theo hai nhánh của sơ đồ. Nhánh thời điểm so thời gian hiện tại với hạn. Trước hạn còn hiệu lực, ngay tại hạn hết hiệu lực theo quy tắc bài. Nhánh đo độ trễ lấy tick sau trừ tick trước, thu được 25 đơn vị tick.
+Đọc hai câu hỏi theo thứ tự từ trên xuống. Nhánh thời điểm so thời gian hiện tại với hạn. Trước hạn còn hiệu lực, ngay tại hạn hết hiệu lực theo quy tắc bài. Nhánh đo độ trễ lấy tick sau trừ tick trước, thu được 25 đơn vị tick.
 
 ### Khi áp dụng
 
