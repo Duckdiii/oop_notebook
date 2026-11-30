@@ -17,19 +17,20 @@ Nhân viên tổng đài cần tra đơn nhưng màn hình này không có chứ
 Màn hình có đường phụ thuộc tới `OrderReader` qua constructor. Cổng ghi vẫn tồn tại cho caller có nhu cầu ghi. Hình thể hiện phạm vi hợp đồng công bố cho màn hình.
 
 ```mermaid
-classDiagram
-    class OrderScreen {
-        +show(id) String
-    }
-    class OrderReader {
-        <<interface>>
-        +find(id)
-    }
-    class OrderWriter {
-        <<interface>>
-        +save(id, description)
-    }
-    OrderScreen --> "1" OrderReader : chỉ đọc
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
+flowchart TD
+    A["OrderScreen gọi find(id)"]
+    A --> R["OrderReader: hợp đồng chỉ đọc"]
+    R --> V["A: Keyboard<br/>B: Not found"]
+    W["OrderWriter: hợp đồng lưu riêng"]
+    W ~~~ A
 ```
 
 ## Mục tiêu học

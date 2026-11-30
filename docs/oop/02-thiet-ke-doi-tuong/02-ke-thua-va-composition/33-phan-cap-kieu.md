@@ -17,20 +17,22 @@ Một bản vẽ có cả hình tròn và hình chữ nhật cần tính tổng 
 Bên gọi giữ danh sách `Shape` và gọi `area()`. Mũi tên tam giác nét đứt chỉ việc hình tròn và hình chữ nhật triển khai cùng hợp đồng.
 
 ```mermaid
+---
+config:
+  class:
+    padding: 6
+    dividerMargin: 5
+    hideEmptyMembersBox: true
+    nodeSpacing: 16
+    rankSpacing: 38
+---
 classDiagram
     class Shape {
         <<interface>>
         +area() double
     }
-    class Circle {
-        +radius() double
-        +area() double
-    }
-    class Rectangle {
-        +width() double
-        +height() double
-        +area() double
-    }
+    class Circle
+    class Rectangle
     Shape <|.. Circle
     Shape <|.. Rectangle
 ```

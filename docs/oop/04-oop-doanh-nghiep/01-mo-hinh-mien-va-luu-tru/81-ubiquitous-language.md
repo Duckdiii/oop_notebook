@@ -18,6 +18,11 @@ Báo cáo đang cộng tiền của một đơn đã hủy. Nhìn số thứ t�
 flowchart TD
     A["Các đơn có nhiều trạng thái"] --> B["Áp tiêu chí countsAsRevenue"]
     B --> C["Chỉ cộng các đơn đủ điều kiện"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

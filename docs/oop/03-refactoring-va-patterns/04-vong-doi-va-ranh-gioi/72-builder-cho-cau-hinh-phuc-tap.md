@@ -15,10 +15,24 @@ Bạn có thể bật lời nhắc gia hạn, nhưng nhắc sau ngày kết thú
 ## Sơ đồ minh họa
 
 ```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
 flowchart TD
     B["Builder nhận ngày kết thúc và ngày nhắc tùy chọn"] --> C["build tạo Plan và kiểm hai ngày"]
     C -->|Không nhắc hoặc nhắc đúng hạn| O["Tạo Plan thành công"]
     C -->|Nhắc sau hạn| E["Từ chối tạo Plan"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    O ~~~ MobileSpace
+    E ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

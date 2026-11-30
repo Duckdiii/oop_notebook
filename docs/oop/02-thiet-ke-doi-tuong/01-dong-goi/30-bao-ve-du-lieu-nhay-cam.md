@@ -18,6 +18,11 @@ Nhân viên hỗ trợ cần biết mã khóa nào gặp sự cố khi đọc lo
 flowchart TD
     A["Credential có mã và bí mật"] --> B["Chọn trường id để ghi log"]
     B --> C["Log chỉ hiện mã demo"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

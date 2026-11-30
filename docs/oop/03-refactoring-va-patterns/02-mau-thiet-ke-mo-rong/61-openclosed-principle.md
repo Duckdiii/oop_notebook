@@ -18,6 +18,11 @@ Cửa hàng thêm nhận tại quầy miễn phí sau khi đã hỗ trợ giao t
 flowchart TD
     A["Phí thường và nhanh"] --> B["Thêm policy nhận tại quầy"]
     B --> C["Phí mới 0, phí cũ giữ nguyên"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

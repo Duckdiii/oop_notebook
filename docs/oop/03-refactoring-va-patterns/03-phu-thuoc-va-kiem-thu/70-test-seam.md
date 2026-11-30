@@ -18,6 +18,11 @@ Chương trình cũ xuất báo cáo ra một đích khó đọc trong test. Ta 
 flowchart TD
     A["Kỳ vọng đầu ra cũ"] --> B["Thay đích Output trong test"]
     B --> C["Thu được cùng văn bản"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

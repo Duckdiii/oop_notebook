@@ -15,11 +15,24 @@ Màn hình bán vé cần phân biệt hết chỗ với mất kết nối kho.
 ## Sơ đồ minh họa
 
 ```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
 flowchart TD
-    A["Kiểm số ghế qua kho"]
-    A -->|Còn 1 chỗ| B["ACCEPTED: có chỗ"]
-    A -->|Còn 0 chỗ| C["SOLD_OUT: hết chỗ"]
-    A -->|Kho ném lỗi| D["Lỗi kỹ thuật: chưa biết số ghế"]
+    A["Kiểm chỗ qua kho"]
+    A --> B["Còn 1 chỗ: ACCEPTED<br/>Còn 0 chỗ: SOLD_OUT"]
+    A --> D["Kho ném lỗi: chưa biết số ghế"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    B ~~~ MobileSpace
+    D ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

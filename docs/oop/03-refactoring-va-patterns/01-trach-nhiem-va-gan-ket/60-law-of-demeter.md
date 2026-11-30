@@ -15,12 +15,23 @@
 ## Sơ đồ minh họa
 
 ```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
 flowchart TD
-    F["Bộ tính phí"]
-    F -.->|Cách dễ phụ thuộc| A["Đi vòng qua cấu trúc Address"]
-    F -->|Hợp đồng chung| Z["Hỏi deliveryZone()"]
-    Z -->|LOCAL từ địa chỉ hoặc từ vùng lưu sẵn| L["Phí 10"]
-    Z -->|REMOTE| R["Phí 25"]
+    A["Cách dễ phụ thuộc: lần qua cấu trúc Address"]
+    A -->|Thay bằng hợp đồng chung| Z["Bộ tính phí hỏi deliveryZone()"]
+    Z --> R["LOCAL từ địa chỉ hoặc vùng có sẵn: phí 10<br/>REMOTE: phí 25"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    R ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

@@ -17,17 +17,25 @@ Bạn muốn test công thức giá mà chưa cần mở kho lưu và dịch v�
 Đường A mô tả mã trước khi tách. Đường B đưa phép tính vào `price()`. Luồng checkout vẫn lưu trước khi gửi thông báo, còn bài kiểm tra giá gọi riêng `price()` và không làm I/O.
 
 ```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
 flowchart TD
-    subgraph Old["A. Trước khi tách"]
-        A["oldCheckout tính giá"] --> B["Lưu"]
-        B --> C["Thông báo"]
-    end
-    subgraph New["B. Sau khi tách"]
-        D["checkout"] --> E["price tính giá thuần"]
-        E --> F["Lưu"]
-        F --> G["Thông báo"]
-        T["Kiểm thử giá"] --> E
-    end
+    A["Trước: checkout tự tính giá"]
+    B["Sau: checkout gọi price"]
+    A --> C["Cùng đầu vào 100, cùng giá sau giảm"]
+    B --> C
+    C --> D["Cả hai đều lưu rồi thông báo"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    D ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

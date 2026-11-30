@@ -18,6 +18,11 @@ Bản chụp đơn lúc nháp và lúc đã giao khác dữ liệu, nhưng vẫn
 flowchart TD
     A["Hai snapshot cùng mã A"] --> B["Xét mã hoặc mọi trường"]
     B --> C["Cùng đơn, khác trạng thái"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

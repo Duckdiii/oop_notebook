@@ -18,6 +18,11 @@ Sổ điểm phải lưu được cả điểm 0 lẫn điểm 10, nhưng điể
 flowchart TD
     A["Mã S1, điểm 0 hoặc 11"] --> B["Kiểm từ 0 đến 10"]
     B --> C["0 được nhận, 11 bị chặn"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

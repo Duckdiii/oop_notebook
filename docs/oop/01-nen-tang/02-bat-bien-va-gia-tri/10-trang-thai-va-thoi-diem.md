@@ -18,6 +18,11 @@ Vé hết hạn đúng 10:00. Máy quét cần biết có cho vào ở chính th
 flowchart TD
     A["Vé hết hạn 10:00 UTC"] --> B["So giờ quét với hạn"]
     B --> C["Đúng 10:00 thì hết hạn"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

@@ -17,13 +17,25 @@
 Bên gọi đi qua `Order.addLine()` để kiểm hạn mức còn lại trước khi cập nhật. Sau đó, `lines()` cung cấp snapshot để đọc. Nhánh từ chối giữ nguyên cả danh sách lẫn tổng.
 
 ```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
 flowchart TD
-    C["Bên gọi yêu cầu thêm dòng"] --> O["Order.addLine"]
-    O --> V{"Số tiền dương và không vượt phần hạn mức còn lại?"}
-    V -->|Không| E["Báo lỗi, giữ tổng và danh sách cũ"]
-    V -->|Có| A["Thêm dòng và tăng tổng"]
-    C --> R["Order.lines"]
-    R --> S["Snapshot danh sách"]
+    A["Order đang có một dòng, tổng 65"]
+    A --> L["addLine kiểm giá dương và hạn mức còn lại"]
+    L --> V["Thêm 36 dự kiến thành 101, vượt hạn 100"]
+    V --> X["Báo lỗi, tổng vẫn 65"]
+    X --> R["Order.lines vẫn trả snapshot một dòng"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    R ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

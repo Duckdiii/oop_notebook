@@ -17,12 +17,24 @@ Cùng một gói hàng 1.000 gam nhưng khách có thể chọn giao thường h
 Cả hai lựa chọn đều đi qua `quote`. Khi khối lượng hợp lệ, hàm chuyển dữ liệu sang `ShippingPolicy` đã chọn. Công thức thường và nhanh nằm ở hai strategy khác nhau.
 
 ```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
 flowchart TD
-    W["quote nhận khối lượng 1.000 và một chính sách"] --> V{"Khối lượng dương?"}
-    V -->|Không| E["Báo lỗi đầu vào"]
-    V -->|Có| P["Gọi policy.fee"]
-    P -->|Giao thường| S["Phí 12.000"]
-    P -->|Giao nhanh| F["Phí 25.000"]
+    W["quote nhận 1.000 g và policy"]
+    W --> V["Nếu khối lượng không dương: báo lỗi"]
+    V -->|Khối lượng hợp lệ| P["Gọi policy.fee"]
+    P --> A["Thường: 12.000<br/>Nhanh: 25.000"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    A ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

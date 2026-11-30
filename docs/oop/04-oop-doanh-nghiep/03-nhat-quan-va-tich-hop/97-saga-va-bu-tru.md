@@ -17,17 +17,31 @@ Kho đã giữ 3 món cho đơn A nhưng thanh toán thất bại. Kho cần m�
 Ví dụ nhận thông báo thanh toán thất bại hai lần. Lần đầu `release()` tìm thấy bản giữ chỗ và trả hàng. Khi thông báo lặp, bản giữ chỗ đã bị xóa, nên số tồn giữ nguyên.
 
 ```mermaid
+---
+config:
+  sequence:
+    width: 68
+    actorMargin: 16
+    diagramMarginX: 8
+    diagramMarginY: 12
+    noteMargin: 4
+    boxMargin: 4
+    boxTextMargin: 3
+    mirrorActors: false
+    bottomMarginAdj: 100
+    wrap: true
+---
 sequenceDiagram
-    participant P as Nguồn báo lỗi thanh toán
-    participant S as ReservationSaga
-    participant I as Inventory
-    Note over I: Đã giữ 3 món cho đơn A
-    P->>S: paymentFailed(A)
+    participant P as Thanh toán
+    participant S as Saga
+    participant I as Kho
+    Note over I: Giữ 3, còn 2
+    P->>S: Báo lỗi A
     S->>I: release(A)
-    Note over I: Xóa giữ chỗ và hoàn 3 món
-    P->>S: paymentFailed(A) lặp
+    Note over I: Trả 3, còn 5
+    P->>S: Báo lỗi A lần nữa
     S->>I: release(A)
-    Note over I: Không còn giữ chỗ, tồn giữ nguyên
+    Note over I: Tồn vẫn 5
 ```
 
 ## Mục tiêu học

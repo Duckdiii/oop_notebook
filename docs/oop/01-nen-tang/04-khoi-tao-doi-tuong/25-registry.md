@@ -18,6 +18,11 @@ Dữ liệu nhập có cả vnd viết thường lẫn VND viết hoa, nhưng ha
 flowchart TD
     A["Chuỗi vnd có dấu cách"] --> B["Chuẩn hóa rồi tra enum"]
     B --> C["Nhận VND, mã lạ bị chặn"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

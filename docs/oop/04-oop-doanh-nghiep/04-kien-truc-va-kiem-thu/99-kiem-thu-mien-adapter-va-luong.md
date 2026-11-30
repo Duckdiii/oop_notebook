@@ -17,11 +17,24 @@ Bạn muốn biết lỗi nằm trong luật đơn hàng, cách lưu hay khâu n
 Ba đường kiểm tra quan sát ba ranh giới. Trong ví dụ, cổng lưu chạy bằng `MemoryOrders` và biên nhận yêu cầu là `Endpoint`. Kiểm thử SQL hoặc giao dịch thật cần adapter thật.
 
 ```mermaid
-flowchart LR
-    A["Kiểm miền"] --> B["Order từ chối danh sách rỗng"]
-    C["Kiểm hợp đồng lưu"] --> D["Orders từ chối ghi phiên bản cũ"]
-    E["Kiểm luồng qua biên"] --> F["Endpoint.post"]
-    F --> G["Đơn đọc lại được qua Orders"]
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
+flowchart TD
+    A["Kiểm miền: Order từ chối danh sách rỗng"]
+    A ~~~ B["Kiểm hợp đồng lưu: Orders chặn phiên bản cũ"]
+    B ~~~ C["Kiểm qua biên: Endpoint.post với B và BOOK"]
+    C --> D["Đọc lại đơn B qua Orders"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    D ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

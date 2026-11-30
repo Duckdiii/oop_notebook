@@ -15,12 +15,25 @@ Cộng 55 cent với 5 cent được 60 cent. Cộng 55 cent với 5 đồng th�
 ## Sơ đồ minh họa
 
 ```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
 flowchart TD
     A["55 cent USD"]
-    A -->|Cộng 5 cent USD| B["60 cent USD"]
-    A -->|Cộng 5 VND| C["Từ chối vì khác tiền tệ"]
-    A -->|Tính 10 phần trăm| D["5,5 cent"]
-    D -->|Làm tròn theo HALF_UP| E["6 cent USD"]
+    A --> B["Cộng cùng đơn vị: thêm 5 cent USD được 60 cent"]
+    B --> C["Cộng khác đơn vị: thêm 5 VND bị từ chối"]
+    C --> D["10% của 55 cent là 5,5 cent"]
+    D --> E["HALF_UP làm tròn thành 6 cent USD"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    E ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

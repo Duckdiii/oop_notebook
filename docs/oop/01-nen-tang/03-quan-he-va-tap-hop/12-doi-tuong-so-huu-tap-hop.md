@@ -18,6 +18,11 @@ Lớp có hai chỗ. Một học viên bấm đăng ký hai lần.
 flowchart TD
     A["Lớp hai chỗ, A gửi lặp"] --> B["Kiểm mã trùng và sĩ số"]
     B --> C["Chỉ A và B có chỗ"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

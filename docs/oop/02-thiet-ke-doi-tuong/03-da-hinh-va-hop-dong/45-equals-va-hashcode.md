@@ -18,6 +18,11 @@ Kho đã lưu tồn theo SKU A. Một yêu cầu đến sau tạo một đối t
 flowchart TD
     A["Hai ProductKey cùng SKU A"] --> B["Tra bằng equals và hashCode"]
     B --> C["Tìm được tồn bằng 3"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

@@ -17,17 +17,27 @@ Một yêu cầu bị gửi lại, một lần ghi từ bản cũ và một lỗ
 Luồng tổng hợp cho thấy ba điểm kiểm khác nhau. `place()` xử lý lặp yêu cầu. `confirm()` kiểm phiên bản và trạng thái. Bản cập nhật chỉ được ghi khi cả đơn mới và mục outbox đã sẵn sàng trong ví dụ bộ nhớ.
 
 ```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
 flowchart TD
-    P["place theo khóa yêu cầu"] --> K{"Đã có khóa?"}
-    K -->|Có, nội dung giống| R["Trả đơn ban đầu"]
-    K -->|Có, nội dung khác| E["Báo xung đột khóa"]
-    K -->|Chưa có| D["Lưu đơn DRAFT"]
-    D --> C["confirm với phiên bản dự kiến"]
-    C --> V{"Phiên bản khớp và đơn đang DRAFT?"}
-    V -->|Không| X["Từ chối ghi, giữ trạng thái cũ"]
-    V -->|Có| T["Chuẩn bị CONFIRMED và OrderConfirmed"]
-    T -->|Outbox lỗi| X
-    T -->|Thành công| A["Ghi đơn mới và outbox cùng lúc"]
+    P["place nhận khóa và số lượng 2"]
+    P --> K["Khóa đã dùng: nội dung giống trả bản cũ, khác báo xung đột"]
+    K -->|Khóa mới| D["Tạo đơn DRAFT, phiên bản 0"]
+    D --> C["confirm kiểm phiên bản và trạng thái"]
+    C --> V["Sai phiên bản hoặc đơn không còn DRAFT: từ chối"]
+    V -->|Hợp lệ| T["Chuẩn bị CONFIRMED và OrderConfirmed"]
+    T --> X["Ghi outbox lỗi: giữ đơn cũ<br/>Ghi được: lưu cả đơn và sự kiện"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    X ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

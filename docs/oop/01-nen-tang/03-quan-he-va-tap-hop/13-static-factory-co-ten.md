@@ -18,6 +18,11 @@ Một cảm biến báo 32 °F, cảm biến khác báo 0 °C. Hai số khác nh
 flowchart TD
     A["32 °F và 0 °C"] --> B["Đổi về cùng đơn vị"]
     B --> C["Cùng 0 °C"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

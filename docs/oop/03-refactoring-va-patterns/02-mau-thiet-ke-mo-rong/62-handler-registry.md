@@ -17,15 +17,25 @@ Người dùng yêu cầu xuất báo cáo theo mã TAG. Hệ thống cần tìm
 Lỗi cấu hình được phát hiện khi dựng map. Lỗi tra cứu xuất hiện sau đó nếu caller yêu cầu mã chưa được đăng ký. Khi tìm được handler, registry chuyển phần render cho handler.
 
 ```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
 flowchart TD
-    H["Danh sách ReportHandler"] --> B["registry"]
-    B --> D{"Có mã trùng?"}
-    D -->|Có| E["Từ chối cấu hình"]
-    D -->|Không| M["Map không sửa được"]
-    M --> Q["output tra theo code"]
-    Q --> V{"Có handler?"}
-    V -->|Không| X["Từ chối mã lạ"]
-    V -->|Có| R["handler.render xử lý dữ liệu"]
+    H["Đăng ký ReportHandler"]
+    H --> V["Kiểm mã trùng: trùng thì báo lỗi"]
+    V -->|Mã không trùng| Q["Tra handler theo mã"]
+    Q --> E["Kiểm kết quả: mã lạ thì báo lỗi"]
+    E -->|Tìm thấy TAG| R["render chuyển A thành [A]"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    R ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

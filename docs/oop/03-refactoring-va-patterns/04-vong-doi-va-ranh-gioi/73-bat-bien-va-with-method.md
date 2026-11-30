@@ -15,10 +15,24 @@ Kho muốn thử địa chỉ B để tính cước, nhưng vẫn cần giữ ng
 ## Sơ đồ minh họa
 
 ```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
 flowchart TD
     A["Shipment gốc: địa chỉ A, hàng book"]
     A -->|Đọc lại bản gốc| B["Địa chỉ A, hàng book"]
     A -->|withAddress với B| C["Bản mới: địa chỉ B, hàng book"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    B ~~~ MobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

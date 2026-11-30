@@ -15,10 +15,24 @@ Hai cửa ra vào cần hai bộ đếm khách riêng.
 ## Sơ đồ minh họa
 
 ```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
 flowchart TD
     Z["Hai bộ đếm bắt đầu ở 0"]
     Z -->|Gọi increment trên A| A["A: 0 → 1"]
     Z -->|Không gọi trên B| B["B: vẫn là 0"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    A ~~~ MobileSpace
+    B ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

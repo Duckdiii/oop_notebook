@@ -15,6 +15,15 @@ Gói cơ bản và gói nâng cao hết hạn theo cùng cách nhưng có giá k
 ## Sơ đồ minh họa
 
 ```mermaid
+---
+config:
+  class:
+    padding: 6
+    dividerMargin: 5
+    hideEmptyMembersBox: true
+    nodeSpacing: 16
+    rankSpacing: 38
+---
 classDiagram
     class Plan {
         <<abstract>>

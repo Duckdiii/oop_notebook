@@ -17,6 +17,14 @@ Màn hình cần một dòng tóm tắt mỗi đơn. Luồng ghi cần biết nh
 Luồng ghi lưu `Order` và luồng đọc trả `OrderRow`. Trong ví dụ, `refreshProjection()` được gọi rõ ràng, nên trang có thể tạm rỗng sau `place()`. Đường đọc gọi projection bằng một lần `page()`.
 
 ```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
 flowchart TD
     C["place ghi Order A, tổng 100"] --> W["Mô hình ghi: danh sách Order"]
     W --> R["refreshProjection"]
@@ -24,6 +32,12 @@ flowchart TD
     Q["page đọc OrderRow"] --> P
     P -->|Trước khi làm mới| E["Trang trống"]
     P -->|Sau khi làm mới| A["Trang có A, tổng 100"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    E ~~~ MobileSpace
+    A ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

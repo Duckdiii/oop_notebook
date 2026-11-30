@@ -17,13 +17,26 @@ Một đơn có hai dòng, tổng 300, và được áp dụng giảm 10%.
 Checkout điều phối việc tạo đơn nháp, thêm dòng, gọi policy lúc xác nhận và lưu kết quả. Khi xác nhận ném lỗi, luồng dừng trước `Repository.save()`. Sơ đồ tập trung vào bước xác nhận với các dòng đã thêm hợp lệ.
 
 ```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
 flowchart TD
-    A["Checkout tạo đơn nháp từ Clock"] --> L["Thêm các dòng hàng"]
-    L --> Q{"Có dòng hàng?"}
-    Q -->|Không| X["Báo lỗi, không lưu"]
-    Q -->|Có| P["Policy tính giá từ tổng dòng"]
-    P -->|Giá ngoài khoảng| X
-    P -->|Tổng 300, giá sau giảm 270| S["Xác nhận và lưu đơn"]
+    A["Checkout tạo đơn nháp từ Clock"]
+    A --> L["Thêm từng dòng hàng"]
+    L --> Q["Kiểm đơn: rỗng thì báo lỗi"]
+    Q -->|Có dòng hàng| P["Policy tính giá từ tổng dòng"]
+    P --> R["Kiểm giá: ngoài khoảng thì báo lỗi"]
+    R -->|Tổng 300, giá hợp lệ 270| S["Xác nhận và lưu đơn"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    S ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

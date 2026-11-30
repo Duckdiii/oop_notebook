@@ -17,17 +17,22 @@ Một mô tả có dấu phẩy, dấu nháy và xuống dòng. Nếu xuất sai
 Hai exporter cùng nhận một chuỗi. `CsvExporter` xử lý cách thoát ký tự cho một ô CSV. `Base64Exporter` chuyển chuỗi sang byte UTF-8 rồi mã hóa Base64, nên bên giải mã cần dùng lại UTF-8.
 
 ```mermaid
+---
+config:
+  class:
+    padding: 6
+    dividerMargin: 5
+    hideEmptyMembersBox: true
+    nodeSpacing: 16
+    rankSpacing: 38
+---
 classDiagram
     class Exporter {
         <<interface>>
         +export(value) String
     }
-    class CsvExporter {
-        +export(value) String
-    }
-    class Base64Exporter {
-        +export(value) String
-    }
+    class CsvExporter
+    class Base64Exporter
     Exporter <|.. CsvExporter
     Exporter <|.. Base64Exporter
 ```

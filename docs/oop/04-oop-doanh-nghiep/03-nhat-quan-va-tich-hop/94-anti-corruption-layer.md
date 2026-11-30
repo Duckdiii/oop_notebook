@@ -17,11 +17,23 @@ Hãng giao hàng trả DROP_OK. Ứng dụng của bạn gọi trạng thái đ�
 `fromCourier` chuyển mã đối tác tại ranh giới tích hợp. Chỉ hai mã đã biết chuyển thành trạng thái nội bộ. Mã mới được giữ trong `UnknownCode` để bên tích hợp quyết định cách xử lý.
 
 ```mermaid
-flowchart LR
-    S["Mã trạng thái của hãng giao"] --> M["fromCourier"]
-    M -->|ON_ROUTE| T["Mapped: IN_TRANSIT"]
-    M -->|DROP_OK| D["Mapped: DELIVERED"]
-    M -->|Mã khác| U["UnknownCode: nhà cung cấp và mã gốc"]
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
+flowchart TD
+    A["Mã hãng giao vào fromCourier"]
+    A --> B["ON_ROUTE thành IN_TRANSIT<br/>DROP_OK thành DELIVERED"]
+    B --> C["Mã khác: UnknownCode giữ mã gốc và tên hãng"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

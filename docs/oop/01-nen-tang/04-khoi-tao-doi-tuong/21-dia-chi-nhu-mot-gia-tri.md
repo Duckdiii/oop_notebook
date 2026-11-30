@@ -17,16 +17,24 @@ Khách chuyển nhà sau khi đặt một đơn giao về địa chỉ cũ.
 Hồ sơ chuyển sang một địa chỉ bất biến mới sau khi đặt đơn. Tham chiếu trên đơn cũ vẫn trỏ về giá trị địa chỉ đã chọn ban đầu.
 
 ```mermaid
-flowchart LR
-    subgraph Before["Tại lúc đặt đơn"]
-        P1["Profile"] --> A1["Address A"]
-        O1["Order"] --> A1
-    end
-    subgraph After["Sau khi đổi hồ sơ"]
-        P2["Profile"] --> A2["Address B"]
-        O2["Order"] --> A3["Address A"]
-    end
-    Before --> After
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
+flowchart TD
+    A["Lúc đặt đơn: Profile và Order cùng dùng địa chỉ 1 Pine Street"]
+    A --> B["Đổi địa chỉ trên Profile"]
+    B --> C["Profile: 2 Oak Street"]
+    C --> D["Order cũ vẫn là 1 Pine Street"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    D ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học
@@ -43,7 +51,7 @@ Khách đặt hàng lúc còn ở Pine rồi chuyển sang Oak. **Giá trị đ�
 
 [Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Sơ đồ chia làm hai thời điểm. Ở bên đầu, Profile và Order đều nhìn địa chỉ Pine. Sau khi đổi hồ sơ, Profile nhìn Oak trong khi Order vẫn nhìn Pine. Địa chỉ là record bất biến nên gán bản mới cho hồ sơ không sửa bản cũ.
+Sơ đồ chia làm hai thời điểm. Lúc đặt đơn, Profile và Order đều nhìn địa chỉ Pine. Sau khi đổi hồ sơ, Profile nhìn Oak trong khi Order vẫn nhìn Pine. Địa chỉ là record bất biến nên gán bản mới cho hồ sơ không sửa bản cũ.
 
 ### Khi áp dụng
 

@@ -18,6 +18,11 @@ Bạn kéo một chấm trên màn hình, nhưng vẫn cần nhớ vị trí cũ
 flowchart TD
     A["Điểm gốc 2,3"] --> B["Dịch trái 1, lên 4"]
     B --> C["Điểm mới 1,7"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

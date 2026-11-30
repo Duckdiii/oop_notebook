@@ -18,6 +18,11 @@ Bạn cần lời chào cho An trên web và lời chào cho Binh trong email.
 flowchart TD
     A["Person An và Person Binh"] --> B["Gọi greeting trên từng người"]
     B --> C["Hai lời chào dùng hai tên"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

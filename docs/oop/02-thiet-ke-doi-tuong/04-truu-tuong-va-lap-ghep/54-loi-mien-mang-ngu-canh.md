@@ -18,6 +18,11 @@ Nhân viên thử thêm dòng sau khi đơn đã xác nhận.
 flowchart TD
     A["Đơn A đã xác nhận"] --> B["Yêu cầu thêm dòng"]
     B --> C["Báo lỗi có mã, giữ đơn cũ"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

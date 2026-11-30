@@ -17,11 +17,19 @@ Kế toán muốn đổi cách tính tiền. Nhóm giao diện chỉ muốn đ�
 `Invoice.total()` quyết định phép tính. `render(invoice, label)` dùng tổng để tạo văn bản. Đổi nhãn chỉ ảnh hưởng bước trình bày.
 
 ```mermaid
-flowchart LR
-    L["Danh sách dòng hàng"] --> I["Invoice.total"]
-    I -->|Tổng tiền| R["render"]
-    N["Nhãn hiển thị"] --> R
-    R --> T["Văn bản hóa đơn"]
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
+flowchart TD
+    L["Danh sách dòng hàng"]
+    L --> I["Invoice.total tính ra 70"]
+    I --> R["render dùng tổng 70 và nhãn Amount"]
+    R --> T["Văn bản: Amount: 70"]
 ```
 
 ## Mục tiêu học
@@ -38,7 +46,7 @@ Hóa đơn có hai việc dễ lẫn vào nhau. Tính tổng 70 là áp dụng q
 
 [Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Theo hai nhánh của sơ đồ, đọc phần tính tổng trước rồi nhìn nơi kết quả được chuyển sang bộ trình bày. Đổi nhãn hiển thị thì luồng tính vẫn cho 70. Nếu sửa trình bày mà tổng đổi theo, hãy tìm chỗ hai việc đang dùng chung một đoạn xử lý.
+Theo sơ đồ, đọc phần tính tổng trước rồi nhìn nơi kết quả được chuyển sang bộ trình bày. Đổi nhãn hiển thị thì luồng tính vẫn cho 70. Nếu sửa trình bày mà tổng đổi theo, hãy tìm chỗ hai việc đang dùng chung một đoạn xử lý.
 
 ### Khi áp dụng
 

@@ -17,12 +17,19 @@ Cửa hàng muốn thử giá một giỏ hàng trước khi cần lưu đơn.
 `Pricing` chỉ tính giá từ các dòng và policy, nên có thể kiểm bằng một lời gọi thuần. `Checkout` quyết định thời điểm chuyển kết quả sang cổng lưu.
 
 ```mermaid
-flowchart LR
-    C["Checkout.place"] --> P["Pricing.quote"]
-    L["Dòng hàng"] --> P
-    R["Policy tính giá"] --> P
-    P -->|Kết quả định giá| C
-    C --> S["Cổng lưu LongConsumer"]
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
+flowchart TD
+    A["Checkout chuyển dòng hàng và policy sang Pricing"]
+    A --> B["Pricing.quote tính giá 90"]
+    B --> C["Báo giá riêng có thể dừng ở 90"]
+    B --> D["Checkout gửi 90 qua cổng lưu"]
 ```
 
 ## Mục tiêu học

@@ -18,6 +18,11 @@ Cùng một thời điểm có thể thuộc hai ngày lịch khác nhau tùy m�
 flowchart TD
     A["Cùng mốc 20:00 UTC"] --> B["Đọc theo UTC hoặc UTC+7"]
     B --> C["Ngày 1/1 hoặc 2/1"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

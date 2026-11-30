@@ -17,16 +17,30 @@ Hai người cùng thử thêm một dòng giá 60 vào đơn có hạn mức 10
 Một thứ tự chạy có thể xảy ra khi hai luồng dùng cùng `Order`. Lần đầu thêm được 60. Lần sau đọc tổng 60 và bị từ chối vì hạn mức 100. `synchronized` bao quanh cả phép kiểm lẫn cập nhật trên cùng instance.
 
 ```mermaid
+---
+config:
+  sequence:
+    width: 68
+    actorMargin: 16
+    diagramMarginX: 8
+    diagramMarginY: 12
+    noteMargin: 4
+    boxMargin: 4
+    boxTextMargin: 3
+    mirrorActors: false
+    bottomMarginAdj: 100
+    wrap: true
+---
 sequenceDiagram
     participant A as Luồng A
     participant B as Luồng B
-    participant O as Cùng một Order
+    participant O as Order
     A->>O: add(60)
-    Note over O: Giữ khóa, tổng 0 thành 60
+    Note over O: Khóa: 0 → 60
     O-->>A: true
     B->>O: add(60)
-    Note over O: Giữ khóa, tổng dự kiến 120 vượt 100
-    O-->>B: false, tổng vẫn 60
+    Note over O: 120 > 100
+    O-->>B: false, giữ 60
 ```
 
 ## Mục tiêu học

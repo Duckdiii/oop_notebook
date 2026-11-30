@@ -18,6 +18,11 @@ Một biểu mẫu lấy địa chỉ email. Chuỗi a@ là dữ liệu chưa đ
 flowchart TD
     A["a@example.org và a@"] --> B["Kiểm hai phía của dấu @"]
     B --> C["Nhận chuỗi đủ, chặn a@"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

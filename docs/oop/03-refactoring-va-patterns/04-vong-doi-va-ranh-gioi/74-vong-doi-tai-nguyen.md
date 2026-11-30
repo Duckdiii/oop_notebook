@@ -17,16 +17,25 @@ Job đang đọc tệp thì gặp lỗi. Tệp vẫn phải được đóng.
 Tài nguyên đã vào phạm vi try-with-resources. Khi `consume()` thất bại, Java vẫn gọi `close()`, sau đó lỗi ban đầu truyền về caller. Ví dụ kiểm bộ đếm đóng bằng 1.
 
 ```mermaid
-sequenceDiagram
-    participant C as Bên gọi
-    participant U as Hàm use
-    participant R as TrackedResource
-    C->>U: use(resource)
-    U->>R: consume()
-    R-->>U: IllegalStateException
-    U->>R: close()
-    R-->>U: Đã đóng một lần
-    U-->>C: Truyền lỗi consume ban đầu
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
+flowchart TD
+    A["Bên gọi chạy use(resource)"]
+    A --> B["consume() ném lỗi đọc"]
+    B --> C["Java gọi close() khi thoát try-with-resources"]
+    C --> D["Tài nguyên được đóng một lần"]
+    D --> E["Bên gọi vẫn nhận lỗi đọc ban đầu"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    E ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

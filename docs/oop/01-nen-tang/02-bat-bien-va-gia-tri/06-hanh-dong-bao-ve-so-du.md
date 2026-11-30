@@ -18,6 +18,11 @@ Trong ví còn 60 đồng. Có người yêu cầu rút 70 đồng.
 flowchart TD
     A["Số dư 60, yêu cầu rút 70"] --> B["Kiểm có đủ tiền không"]
     B --> C["Từ chối, vẫn còn 60"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

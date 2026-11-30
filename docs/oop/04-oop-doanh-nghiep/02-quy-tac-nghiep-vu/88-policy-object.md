@@ -18,6 +18,11 @@ Cửa hàng mở thêm một khu vực và cần báo phí theo tỷ lệ đã t
 flowchart TD
     A["Tổng 30, vùng A hoặc C"] --> B["Tra tỷ lệ rồi làm tròn"]
     B --> C["Phí 2 hoặc 5"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

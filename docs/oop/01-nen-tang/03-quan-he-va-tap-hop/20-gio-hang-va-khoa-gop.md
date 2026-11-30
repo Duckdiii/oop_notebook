@@ -18,6 +18,11 @@ Khách thêm cùng món nhiều lần. Giữa hai lượt, cửa hàng có thể
 flowchart TD
     A["K giá 40, lượng 2 và 3"] --> B["Gộp khi mã và giá khớp"]
     B --> C["Một dòng lượng 5"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

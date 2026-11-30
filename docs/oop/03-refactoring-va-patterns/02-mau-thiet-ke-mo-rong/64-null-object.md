@@ -17,14 +17,25 @@ Một lượt checkout thử nghiệm cần giao hàng, nhưng không cần ghi 
 `Logger.NONE` dùng cùng interface với logger thực và bỏ qua thao tác ghi. Kiểm tra phương thức giao hàng nằm ở constructor của `Checkout` và vẫn áp dụng với logger trung tính.
 
 ```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
 flowchart TD
-    C["Tạo Checkout"] --> V{"Có phương thức giao?"}
-    V -->|Không| E["Báo lỗi cấu hình"]
-    V -->|Có| F["finish gọi logger.info"]
-    F -->|Logger.NONE| N["Bỏ qua ghi log"]
-    F -->|Logger thật| L["Ghi thông tin"]
+    A["Tạo Checkout"]
+    A --> E["Kiểm phương thức giao: thiếu thì báo lỗi"]
+    E -->|Có phương thức giao| F["finish gọi logger.info"]
+    F --> N["Logger.NONE bỏ qua ghi log<br/>Logger thật ghi thông tin"]
     N --> R["Trả phương thức giao"]
-    L --> R
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    R ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

@@ -18,6 +18,11 @@ Hai học viên cùng điểm. Bảng xếp hạng cần một cách xử lý đ
 flowchart TD
     A["Đầu vào C, B, A"] --> B["So điểm rồi so mã"]
     B --> C["Kết quả A, B, C"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

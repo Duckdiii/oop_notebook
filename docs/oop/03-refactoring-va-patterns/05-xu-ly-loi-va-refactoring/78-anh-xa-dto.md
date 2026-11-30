@@ -17,16 +17,21 @@
 Hai phiên bản DTO đi qua parser khác nhau rồi cùng tạo `Reservation` chứa `LocalDate`. Lỗi phiên bản hoặc lỗi parse dừng ở biên.
 
 ```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
 flowchart TD
-    A["PartnerDto"] --> V{"Phiên bản?"}
-    V -->|v1| P1["Đọc dd/MM/uuuu"]
-    V -->|v2| P2["Đọc ISO"]
-    V -->|Chưa hỗ trợ| E["Báo lỗi ở adapter"]
-    P1 -->|Hợp lệ| D["Cùng kiểu LocalDate"]
-    P2 -->|Hợp lệ| D
-    P1 -->|Ví dụ 30/02| E
-    P2 -->|Ngày sai| E
+    A["Adapter đọc phiên bản PartnerDto"]
+    A --> V["v1: dd/MM/uuuu<br/>v2: ISO"]
+    V --> Q{"Ngày hợp lệ?"}
+    Q -->|Có| D["Cùng kiểu LocalDate"]
     D --> R["Tạo Reservation"]
+    Q -->|Không, ví dụ 30/02| E["Báo lỗi ở adapter"]
 ```
 
 ## Mục tiêu học
@@ -43,7 +48,7 @@ Mapper chuyển dữ liệu giữa định dạng bên ngoài và kiểu dùng b
 
 [Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Theo hai nhánh đầu vào trên sơ đồ, chọn bộ đọc theo phiên bản rồi chuyển thành ngày Java. Dữ liệu `30/02` đi vào đường lỗi vì lịch không có ngày đó. Phần nghiệp vụ phía sau chỉ nhận ngày hợp lệ.
+Theo sơ đồ, chọn định dạng đọc dựa trên phiên bản rồi chuyển thành ngày Java. Dữ liệu `30/02` đi vào đường lỗi vì lịch không có ngày đó. Phần nghiệp vụ phía sau chỉ nhận ngày hợp lệ.
 
 ### Khi áp dụng
 

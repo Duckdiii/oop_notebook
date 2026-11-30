@@ -15,6 +15,14 @@ Một lớp vừa tính tiền vừa gửi thông báo. Nhìn trường mà mỗ
 ## Sơ đồ minh họa
 
 ```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
 flowchart TD
     subgraph P["Nhóm tính tiền"]
         A["subtotal, tax"] ---|chung tax| B["tax, region"]
@@ -23,6 +31,12 @@ flowchart TD
     subgraph N["Nhóm thông báo"]
         D["recipient"] ---|chung recipient| E["recipient, channel"]
     end
+    C ~~~ D
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    E ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

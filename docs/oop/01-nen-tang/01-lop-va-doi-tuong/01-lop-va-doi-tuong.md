@@ -23,12 +23,26 @@ System.out.println(b.area()); // 12
 ## Sơ đồ minh họa
 
 ```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
 flowchart TD
-    R["Lớp Rectangle: có hai cạnh và cách tính diện tích"]
-    R -->|new Rectangle 2, 3| A["Đối tượng a: cạnh 2 và 3"]
-    R -->|new Rectangle 3, 4| B["Đối tượng b: cạnh 3 và 4"]
+    R["Lớp Rectangle: hai cạnh và cách tính diện tích"]
+    R -->|new Rectangle| A["a: cạnh 2 và 3"]
+    R -->|new Rectangle| B["b: cạnh 3 và 4"]
     A -->|a.area| C["2 × 3 = 6"]
     B -->|b.area| D["3 × 4 = 12"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    D ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

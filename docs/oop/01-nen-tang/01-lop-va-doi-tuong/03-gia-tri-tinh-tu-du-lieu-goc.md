@@ -18,6 +18,11 @@ Một hình tròn bán kính 2 cần diện tích. Ta đã biết bán kính nê
 flowchart TD
     A["Bán kính 2"] --> B["Lấy π nhân 2 bình phương"]
     B --> C["Diện tích khoảng 12,57"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

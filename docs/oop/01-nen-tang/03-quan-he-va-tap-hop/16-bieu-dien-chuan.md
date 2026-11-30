@@ -18,6 +18,11 @@ Hai người nhập 2/4 và 1/2. Ứng dụng cần nhận ra chúng cùng giá 
 flowchart TD
     A["Hai đầu vào 2/4 và 1/2"] --> B["Rút gọn và chuẩn hóa dấu"]
     B --> C["Cùng dạng 1/2"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

@@ -18,6 +18,11 @@ Một điểm nhận chuyển địa chỉ nhưng hệ thống vẫn phải bi�
 flowchart TD
     A["A và B cùng địa chỉ"] --> B["So mã điểm nhận"]
     B --> C["Hai điểm, dù địa chỉ giống"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

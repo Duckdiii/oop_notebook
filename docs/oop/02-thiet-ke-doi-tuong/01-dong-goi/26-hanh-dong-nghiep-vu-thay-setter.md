@@ -18,6 +18,11 @@ Kho còn 5 món, nhưng nhân viên vừa nhận một yêu cầu xuất 6 món.
 flowchart TD
     A["Tồn 5, yêu cầu xuất 6"] --> B["So lượng xuất với tồn"]
     B --> C["Từ chối, tồn vẫn 5"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

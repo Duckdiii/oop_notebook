@@ -18,6 +18,11 @@ Khách bấm chọn cỡ trung và thêm bắp với phô mai vào pizza.
 flowchart TD
     A["Cỡ trung và hai topping"] --> B["Kiểm trùng rồi cộng phí"]
     B --> C["Tổng 150"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

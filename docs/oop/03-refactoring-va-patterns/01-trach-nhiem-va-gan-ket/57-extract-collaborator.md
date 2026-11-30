@@ -15,11 +15,25 @@ Dịch vụ đặt chỗ cần cấp mã vé, nhưng cách phát mã có thể �
 ## Sơ đồ minh họa
 
 ```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
 flowchart TD
     A["Booking nhận yêu cầu"] --> B{"Số ghế dương?"}
     B -->|0 ghế| C["Từ chối trước khi cấp mã"]
     B -->|2 ghế hoặc 1 ghế| D["TicketIds cấp mã tiếp theo"]
     D --> E["Hai lượt hợp lệ nhận T-1 rồi T-2"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    E ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

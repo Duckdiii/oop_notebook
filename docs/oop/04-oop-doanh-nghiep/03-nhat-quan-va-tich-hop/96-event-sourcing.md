@@ -17,14 +17,26 @@ Bạn muốn dựng lại số lượng mà không đọc một con số cuối 
 Cùng chuỗi sự kiện phục vụ hai mục tiêu. `replay` áp dụng theo `sequence` để dựng snapshot. Projection có quy tắc riêng là bỏ qua event ID đã thấy khi nhận giao lặp.
 
 ```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
 flowchart TD
-    E["Hai sự kiện theo thứ tự: cộng 2 rồi cộng 3"]
-    E --> R["replay kiểm số thứ tự liền kề"]
-    R -->|Hợp lệ| S["Snapshot phiên bản 2, số lượng 5"]
-    R -->|Sai thứ tự| F["Từ chối dựng snapshot"]
+    E["Dòng sự kiện: cộng 2 rồi cộng 3"]
+    E --> R["replay kiểm số thứ tự"]
+    R --> S["Hợp lệ: phiên bản 2, số lượng 5<br/>Lệch thứ tự: từ chối"]
     E --> P["Projection kiểm mã sự kiện"]
-    P -->|Chưa thấy mã| U["Cộng lượng thay đổi rồi nhớ mã"]
-    P -->|Gặp lại mã| N["Bỏ qua, tổng vẫn 5"]
+    P --> U["Mã mới: cộng và nhớ<br/>Mã lặp: bỏ qua, tổng vẫn 5"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    S ~~~ MobileSpace
+    U ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

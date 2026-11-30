@@ -15,6 +15,14 @@ Cùng chữ x nhưng Java có thể chọn khác tùy kiểu biến bạn khai b
 ## Sơ đồ minh họa
 
 ```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
 flowchart TD
     X["Cùng truyền chuỗi x"] --> F["Biến kiểu Formatter"]
     X --> D["Biến kiểu DetailedFormatter"]

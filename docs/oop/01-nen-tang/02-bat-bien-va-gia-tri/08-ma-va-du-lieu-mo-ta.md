@@ -18,6 +18,11 @@ Hai bản của cùng một cuốn sách nằm trên giá. Một người chỉ 
 flowchart TD
     A["Hai bản cùng BOOK-1"] --> B["Quét bản COPY-A"]
     B --> C["COPY-B vẫn còn"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

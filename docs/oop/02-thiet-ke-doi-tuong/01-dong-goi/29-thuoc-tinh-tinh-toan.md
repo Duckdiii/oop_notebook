@@ -18,6 +18,11 @@ Bảng công có ca sáng 90 phút và ca chiều 60 phút. Ca sáng bị nhập
 flowchart TD
     A["Hai ca 90 và 60 phút"] --> B["Sửa ca sáng còn 30"]
     B --> C["Tổng đọc lại là 90"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

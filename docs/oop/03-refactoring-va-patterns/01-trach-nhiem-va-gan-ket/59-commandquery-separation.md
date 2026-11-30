@@ -15,11 +15,24 @@ Mở báo cáo doanh thu hai lần không được vô tình ghi thêm hai giao 
 ## Sơ đồ minh họa
 
 ```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
 flowchart TD
-    W["recordSale(40): ghi một giao dịch"] --> S["Trạng thái: tổng 40, số giao dịch 1"]
-    S -->|total lần 1| R1["Đọc được 40"]
-    S -->|total lần 2| R2["Đọc được 40"]
-    S -->|salesCount| N["Vẫn là 1 giao dịch"]
+    W["recordSale(40) ghi một giao dịch"]
+    W --> R["total lần 1: 40"]
+    R --> S["total lần 2: 40"]
+    S --> N["salesCount vẫn là 1"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    N ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

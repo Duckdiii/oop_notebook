@@ -18,6 +18,11 @@ Một đơn vừa rỗng vừa có dữ liệu dòng hỏng. Nhân viên muốn 
 flowchart TD
     A["Đơn rỗng và dòng hỏng"] --> B["Chạy từng rule"]
     B --> C["Gom đủ các mã lỗi"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

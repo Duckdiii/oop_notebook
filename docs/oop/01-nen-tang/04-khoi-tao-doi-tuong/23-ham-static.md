@@ -18,6 +18,11 @@
 flowchart TD
     A["Chuỗi nhiều khoảng trắng"] --> B["Gom cụm và bỏ hai đầu"]
     B --> C["Chuỗi some words"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

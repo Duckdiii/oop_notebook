@@ -18,6 +18,11 @@ Danh sách nhân sự muốn xếp theo mã, bảng điểm lại muốn xếp t
 flowchart TD
     A["Cùng một danh sách"] --> B["Chọn thứ tự mặc định hoặc theo điểm"]
     B --> C["Hai thứ tự khác nhau"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

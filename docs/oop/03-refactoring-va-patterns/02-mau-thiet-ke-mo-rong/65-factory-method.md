@@ -17,25 +17,25 @@
 `importDocument` giữ quy trình chung và gọi `createReader()` trên subclass đang dùng. Reader mà factory method trả về được sử dụng thông qua `DocumentReader`.
 
 ```mermaid
-classDiagram
-    class Importer {
-        <<abstract>>
-        +importDocument(input) String
-        createReader() DocumentReader
-    }
-    class CsvImporter {
-        createReader() DocumentReader
-    }
-    class TextImporter {
-        createReader() DocumentReader
-    }
-    class DocumentReader {
-        <<interface>>
-        +firstField(input) String
-    }
-    Importer <|-- CsvImporter
-    Importer <|-- TextImporter
-    Importer ..> DocumentReader : dùng sản phẩm qua interface
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
+flowchart TD
+    A["Importer.importDocument chạy quy trình chung"]
+    A --> B["createReader do lớp con cài đặt"]
+    B --> C["CsvImporter chọn bộ đọc CSV<br/>TextImporter chọn bộ đọc văn bản"]
+    C --> D["Quy trình gọi firstField qua DocumentReader"]
+    D --> R["Cả hai ví dụ đọc được first"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    R ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học
@@ -52,7 +52,7 @@ Factory Method là một điểm tạo đối tượng trong quy trình mà lớ
 
 [Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Đọc từ quy trình ở `Importer` đến lời gọi `createReader()`, rồi nhìn hai nhánh override. Mỗi nhánh tạo bộ đọc phù hợp với định dạng. Luồng nhập sau đó dùng bộ đọc qua hợp đồng chung, và cả hai ví dụ đều đọc được mục đầu tiên.
+Đọc từ quy trình ở `Importer` đến lời gọi `createReader()`, rồi nhìn hai cách lớp con cài đặt phương thức này. Mỗi nhánh tạo bộ đọc phù hợp với định dạng. Luồng nhập sau đó dùng bộ đọc qua hợp đồng chung, và cả hai ví dụ đều đọc được mục đầu tiên.
 
 ### Khi áp dụng
 

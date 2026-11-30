@@ -17,21 +17,26 @@ Dịch vụ gửi thông báo bị timeout. Trường hợp này khác với vi�
 Kênh phụ chỉ được gọi ở nhánh `TIMEOUT` của ví dụ. Nếu kênh chính trả `BAD_ADDRESS`, caller nhận kết quả đó để sửa dữ liệu. Hệ thống thật còn cần xét trường hợp kênh chính đã gửi nhưng phản hồi đến muộn.
 
 ```mermaid
-sequenceDiagram
-    participant C as Bên gọi
-    participant S as Hàm send
-    participant P as Kênh chính
-    participant F as Kênh dự phòng
-    C->>S: send(address, primary, fallback)
-    S->>P: send(address)
-    P-->>S: Delivery
-    alt TIMEOUT
-        S->>F: send(address)
-        F-->>S: Kết quả của kênh phụ
-    else SENT hoặc BAD_ADDRESS
-        Note over S: Giữ kết quả của kênh chính
-    end
-    S-->>C: Kết quả gửi
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
+flowchart TD
+    C["send gọi kênh chính"]
+    C --> Q{"Kết quả là TIMEOUT?"}
+    Q -->|Có| F["Gọi kênh dự phòng"]
+    Q -->|Không| R["Giữ SENT hoặc BAD_ADDRESS"]
+    F --> X["Trả kết quả"]
+    R --> X
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    X ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học
@@ -48,7 +53,7 @@ Kênh chính có thể trả địa chỉ sai hoặc không phản hồi đúng 
 
 [Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Theo sơ đồ trình tự, gửi chính trước. Khi nhận TIMEOUT, gọi kênh phụ. Với BAD_ADDRESS, trả lỗi địa chỉ để caller sửa dữ liệu. Kịch bản của bài chạy cả hai và đếm đúng một lượt gọi kênh phụ.
+Theo sơ đồ, gửi qua kênh chính trước. Khi nhận TIMEOUT, gọi kênh phụ. Với BAD_ADDRESS, trả lỗi địa chỉ để caller sửa dữ liệu. Kịch bản của bài chạy cả hai và đếm đúng một lượt gọi kênh phụ.
 
 ### Khi áp dụng
 

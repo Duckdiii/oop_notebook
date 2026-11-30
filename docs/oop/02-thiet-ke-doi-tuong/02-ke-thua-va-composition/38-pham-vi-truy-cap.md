@@ -18,6 +18,11 @@ Tài khoản ưu đãi muốn biết có đủ số dư nhận thưởng mà v�
 flowchart TD
     A["RewardsAccount hỏi đủ tiền"] --> B["canCover kiểm số dư"]
     B --> C["Đọc được điều kiện, không tự sửa"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

@@ -17,6 +17,15 @@ Trình bố cục muốn đổi chiều ngang mà giữ chiều cao của hình.
 `BrokenSquare` là ví dụ vi phạm hợp đồng đặt chiều rộng độc lập của `Rectangle`. Trong thiết kế chung phù hợp, `Square` chỉ cùng thực hiện `Shape` và chia sẻ thao tác đọc `area()` với `Rectangle`.
 
 ```mermaid
+---
+config:
+  class:
+    padding: 6
+    dividerMargin: 5
+    hideEmptyMembersBox: true
+    nodeSpacing: 16
+    rankSpacing: 38
+---
 classDiagram
     class Shape {
         <<interface>>
@@ -27,13 +36,10 @@ classDiagram
         +area() int
     }
     class BrokenSquare
-    class Square {
-        +area() int
-    }
+    class Square
     Shape <|.. Rectangle
-    Rectangle <|-- BrokenSquare : ví dụ vi phạm
+    Rectangle <|-- BrokenSquare : đổi cả chiều cao
     Shape <|.. Square
-    note for BrokenSquare "setWidth đổi cả chiều cao"
 ```
 
 ## Mục tiêu học

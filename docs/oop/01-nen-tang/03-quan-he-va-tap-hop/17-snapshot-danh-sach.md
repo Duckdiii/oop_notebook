@@ -15,6 +15,14 @@ Bạn xuất một playlist cho thiết bị phát rồi thêm nhạc trên đi�
 ## Sơ đồ minh họa
 
 ```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
 flowchart TD
     L["Danh sách nguồn: Intro"]
     L -->|Chụp lúc tạo| P["Playlist: Intro"]

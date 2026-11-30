@@ -18,6 +18,11 @@ Giám thị đã nhận danh sách có An, nhưng điều phối viên đổi da
 flowchart TD
     A["Danh sách nguồn có An"] --> B["Tạo roster rồi đổi nguồn"]
     B --> C["Roster vẫn có An"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

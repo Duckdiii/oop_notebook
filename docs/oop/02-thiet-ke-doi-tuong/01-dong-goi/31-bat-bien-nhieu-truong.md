@@ -15,10 +15,24 @@ Phòng họp được đặt 9–10 giờ. Bạn muốn đặt tiếp 10–11 gi
 ## Sơ đồ minh họa
 
 ```mermaid
-flowchart LR
-    A["Ca A: 09:00 đến trước 10:00"] --> B["10:00 là điểm giáp nhau"]
-    B --> C["Ca B: 10:00 đến trước 11:00"]
-    B --> D["10:00 chỉ thuộc ca B"]
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
+flowchart TD
+    A["Ca A: từ 09:00 đến trước 10:00"]
+    A --> B["Ca B: từ 10:00 đến trước 11:00"]
+    B --> C["10:00 chỉ thuộc ca B"]
+    C --> D["Hai ca không trùng"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    D ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

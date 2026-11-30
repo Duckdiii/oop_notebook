@@ -17,6 +17,15 @@ Một đơn có thể đi vào từ lời gọi Java trực tiếp hoặc từ b
 Mũi tên đi từ nơi dùng đến hợp đồng. `RequestAdapter` gọi cổng vào `PlaceOrder`. Use case triển khai cổng này và dùng cổng ra `Orders`. Cài đặt ra trong ví dụ là tham chiếu phương thức `storage::put`.
 
 ```mermaid
+---
+config:
+  class:
+    padding: 6
+    dividerMargin: 5
+    hideEmptyMembersBox: true
+    nodeSpacing: 16
+    rankSpacing: 38
+---
 classDiagram
     class RequestAdapter {
         post(id, quantity)
@@ -25,9 +34,7 @@ classDiagram
         <<interface>>
         +place(id, quantity)
     }
-    class PlaceOrderUseCase {
-        +place(id, quantity)
-    }
+    class PlaceOrderUseCase
     class Orders {
         <<interface>>
         +save(id, quantity)
@@ -37,7 +44,6 @@ classDiagram
     PlaceOrder <|.. PlaceOrderUseCase
     PlaceOrderUseCase --> Orders : cổng ra
     Orders <|.. MemoryAdapter
-    note for MemoryAdapter "Trong Java: storage::put"
 ```
 
 ## Mục tiêu học

@@ -17,19 +17,27 @@ Hai kiểu tệp cần đọc khác nhau, nhưng hệ thống luôn phải kiể
 `Importer` quyết định thứ tự đọc, kiểm tra và lưu. Lớp con chỉ cài `read(input)`. Đường dữ liệu rỗng kết thúc trước khi thêm vào danh sách.
 
 ```mermaid
-sequenceDiagram
-    participant C as Bên gọi
-    participant I as Importer
-    participant H as Hook read của lớp con
-    C->>I: importRow(input)
-    I->>H: read(input)
-    H-->>I: row
-    alt row rỗng hoặc chỉ có khoảng trắng
-        I-->>C: IllegalArgumentException
-    else row hợp lệ
-        I->>I: Thêm row vào rows
-        I-->>C: Hoàn tất import
-    end
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 32
+    wrappingWidth: 90
+    padding: 7
+---
+flowchart TD
+    C["Bên gọi: importRow(input)"]
+    C --> I["Importer gọi read(input) của lớp con"]
+    I --> H["Lớp con đọc theo định dạng rồi trả row"]
+    H --> V{"row có nội dung?"}
+    V -->|Không| E["Báo lỗi dữ liệu"]
+    V -->|Có| S["Importer thêm row vào rows"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    E ~~~ MobileSpace
+    S ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học
@@ -46,7 +54,7 @@ Hai bộ nhập file khác cách đọc, nhưng đều cần đọc rồi kiểm
 
 [Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Đọc sơ đồ trình tự từ trên xuống. Importer nhận `importRow`, gọi `read` của lớp con rồi kiểm dữ liệu. Nhánh dòng rỗng quay về lỗi trước bước thêm vào danh sách. Nhánh hợp lệ lưu dòng.
+Đọc sơ đồ từ trên xuống. Importer nhận `importRow`, gọi `read` của lớp con rồi kiểm dữ liệu. Nhánh dòng rỗng quay về lỗi trước bước thêm vào danh sách. Nhánh hợp lệ lưu dòng.
 
 ### Khi áp dụng
 
