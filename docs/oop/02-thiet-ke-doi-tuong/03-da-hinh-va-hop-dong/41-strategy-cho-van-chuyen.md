@@ -18,12 +18,11 @@ Cả hai lựa chọn đều đi qua `quote`. Khi khối lượng hợp lệ, h�
 
 ```mermaid
 flowchart TD
-    C["Bên gọi truyền khối lượng và policy"] --> Q["quote"]
-    Q --> V{"Khối lượng dương?"}
-    V -->|Không| E["Từ chối đầu vào"]
+    W["quote nhận khối lượng 1.000 và một chính sách"] --> V{"Khối lượng dương?"}
+    V -->|Không| E["Báo lỗi đầu vào"]
     V -->|Có| P["Gọi policy.fee"]
-    P -->|Policy giao thường| S["Tính phí thường"]
-    P -->|Policy giao nhanh| F["Tính phí nhanh"]
+    P -->|Giao thường| S["Phí 12.000"]
+    P -->|Giao nhanh| F["Phí 25.000"]
 ```
 
 ## Mục tiêu học

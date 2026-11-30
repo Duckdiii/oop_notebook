@@ -17,14 +17,14 @@ Bạn muốn dựng lại số lượng mà không đọc một con số cuối 
 Cùng chuỗi sự kiện phục vụ hai mục tiêu. `replay` áp dụng theo `sequence` để dựng snapshot. Projection có quy tắc riêng là bỏ qua event ID đã thấy khi nhận giao lặp.
 
 ```mermaid
-flowchart LR
-    E["Dòng sự kiện đã lưu"] --> R["replay kiểm sequence liền kề"]
-    R -->|Đúng thứ tự| S["Snapshot version và quantity"]
+flowchart TD
+    E["Hai sự kiện theo thứ tự: cộng 2 rồi cộng 3"]
+    E --> R["replay kiểm số thứ tự liền kề"]
+    R -->|Hợp lệ| S["Snapshot phiên bản 2, số lượng 5"]
     R -->|Sai thứ tự| F["Từ chối dựng snapshot"]
-    E --> P["Projection.accept"]
-    P --> Q{"Đã thấy event ID?"}
-    Q -->|Có| N["Bỏ lượt lặp"]
-    Q -->|Không| U["Cộng delta và nhớ ID"]
+    E --> P["Projection kiểm mã sự kiện"]
+    P -->|Chưa thấy mã| U["Cộng lượng thay đổi rồi nhớ mã"]
+    P -->|Gặp lại mã| N["Bỏ qua, tổng vẫn 5"]
 ```
 
 ## Mục tiêu học

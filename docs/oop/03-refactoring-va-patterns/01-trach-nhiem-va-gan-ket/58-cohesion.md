@@ -16,8 +16,13 @@ Một lớp vừa tính tiền vừa gửi thông báo. Nhìn trường mà mỗ
 
 ```mermaid
 flowchart TD
-    A["Phương thức dùng các trường"] --> B["Nối nơi dùng chung dữ liệu"]
-    B --> C["Nhìn thấy hai nhóm"]
+    subgraph P["Nhóm tính tiền"]
+        A["subtotal, tax"] ---|chung tax| B["tax, region"]
+        B ---|chung region| C["region"]
+    end
+    subgraph N["Nhóm thông báo"]
+        D["recipient"] ---|chung recipient| E["recipient, channel"]
+    end
 ```
 
 ## Mục tiêu học

@@ -17,34 +17,13 @@ Một đơn có hai dòng, tổng 300, và được áp dụng giảm 10%.
 Checkout điều phối việc tạo đơn nháp, thêm dòng, gọi policy lúc xác nhận và lưu kết quả. Khi xác nhận ném lỗi, luồng dừng trước `Repository.save()`. Sơ đồ tập trung vào bước xác nhận với các dòng đã thêm hợp lệ.
 
 ```mermaid
-sequenceDiagram
-    participant C as Bên gọi
-    participant A as Checkout
-    participant O as Order
-    participant P as Chính sách giá
-    participant R as Repository
-    C->>A: place(id, lines)
-    A->>O: Tạo Order nháp với thời điểm từ Clock
-    loop Thêm từng dòng hợp lệ
-        A->>O: addLine(amount)
-        O-->>A: Snapshot nháp mới
-    end
-    A->>O: confirm(pricePolicy)
-    alt Đơn rỗng
-        O-->>A: Ngoại lệ trước khi gọi policy
-        A-->>C: Yêu cầu thất bại, chưa lưu
-    else Đơn có dòng hàng
-        O->>P: applyAsLong(total)
-        P-->>O: Giá phải trả
-        alt Giá hợp lệ
-            O-->>A: Order đã xác nhận
-            A->>R: save(order)
-            A-->>C: Order đã xác nhận
-        else Giá ngoài khoảng
-            O-->>A: Ngoại lệ
-            A-->>C: Yêu cầu thất bại, chưa lưu
-        end
-    end
+flowchart TD
+    A["Checkout tạo đơn nháp từ Clock"] --> L["Thêm các dòng hàng"]
+    L --> Q{"Có dòng hàng?"}
+    Q -->|Không| X["Báo lỗi, không lưu"]
+    Q -->|Có| P["Policy tính giá từ tổng dòng"]
+    P -->|Giá ngoài khoảng| X
+    P -->|Tổng 300, giá sau giảm 270| S["Xác nhận và lưu đơn"]
 ```
 
 ## Mục tiêu học
@@ -61,7 +40,7 @@ Một lượt đặt đơn cần giá, kiểm hợp lệ và lưu. **Đơn hàng
 
 [Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Trong hình trình tự, checkout tạo đơn nháp, thêm từng dòng rồi yêu cầu Order xác nhận. Nếu đơn rỗng thì dừng trước policy. Nếu có dòng, policy tính trên tổng 300 và cho 270. Chỉ khi kết quả hợp lệ mới gọi save.
+Theo luồng trong sơ đồ, checkout tạo đơn nháp, thêm từng dòng rồi yêu cầu Order xác nhận. Nếu đơn rỗng thì dừng trước policy. Nếu có dòng, policy tính trên tổng 300 và cho 270. Chỉ khi kết quả hợp lệ mới gọi save.
 
 ### Khi áp dụng
 

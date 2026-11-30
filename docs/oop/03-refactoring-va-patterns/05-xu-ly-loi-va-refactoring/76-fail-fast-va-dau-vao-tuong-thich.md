@@ -16,8 +16,9 @@ API gửi thêm một trường mà màn hình cũ không biết. Màn hình v�
 
 ```mermaid
 flowchart TD
-    A["ID A và trường extra"] --> B["Bỏ extra, kiểm ID"]
-    B --> C["Nhận A hoặc báo ID sai"]
+    A["Dữ liệu có thể có trường extra"] --> B["Bỏ qua extra, kiểm ID"]
+    B -->|Chuỗi A hợp lệ| C["Tạo Customer A"]
+    B -->|Thiếu ID hoặc ID là số| E["Từ chối ngay tại bộ đọc"]
 ```
 
 ## Mục tiêu học

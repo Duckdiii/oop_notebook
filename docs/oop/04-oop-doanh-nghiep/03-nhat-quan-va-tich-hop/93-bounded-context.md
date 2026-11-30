@@ -17,14 +17,16 @@ Bên đặt hàng biết giá bán. Kho chỉ cần biết sản phẩm nào và
 Mỗi ngữ cảnh giữ mô hình phục vụ quy tắc của mình. Bên đặt hàng gửi `ReservationRequested` gồm mã đơn, SKU và số lượng. Kho kiểm tồn mà không cần biết đơn giá hoặc cấu trúc dòng hàng.
 
 ```mermaid
-flowchart LR
+flowchart TD
     subgraph Sales["Đặt hàng"]
-        L["Ordering.Line chứa SKU, số lượng, giá"] --> A["Ordering.reserve"]
+        L["Dòng hàng: SKU A, số lượng, giá"] --> A["Ordering.reserve"]
     end
+    A --> M["ReservationRequested: mã đơn, SKU A, số lượng"]
     subgraph Stock["Tồn kho"]
-        B["Inventory.reserve"] --> W["Tồn khả dụng theo SKU"]
+        B["Inventory.reserve: còn 4 món"]
+        B -->|Yêu cầu 5| X["Từ chối, còn 4"]
+        B -->|Yêu cầu 4| Y["Chấp nhận, còn 0"]
     end
-    A --> M["ReservationRequested chứa mã đơn, SKU, số lượng"]
     M --> B
 ```
 

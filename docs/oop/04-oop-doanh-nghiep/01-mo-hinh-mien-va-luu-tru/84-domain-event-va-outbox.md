@@ -17,25 +17,16 @@
 Đây là sơ đồ triển khai Transactional Outbox. Ví dụ Java mô phỏng bước ghi nguyên tử bằng một `Snapshot` và kiểm consumer với hai lần nhận cùng event. Worker, broker và kho lưu trong sơ đồ là các thành phần của phương án triển khai.
 
 ```mermaid
-sequenceDiagram
-    participant U as Lệnh xác nhận
-    participant D as Kho đơn và outbox
-    participant W as Worker
-    participant B as Broker
-    participant C as Consumer
-    U->>D: Ghi đơn và outbox cùng giao dịch
-    alt Ghi lỗi
-        D-->>U: Rollback cả hai
-    else Commit thành công
-        D-->>U: Đơn và bản ghi chờ phát đã lưu
-        W->>D: Đọc bản ghi chưa gửi
-        D-->>W: Event với mã ổn định
-        W->>B: Phát sự kiện
-        B-->>W: Xác nhận đã nhận
-        W->>D: Đánh dấu đã gửi
-        B->>C: Giao sự kiện, có thể lặp
-        C->>C: Kiểm mã sự kiện và xử lý một lần
-    end
+flowchart TD
+    A["Xác nhận đơn và tạo OrderConfirmed"]
+    A --> T{"Ghi chung đơn và outbox"}
+    T -->|Ghi lỗi| X["Rollback cả hai"]
+    T -->|Commit thành công| Q["Outbox có sự kiện chờ gửi"]
+    Q --> W["Worker gửi qua broker"]
+    W -->|Broker xác nhận| M["Worker đánh dấu đã gửi"]
+    W -->|Broker có thể giao lại| C["Consumer kiểm mã sự kiện"]
+    C -->|Mã mới| P["Xử lý thông báo"]
+    C -->|Mã đã xử lý| D["Bỏ qua lượt trùng"]
 ```
 
 ## Mục tiêu học

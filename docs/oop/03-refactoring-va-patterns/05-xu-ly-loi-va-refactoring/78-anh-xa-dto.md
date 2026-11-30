@@ -17,16 +17,16 @@
 Hai phiên bản DTO đi qua parser khác nhau rồi cùng tạo `Reservation` chứa `LocalDate`. Lỗi phiên bản hoặc lỗi parse dừng ở biên.
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["PartnerDto"] --> V{"Phiên bản?"}
-    V -->|v1| P1["Parser dd/MM/uuuu nghiêm ngặt"]
-    V -->|v2| P2["Parser ISO"]
-    V -->|Khác| E["Báo lỗi tại adapter"]
-    P1 --> D["LocalDate"]
-    P2 --> D
-    P1 -->|Ngày không hợp lệ| E
-    P2 -->|Ngày không hợp lệ| E
-    D --> R["Reservation"]
+    V -->|v1| P1["Đọc dd/MM/uuuu"]
+    V -->|v2| P2["Đọc ISO"]
+    V -->|Chưa hỗ trợ| E["Báo lỗi ở adapter"]
+    P1 -->|Hợp lệ| D["Cùng kiểu LocalDate"]
+    P2 -->|Hợp lệ| D
+    P1 -->|Ví dụ 30/02| E
+    P2 -->|Ngày sai| E
+    D --> R["Tạo Reservation"]
 ```
 
 ## Mục tiêu học

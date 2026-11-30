@@ -16,8 +16,10 @@ Mở báo cáo doanh thu hai lần không được vô tình ghi thêm hai giao 
 
 ```mermaid
 flowchart TD
-    A["Ghi một khoản 40"] --> B["Đọc tổng hai lần"]
-    B --> C["Doanh thu 40, một giao dịch"]
+    W["recordSale(40): ghi một giao dịch"] --> S["Trạng thái: tổng 40, số giao dịch 1"]
+    S -->|total lần 1| R1["Đọc được 40"]
+    S -->|total lần 2| R2["Đọc được 40"]
+    S -->|salesCount| N["Vẫn là 1 giao dịch"]
 ```
 
 ## Mục tiêu học

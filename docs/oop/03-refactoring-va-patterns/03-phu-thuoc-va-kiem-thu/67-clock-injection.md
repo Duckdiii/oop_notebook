@@ -16,9 +16,12 @@ Bạn cần kiểm vé hết hạn và đo mất bao lâu để xử lý. Đó l
 
 ```mermaid
 flowchart TD
-    A["Cần dùng thời gian để làm gì?"]
-    A -->|Kiểm lúc hết hạn| B["Clock: mốc trước hoặc đúng hạn"]
-    A -->|Đo đã qua bao lâu| C["Nguồn đơn điệu: lấy hiệu hai lần đọc"]
+    A["Cần biết gì về thời gian?"]
+    A -->|Vé đã hết hạn chưa?| B["Clock cho thời điểm hiện tại"]
+    B -->|Trước hạn| L["Còn hiệu lực"]
+    B -->|Đúng hạn| X["Hết hiệu lực"]
+    A -->|Đã trôi qua bao lâu?| C["Đọc nguồn tick hai lần"]
+    C --> D["Tick sau trừ tick trước = 25"]
 ```
 
 ## Mục tiêu học

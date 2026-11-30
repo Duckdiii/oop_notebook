@@ -16,8 +16,11 @@
 
 ```mermaid
 flowchart TD
-    A["Hai kiểu đơn LOCAL"] --> B["Hỏi cùng deliveryZone"]
-    B --> C["Cùng phí 10"]
+    F["Bộ tính phí"]
+    F -.->|Cách dễ phụ thuộc| A["Đi vòng qua cấu trúc Address"]
+    F -->|Hợp đồng chung| Z["Hỏi deliveryZone()"]
+    Z -->|LOCAL từ địa chỉ hoặc từ vùng lưu sẵn| L["Phí 10"]
+    Z -->|REMOTE| R["Phí 25"]
 ```
 
 ## Mục tiêu học

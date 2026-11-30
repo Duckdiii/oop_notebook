@@ -16,8 +16,10 @@ Dịch vụ đặt chỗ cần cấp mã vé, nhưng cách phát mã có thể �
 
 ```mermaid
 flowchart TD
-    A["Yêu cầu đặt ghế"] --> B["Kiểm ghế rồi nhờ cấp mã"]
-    B --> C["Lệnh sai không lấy mã"]
+    A["Booking nhận yêu cầu"] --> B{"Số ghế dương?"}
+    B -->|0 ghế| C["Từ chối trước khi cấp mã"]
+    B -->|2 ghế hoặc 1 ghế| D["TicketIds cấp mã tiếp theo"]
+    D --> E["Hai lượt hợp lệ nhận T-1 rồi T-2"]
 ```
 
 ## Mục tiêu học

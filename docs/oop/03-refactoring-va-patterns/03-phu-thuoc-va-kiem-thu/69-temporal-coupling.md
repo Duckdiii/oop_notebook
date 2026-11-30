@@ -16,8 +16,13 @@ Bộ tạo mã hóa đơn cần tiền tố. Nếu bắt người gọi nhớ g�
 
 ```mermaid
 flowchart TD
-    A["Nhập tiền tố INV-"] --> B["Kiểm ngay lúc tạo"]
-    B --> C["Gọi format được ngay"]
+    A["Cần tạo chuỗi INV-123"]
+    A -->|Khởi tạo riêng| I["Phải nhớ gọi init với INV-"]
+    I --> F["Sau đó mới gọi format với 123"]
+    A -->|Truyền vào constructor| C["Kiểm tiền tố INV- khi tạo"]
+    C --> G["Gọi format với 123 ngay"]
+    F --> R["INV-123"]
+    G --> R
 ```
 
 ## Mục tiêu học

@@ -16,8 +16,11 @@ Số dư là 100 và mỗi lần rút tốn thêm 5 phí. Rút 98 có được k
 
 ```mermaid
 flowchart TD
-    A["Số dư 100, phí 5"] --> B["Cộng số tiền rút với phí"]
-    B --> C["Rút 95 vừa đủ"]
+    A["Số dư 100, phí 5"]
+    A -->|Rút 98| B["Cần trừ 103"]
+    B --> X["Từ chối, số dư vẫn 100"]
+    A -->|Rút 95| C["Cần trừ đúng 100"]
+    C --> Y["Thành công, số dư còn 0"]
 ```
 
 ## Mục tiêu học

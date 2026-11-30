@@ -17,12 +17,12 @@ Một lượt checkout thử nghiệm cần giao hàng, nhưng không cần ghi 
 `Logger.NONE` dùng cùng interface với logger thực và bỏ qua thao tác ghi. Kiểm tra phương thức giao hàng nằm ở constructor của `Checkout` và vẫn áp dụng với logger trung tính.
 
 ```mermaid
-flowchart LR
+flowchart TD
     C["Tạo Checkout"] --> V{"Có phương thức giao?"}
-    V -->|Không| E["Từ chối cấu hình"]
+    V -->|Không| E["Báo lỗi cấu hình"]
     V -->|Có| F["finish gọi logger.info"]
     F -->|Logger.NONE| N["Bỏ qua ghi log"]
-    F -->|Logger có cài đặt ghi| L["Ghi thông tin"]
+    F -->|Logger thật| L["Ghi thông tin"]
     N --> R["Trả phương thức giao"]
     L --> R
 ```

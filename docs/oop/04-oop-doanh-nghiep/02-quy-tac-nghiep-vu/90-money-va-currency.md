@@ -19,6 +19,8 @@ flowchart TD
     A["55 cent USD"]
     A -->|Cộng 5 cent USD| B["60 cent USD"]
     A -->|Cộng 5 VND| C["Từ chối vì khác tiền tệ"]
+    A -->|Tính 10 phần trăm| D["5,5 cent"]
+    D -->|Làm tròn theo HALF_UP| E["6 cent USD"]
 ```
 
 ## Mục tiêu học

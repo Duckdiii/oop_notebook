@@ -16,8 +16,9 @@ Bạn có thể bật lời nhắc gia hạn, nhưng nhắc sau ngày kết thú
 
 ```mermaid
 flowchart TD
-    A["Ngày nhắc và ngày kết thúc"] --> B["Build kiểm cả hai ngày"]
-    B --> C["Chặn nhắc sau hạn"]
+    B["Builder nhận ngày kết thúc và ngày nhắc tùy chọn"] --> C["build tạo Plan và kiểm hai ngày"]
+    C -->|Không nhắc hoặc nhắc đúng hạn| O["Tạo Plan thành công"]
+    C -->|Nhắc sau hạn| E["Từ chối tạo Plan"]
 ```
 
 ## Mục tiêu học

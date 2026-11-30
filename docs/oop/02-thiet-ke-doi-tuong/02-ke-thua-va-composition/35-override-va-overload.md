@@ -16,10 +16,13 @@ Cùng chữ x nhưng Java có thể chọn khác tùy kiểu biến bạn khai b
 
 ```mermaid
 flowchart TD
-    A["Biến kiểu Formatter, đối số là chuỗi x"]
-    A --> B["Biên dịch: chọn chữ ký describe Object"]
-    B --> C["Lúc chạy: DetailedFormatter ghi đè chữ ký đó"]
-    C --> D["Nhận object:x"]
+    X["Cùng truyền chuỗi x"] --> F["Biến kiểu Formatter"]
+    X --> D["Biến kiểu DetailedFormatter"]
+    F --> B["Biên dịch chọn describe(Object)"]
+    B --> C["Lúc chạy dùng bản ghi đè của lớp con"]
+    C --> O["object:x"]
+    D --> S["Biên dịch chọn describe(String)"]
+    S --> T["string:x"]
 ```
 
 ## Mục tiêu học
@@ -36,7 +39,7 @@ Dự đoán overload được chọn từ kiểu tĩnh và override được g�
 
 [Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Đi theo bốn ô. Biến kiểu Formatter chỉ thấy `describe(Object)` nên compiler chọn chữ ký đó dù đối số là String. Khi chạy, đối tượng DetailedFormatter có bản ghi đè chữ ký Object, nên trả `object:x`.
+Ở nhánh `Formatter`, trình biên dịch chỉ thấy `describe(Object)`. Khi chạy, Java dùng bản ghi đè chữ ký đó của `DetailedFormatter` và trả `object:x`. Ở nhánh `DetailedFormatter`, trình biên dịch thấy cả hai chữ ký và chọn `describe(String)` cho chuỗi `x`, nên kết quả là `string:x`.
 
 ### Khi áp dụng
 

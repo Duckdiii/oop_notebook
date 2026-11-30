@@ -16,8 +16,12 @@ Test nghiệp vụ muốn lưu nhanh trong bộ nhớ, còn chương trình th�
 
 ```mermaid
 flowchart TD
-    A["Cùng kịch bản kho lưu"] --> B["Chạy trên bộ nhớ và tệp"]
-    B --> C["Hai bản giữ cùng hợp đồng"]
+    T["Cùng ca kiểm tra hợp đồng"]
+    T --> M["Kho bộ nhớ"]
+    T --> F["Kho tệp"]
+    M --> R["Cả hai đọc lại được second"]
+    F --> R
+    F --> O["Mở lại kho tệp vẫn đọc được second"]
 ```
 
 ## Mục tiêu học

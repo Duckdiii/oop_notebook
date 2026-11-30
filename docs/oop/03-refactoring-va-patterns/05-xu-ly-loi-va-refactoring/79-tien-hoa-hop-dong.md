@@ -16,8 +16,11 @@ Client cũ chỉ gửi mã đơn. Client mới có thể chọn nhãn trên phi�
 
 ```mermaid
 flowchart TD
-    A["Client cũ thiếu label"] --> B["Áp dụng mặc định Order"]
-    B --> C["Kết quả cũ Order A"]
+    A["Cùng gửi mã A"] --> Q{"Có gửi label?"}
+    Q -->|Không| D["Dùng mặc định Order"]
+    Q -->|Có, gửi Invoice| I["Dùng nhãn Invoice"]
+    D --> O["Order A"]
+    I --> N["Invoice A"]
 ```
 
 ## Mục tiêu học

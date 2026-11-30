@@ -16,8 +16,9 @@ Kho muốn thử địa chỉ B để tính cước, nhưng vẫn cần giữ ng
 
 ```mermaid
 flowchart TD
-    A["Shipment tại A"] --> B["Gọi withAddress với B"]
-    B --> C["Hai bản A và B"]
+    A["Shipment gốc: địa chỉ A, hàng book"]
+    A -->|Đọc lại bản gốc| B["Địa chỉ A, hàng book"]
+    A -->|withAddress với B| C["Bản mới: địa chỉ B, hàng book"]
 ```
 
 ## Mục tiêu học

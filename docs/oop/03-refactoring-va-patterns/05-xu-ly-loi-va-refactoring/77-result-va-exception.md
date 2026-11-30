@@ -16,8 +16,10 @@ Màn hình bán vé cần phân biệt hết chỗ với mất kết nối kho.
 
 ```mermaid
 flowchart TD
-    A["Kho báo 0 hoặc ném lỗi"] --> B["Tách hai loại kết quả"]
-    B --> C["SOLD_OUT hoặc lỗi kỹ thuật"]
+    A["Kiểm số ghế qua kho"]
+    A -->|Còn 1 chỗ| B["ACCEPTED: có chỗ"]
+    A -->|Còn 0 chỗ| C["SOLD_OUT: hết chỗ"]
+    A -->|Kho ném lỗi| D["Lỗi kỹ thuật: chưa biết số ghế"]
 ```
 
 ## Mục tiêu học
@@ -28,13 +30,13 @@ Biểu diễn hết chỗ bằng giá trị kết quả và giữ lỗi hạ t�
 
 ### Hiểu thuật ngữ qua ví dụ
 
-Result là giá trị mô tả kết quả nghiệp vụ mà người gọi có thể dự đoán. Khách đặt vé khi còn 0 ghế nhận kết quả hết chỗ. Kho dữ liệu không truy cập được là sự cố kỹ thuật và cần đường xử lý lỗi riêng.
+Result là giá trị mô tả kết quả nghiệp vụ mà người gọi có thể dự đoán. Kiểm tra vé khi còn 0 ghế trả kết quả hết chỗ. Kho dữ liệu không truy cập được là sự cố kỹ thuật và cần đường xử lý lỗi riêng.
 
 ### Đọc sơ đồ
 
 [Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Sơ đồ đặt hai tình huống cạnh nhau: kho báo 0 thì nhận kết quả hết chỗ, còn kho ném lỗi thì xử lý như sự cố kỹ thuật. Chương trình chưa biết số ghế trong tình huống thứ hai. Mã Java còn thử trường hợp còn một ghế và đặt thành công.
+Sơ đồ tách ba kết quả. Kho báo còn 1 chỗ thì nhận `ACCEPTED`. Kho báo 0 thì nhận `SOLD_OUT`. Nếu kho ném lỗi, chương trình chưa biết số ghế và đi theo đường lỗi kỹ thuật.
 
 ### Khi áp dụng
 

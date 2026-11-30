@@ -30,7 +30,7 @@ classDiagram
         ACCEPTED
         DECLINED
     }
-    Checkout --> "1" PaymentGateway : cổng được tiêm
+    Checkout --> "1" PaymentGateway : truyền qua constructor
     PaymentGateway ..> Payment : trả kết quả
 ```
 
