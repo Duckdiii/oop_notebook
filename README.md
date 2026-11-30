@@ -10,7 +10,7 @@ Lộ trình lập trình hướng đối tượng bằng tiếng Việt với 10
 | [OOP trong doanh nghiệp](docs/oop/04-oop-doanh-nghiep/README.md) | 81–100 | Mô hình hóa miền, nhận biết ranh giới nhất quán và xử lý yêu cầu lặp. |
 | [Dự án đặt hàng](docs/oop/05-du-an-dat-hang/README.md) | Tổng hợp | Chạy ví dụ Java và mở rộng từ kho bộ nhớ sang adapter có lưu trữ. |
 
-Mỗi bài có mục tiêu học, lý thuyết kèm đối chiếu thiết kế và câu hỏi tự kiểm, tình huống thực tế, lỗi thường gặp và bài thực hành có lời giải Java từng bước. Xem [thư mục tài liệu và giấy phép](docs/materials/README.md) để đọc thêm.
+Hãy đọc ví dụ từng bước và sơ đồ trước, rồi xem lý thuyết để hiểu vì sao cách làm đó đúng. Mỗi bài có câu hỏi tự kiểm và lời giải Java cho bài thực hành. Xem [thư mục tài liệu và giấy phép](docs/materials/README.md) để đọc thêm.
 
 ## Chạy ví dụ Java
 

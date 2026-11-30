@@ -2,27 +2,56 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Lớp định nghĩa dữ liệu và hành vi. Hai đối tượng hình chữ nhật giữ kích thước riêng và dùng chung cách tính diện tích.
+Hãy tưởng tượng bạn cần tính diện tích hai tấm kính, một tấm 2 × 3 và một tấm 3 × 4.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Ghi một lần rằng mỗi hình cần có chiều rộng, chiều cao và cách tính diện tích. Trong Java, phần mô tả chung đó có tên Rectangle.
+2. **Xử lý.** Tạo hình a với hai cạnh 2 và 3. Tạo hình b với hai cạnh 3 và 4. Hai hình giữ số đo riêng.
+3. **Kết quả.** Gọi a.area() được 6. Gọi b.area() được 12. Cách tính giống nhau, dữ liệu đem tính khác nhau.
+
+**Hiểu theo cách này.** Lớp là phần mô tả chung. Đối tượng là một hình cụ thể làm theo phần mô tả đó. Kiểu Rectangle cho Java biết đây là một hình chữ nhật và ta có thể gọi area() trên nó.
+
+```java
+Rectangle a = new Rectangle(2, 3);
+Rectangle b = new Rectangle(3, 4);
+
+System.out.println(a.area()); // 6
+System.out.println(b.area()); // 12
+```
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    R["Lớp Rectangle: có hai cạnh và cách tính diện tích"]
+    R -->|new Rectangle 2, 3| A["Đối tượng a: cạnh 2 và 3"]
+    R -->|new Rectangle 3, 4| B["Đối tượng b: cạnh 3 và 4"]
+    A -->|a.area| C["2 × 3 = 6"]
+    B -->|b.area| D["3 × 4 = 12"]
+```
 
 ## Mục tiêu học
 
-Tạo hai instance từ cùng một lớp, gọi area() và giải thích vì sao mỗi instance cho kết quả riêng.
+Tạo hai hình chữ nhật từ cùng một lớp, tính diện tích từng hình và giải thích vì sao kết quả khác nhau.
 
 ## Lý thuyết
 
-Lớp là khai báo một kiểu. Nó mô tả thành phần dữ liệu (field) và các thao tác (method) có thể gọi trên đối tượng của kiểu đó. Mỗi đối tượng có trạng thái riêng, trong khi các instance dùng chung phần định nghĩa method.
+Hãy đọc dòng tạo hình a theo hai nửa. Bên phải, `new Rectangle(2, 3)` tạo một hình chữ nhật cụ thể. Bên trái, `Rectangle a` khai báo biến `a` để giữ tham chiếu tới một hình chữ nhật. Tên `Rectangle` ở đầu dòng là **kiểu của biến**. Nó cho Java biết giá trị nào được phép gán vào biến và ta có thể gọi những thao tác nào, chẳng hạn `area()`.
 
-Biến kiểu tham chiếu giữ một tham chiếu đến đối tượng. Gán `Rectangle b = a` cho hai biến trỏ cùng một đối tượng, còn hai biểu thức `new Rectangle(...)` tạo hai đối tượng độc lập. Field đánh dấu `static` thuộc về lớp nên dùng chung giữa các instance.
+Khi viết định nghĩa lớp `Rectangle`, ta viết một lần dữ liệu mà mỗi hình cần giữ và cách tính diện tích. Vì thế mới nói “khai báo lớp đồng thời định nghĩa một kiểu”. Trong hình a, chiều rộng và chiều cao là **trường dữ liệu** (*field*). `area()` là **phương thức** (*method*), tức phần việc mà một hình có thể thực hiện khi được gọi.
 
-Khi gọi `a.area()`, phép tính lấy hai cạnh từ đối tượng `a`. Trong bài này `Rectangle` là record, một dạng lớp phù hợp để biểu diễn hai kích thước cố định. Giá trị như kích thước nên được lưu trên instance. Một hằng số dùng chung mới phù hợp với `static`.
+Thử thêm `Rectangle same = a`. Bây giờ `same` và `a` là hai tên cùng chỉ một hình. Dòng này không tạo hình thứ ba. Nếu muốn có hình khác mang cùng số đo, hãy gọi `new Rectangle(2, 3)` lần nữa.
+
+Chiều rộng là dữ liệu của từng hình, vì hình a và b có thể rộng khác nhau. Trường có từ khóa `static` thuộc về cả lớp và được dùng chung. Nếu đặt chiều rộng là `static`, hai hình sẽ không còn giữ được hai chiều rộng riêng.
 
 ### Cơ chế và hợp đồng
 
-Trong Java, trường của instance được truy cập qua đối tượng nhận lời gọi. Nếu triển khai `Rectangle` bằng class thường, constructor có thể gán hai trường `private final` và `area()` đọc chúng. Record trong ví dụ công bố thêm accessor theo tên thành phần và tự sinh phép so giá trị. Hai cách đều giữ chung công thức mà mỗi hình vẫn có dữ liệu riêng. Với kiểu `int`, `Math.multiplyExact` còn định nghĩa rõ cách xử lý diện tích vượt miền biểu diễn.
+Mã đầy đủ viết `Rectangle` bằng `record`, một cách viết lớp ngắn gọn khi cần giữ các giá trị cố định. Java tự tạo các phương thức đọc như `width()` và `height()`. Phương thức `area()` đọc hai cạnh của hình đang gọi. Nó dùng `Math.multiplyExact` để báo lỗi nếu diện tích quá lớn để lưu bằng kiểu số nguyên `int`.
 
 ### Đối chiếu thiết kế
 
-Phân biệt `a = b` với tạo một hình mới có chiều rộng và cao bằng b. Phép gán không sao chép đối tượng. Một kiểu bất biến cho hai biến chia sẻ an toàn. Nếu chiều rộng thay đổi được thì chọn trách nhiệm sửa qua API và kiểm alias. Trong công cụ đo, cũng cần thống nhất đơn vị vì `2 × 3` có thể là 6 m² hoặc 6 cm².
+Hai biến có thể cùng chỉ một hình mà không ảnh hưởng nhau trong ví dụ này, vì số đo của hình không đổi sau khi tạo. Nếu thiết kế cho phép sửa chiều rộng qua một biến, biến còn lại cũng sẽ thấy thay đổi trên chính hình đó. Khi dùng vào công cụ đo, nhớ ghi rõ đơn vị vì `2 × 3` có thể là 6 m² hoặc 6 cm².
 
 ### Tự kiểm lý thuyết
 
