@@ -17,24 +17,16 @@ Một bản vẽ có cả hình tròn và hình chữ nhật cần tính tổng 
 Bên gọi giữ danh sách `Shape` và gọi `area()`. Mũi tên tam giác nét đứt chỉ việc hình tròn và hình chữ nhật triển khai cùng hợp đồng.
 
 ```mermaid
----
-config:
-  class:
-    padding: 6
-    dividerMargin: 5
-    hideEmptyMembersBox: true
-    nodeSpacing: 16
-    rankSpacing: 38
----
-classDiagram
-    class Shape {
-        <<interface>>
-        +area() double
-    }
-    class Circle
-    class Rectangle
-    Shape <|.. Circle
-    Shape <|.. Rectangle
+flowchart TD
+    S["Shape đặt hợp đồng area()"]
+    S -->|Circle triển khai| C["Circle tính πr²"]
+    S -->|Rectangle triển khai| R["Rectangle nhân hai cạnh"]
+    C ~~~ R
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    R ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học
@@ -51,7 +43,7 @@ Bảng dự toán chứa hình tròn và hình chữ nhật. Cả hai đều có
 
 [Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Sơ đồ có Shape ở trên, hai nét đứt từ Circle và Rectangle trỏ về Shape. Điều đó nghĩa là cả hai thực hiện `area()`. Vòng cộng chỉ thấy từng phần tử kiểu Shape, lúc chạy chọn công thức của đúng hình.
+Sơ đồ bắt đầu từ hợp đồng Shape rồi chỉ ra hai cách Circle và Rectangle thực hiện `area()`. Vòng cộng chỉ thấy từng phần tử kiểu Shape, lúc chạy chọn công thức của đúng hình.
 
 ### Khi áp dụng
 

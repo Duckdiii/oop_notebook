@@ -15,29 +15,16 @@ Gói cơ bản và gói nâng cao hết hạn theo cùng cách nhưng có giá k
 ## Sơ đồ minh họa
 
 ```mermaid
----
-config:
-  class:
-    padding: 6
-    dividerMargin: 5
-    hideEmptyMembersBox: true
-    nodeSpacing: 16
-    rankSpacing: 38
----
-classDiagram
-    class Plan {
-        <<abstract>>
-        activeOn(date)
-        monthlyPrice()
-    }
-    class Basic {
-        monthlyPrice()
-    }
-    class Premium {
-        monthlyPrice()
-    }
-    Plan <|-- Basic
-    Plan <|-- Premium
+flowchart TD
+    P["Plan có activeOn(date) dùng chung"]
+    P --> B["Basic kế thừa Plan, cài monthlyPrice()"]
+    P --> R["Premium kế thừa Plan, cài monthlyPrice()"]
+    B ~~~ R
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    R ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học
@@ -54,7 +41,7 @@ Gói Basic và Premium cùng có hạn. Chúng khác cách tính giá. **Lớp t
 
 [Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Nhìn sơ đồ, Basic và Premium đều đi lên Plan. Phương thức `activeOn` ở Plan dùng chung quy tắc ngày. `monthlyPrice` ở hai nhánh cho giá khác. Tại đúng mốc hết hạn, cả hai dừng hiệu lực.
+Sơ đồ cho thấy Basic và Premium dùng phần chung của Plan. Phương thức `activeOn` ở Plan dùng chung quy tắc ngày. `monthlyPrice` ở hai nhánh cho giá khác. Tại đúng mốc hết hạn, cả hai dừng hiệu lực.
 
 ### Khi áp dụng
 

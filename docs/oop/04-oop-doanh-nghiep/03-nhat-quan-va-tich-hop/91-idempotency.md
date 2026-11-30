@@ -17,24 +17,15 @@ Khách vừa đặt hàng nhưng mạng mất phản hồi. Ứng dụng gửi l
 Hình giả định khóa và số lượng đã hợp lệ. Cùng khóa trong phạm vi khách hàng chỉ tạo kết quả lần đầu. Khi gửi lại, `Checkout` trả biên nhận cũ nếu số lượng khớp hoặc báo xung đột nếu đã đổi.
 
 ```mermaid
----
-config:
-  flowchart:
-    nodeSpacing: 16
-    rankSpacing: 32
-    wrappingWidth: 90
-    padding: 7
----
 flowchart TD
-    A["Khách gửi khóa K và số lượng"]
-    A --> Q{"Đã có biên nhận cho khách và K?"}
-    Q -->|Chưa| N["Tạo và lưu biên nhận"]
-    Q -->|Có| P["Lượng giống: trả bản cũ<br/>Lượng khác: báo xung đột"]
+    A["Tra khách hàng cùng khóa K"]
+    A --> B["Chưa có khóa: tạo biên nhận"]
+    A --> C["Đã có khóa<br/>Lượng giống: trả bản cũ<br/>Lượng khác: báo xung đột"]
+    B ~~~ C
 
     %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
     MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
-    N ~~~ MobileSpace
-    P ~~~ MobileSpace
+    C ~~~ MobileSpace
     classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 

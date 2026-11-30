@@ -17,32 +17,17 @@ A và B cùng mở một đơn. A lưu trước trong khi B vẫn đang sửa b�
 Hai caller đều đọc được phiên bản 1. Sau khi A ghi thành công, kho là phiên bản 2. Điều kiện phiên bản trong `save()` chặn việc B ghi đè dựa trên bản đọc cũ.
 
 ```mermaid
----
-config:
-  sequence:
-    width: 68
-    actorMargin: 16
-    diagramMarginX: 8
-    diagramMarginY: 12
-    noteMargin: 4
-    boxMargin: 4
-    boxTextMargin: 3
-    mirrorActors: false
-    bottomMarginAdj: 100
-    wrap: true
----
-sequenceDiagram
-    participant A
-    participant B
-    participant S as Kho
-    A->>S: read()
-    S-->>A: Phiên bản 1
-    B->>S: read()
-    S-->>B: Phiên bản 1
-    A->>S: save(1, 100)
-    S-->>A: true, lên 2
-    B->>S: save(1, 200)
-    S-->>B: false, giữ 100
+flowchart TD
+    A["A và B cùng đọc phiên bản 1"]
+    A --> B["A lưu 100 với phiên bản 1"]
+    B --> C["Kho ghi 100, lên phiên bản 2"]
+    C --> D["B gửi 200 với phiên bản 1"]
+    D --> E["Kho từ chối, giữ 100 ở phiên bản 2"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    E ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học
@@ -59,7 +44,7 @@ Optimistic concurrency, hay kiểm soát đồng thời lạc quan, cho phép nh
 
 [Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Theo sơ đồ tuần tự, A lưu giá trị 100 với kỳ vọng phiên bản 1 và nhận phiên bản 2. B muốn lưu 200 nhưng vẫn gửi kỳ vọng 1. Kho hiện ở phiên bản 2 nên từ chối, giữ thay đổi của A.
+Theo sơ đồ, A lưu giá trị 100 với kỳ vọng phiên bản 1 và nhận phiên bản 2. B muốn lưu 200 nhưng vẫn gửi kỳ vọng 1. Kho hiện ở phiên bản 2 nên từ chối, giữ thay đổi của A.
 
 ### Khi áp dụng
 

@@ -15,26 +15,16 @@ Test nghiệp vụ muốn lưu nhanh trong bộ nhớ, còn chương trình th�
 ## Sơ đồ minh họa
 
 ```mermaid
----
-config:
-  flowchart:
-    nodeSpacing: 16
-    rankSpacing: 32
-    wrappingWidth: 90
-    padding: 7
----
 flowchart TD
-    T["Cùng ca kiểm tra hợp đồng"]
-    T --> M["Kho bộ nhớ"]
-    T --> F["Kho tệp"]
-    M --> R["Cả hai đọc lại được second"]
-    F --> R
-    F --> O["Mở lại kho tệp vẫn đọc được second"]
+    A["Cùng kịch bản kiểm thử hợp đồng"]
+    A --> B["Kho bộ nhớ: đọc lại second"]
+    A --> C["Kho tệp: cũng đọc lại second"]
+    B ~~~ C
+    C --> D["Mở lại kho tệp: second vẫn còn"]
 
     %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
     MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
-    R ~~~ MobileSpace
-    O ~~~ MobileSpace
+    D ~~~ MobileSpace
     classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 

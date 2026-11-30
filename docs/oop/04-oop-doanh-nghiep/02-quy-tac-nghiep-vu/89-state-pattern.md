@@ -17,24 +17,16 @@
 Các kiểu `Draft`, `Confirmed` và `Shipped` triển khai `State`. Hình tập trung vào những phương thức được từng lớp ghi đè. `Shipped` dùng hành vi mặc định từ chối cả hai lệnh.
 
 ```mermaid
-classDiagram
-    class State {
-        <<interface>>
-        +confirm() State
-        +ship() State
-    }
-    class Draft {
-        +confirm() State
-    }
-    class Confirmed {
-        +ship() State
-    }
-    class Shipped
-    State <|.. Draft
-    State <|.. Confirmed
-    State <|.. Shipped
-    Draft ..> Confirmed : tạo sau confirm
-    Confirmed ..> Shipped : tạo sau ship
+flowchart TD
+    A["Draft triển khai State: chỉ cho confirm"]
+    A -->|confirm| B["Confirmed triển khai State: cho ship"]
+    B -->|ship| C["Shipped triển khai State"]
+    C -->|Thử ship lại| D["Bị từ chối, vẫn Shipped"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    D ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học
@@ -51,7 +43,7 @@ State Pattern chuyển hành vi theo trạng thái sang các lớp cùng một h
 
 [Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Trong sơ đồ lớp, ba kiểu cụ thể triển khai `State`. Các mũi tên nét đứt có đầu tam giác đi từ từng lớp về hợp đồng. Hai mũi tên có nhãn cho thấy trạng thái kế tiếp được tạo sau thao tác hợp lệ. `Draft` cung cấp hành vi `confirm()`, `Confirmed` cung cấp `ship()`, còn thao tác sai ở `Shipped` dùng đường từ chối mặc định.
+Trong sơ đồ, ba trạng thái dùng chung hợp đồng `State`. Đọc theo các mũi tên có nhãn để thấy thao tác nào tạo trạng thái kế tiếp. `Draft` cung cấp hành vi `confirm()`, `Confirmed` cung cấp `ship()`, còn thao tác sai ở `Shipped` dùng đường từ chối mặc định.
 
 ### Khi áp dụng
 

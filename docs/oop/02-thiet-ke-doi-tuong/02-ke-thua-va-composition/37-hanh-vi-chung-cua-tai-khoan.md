@@ -15,25 +15,15 @@ Số dư là 100 và mỗi lần rút tốn thêm 5 phí. Rút 98 có được k
 ## Sơ đồ minh họa
 
 ```mermaid
----
-config:
-  flowchart:
-    nodeSpacing: 16
-    rankSpacing: 32
-    wrappingWidth: 90
-    padding: 7
----
 flowchart TD
-    A["Số dư 100, phí 5"]
-    A -->|Rút 98| B["Cần trừ 103"]
-    B --> X["Từ chối, số dư vẫn 100"]
-    A -->|Rút 95| C["Cần trừ đúng 100"]
-    C --> Y["Thành công, số dư còn 0"]
+    A["Số dư 100, phí rút 5"]
+    A --> B["Rút 98: cần 103<br/>Từ chối, còn 100"]
+    A --> C["Rút 95: cần 100<br/>Thành công, còn 0"]
+    B ~~~ C
 
     %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
     MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
-    X ~~~ MobileSpace
-    Y ~~~ MobileSpace
+    C ~~~ MobileSpace
     classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 

@@ -15,22 +15,16 @@ Cùng chữ x nhưng Java có thể chọn khác tùy kiểu biến bạn khai b
 ## Sơ đồ minh họa
 
 ```mermaid
----
-config:
-  flowchart:
-    nodeSpacing: 16
-    rankSpacing: 32
-    wrappingWidth: 90
-    padding: 7
----
 flowchart TD
-    X["Cùng truyền chuỗi x"] --> F["Biến kiểu Formatter"]
-    X --> D["Biến kiểu DetailedFormatter"]
-    F --> B["Biên dịch chọn describe(Object)"]
-    B --> C["Lúc chạy dùng bản ghi đè của lớp con"]
-    C --> O["object:x"]
-    D --> S["Biên dịch chọn describe(String)"]
-    S --> T["string:x"]
+    X["Cùng gọi describe với chuỗi x"]
+    X --> F["Biến kiểu Formatter<br/>Chọn describe(Object)<br/>Lớp con ghi đè: object:x"]
+    X --> D["Biến kiểu DetailedFormatter<br/>Chọn describe(String)<br/>Kết quả: string:x"]
+    F ~~~ D
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    D ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

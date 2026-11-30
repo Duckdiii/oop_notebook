@@ -15,21 +15,17 @@ Trang web muốn bọc tài liệu và ảnh trong cùng khung HTML.
 ## Sơ đồ minh họa
 
 ```mermaid
-classDiagram
-    class Exportable {
-        <<interface>>
-        +html()
-    }
-    class HtmlAsset {
-        <<abstract>>
-        +html()
-        kind()
-    }
-    class Document
-    class Image
-    Exportable <|.. HtmlAsset
-    HtmlAsset <|-- Document
-    HtmlAsset <|-- Image
+flowchart TD
+    A["Exportable đặt hợp đồng html()"]
+    A --> B["HtmlAsset triển khai html() bằng thẻ article"]
+    B -->|Document kế thừa| D["kind(): document"]
+    B -->|Image kế thừa| I["kind(): image"]
+    D ~~~ I
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    I ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học
@@ -46,7 +42,7 @@ Trang web muốn ảnh và tài liệu xuất HTML. **Interface** nói “kiểu
 
 [Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Sơ đồ nối HtmlAsset tới Exportable bằng nét đứt, rồi để Document và Image kế thừa HtmlAsset. Hai loại dùng chung thẻ article, mỗi loại cung cấp nội dung khác nhau qua `kind()`.
+Sơ đồ cho thấy HtmlAsset thực hiện hợp đồng Exportable, rồi Document và Image kế thừa HtmlAsset. Hai loại dùng chung thẻ article, mỗi loại cung cấp nội dung khác nhau qua `kind()`.
 
 ### Khi áp dụng
 

@@ -17,26 +17,16 @@ Bạn cần lưu một đơn và bản ghi sự kiện trong cùng lần xử l�
 `Store.transact()` tạo `UnitOfWork` trên bản trạng thái hiện tại. Các thao tác sửa bản tạm. Chỉ khi callback hoàn tất mới công bố snapshot chứa cả đơn lẫn outbox.
 
 ```mermaid
----
-config:
-  flowchart:
-    nodeSpacing: 16
-    rankSpacing: 32
-    wrappingWidth: 90
-    padding: 7
----
 flowchart TD
     A["Store.transact tạo UnitOfWork tạm"]
-    A --> B["Callback ghi đơn vào bản tạm"]
-    B --> C["Callback thêm sự kiện"]
-    C --> V{"Callback hoàn tất?"}
-    V -->|Có| S["Công bố cả đơn và sự kiện"]
-    V -->|Có lỗi| E["Bỏ bản tạm, giữ dữ liệu cũ"]
+    A --> B["Callback ghi đơn rồi thêm sự kiện"]
+    B --> C["Hoàn tất: công bố cả hai"]
+    B --> D["Có lỗi: bỏ bản tạm, giữ dữ liệu cũ"]
+    C ~~~ D
 
     %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
     MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
-    S ~~~ MobileSpace
-    E ~~~ MobileSpace
+    D ~~~ MobileSpace
     classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 

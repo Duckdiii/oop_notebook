@@ -15,23 +15,14 @@ API gửi thêm một trường mà màn hình cũ không biết. Màn hình v�
 ## Sơ đồ minh họa
 
 ```mermaid
----
-config:
-  flowchart:
-    nodeSpacing: 16
-    rankSpacing: 32
-    wrappingWidth: 90
-    padding: 7
----
 flowchart TD
-    A["Dữ liệu có thể có trường extra"] --> B["Bỏ qua extra, kiểm ID"]
-    B -->|Chuỗi A hợp lệ| C["Tạo Customer A"]
-    B -->|Thiếu ID hoặc ID là số| E["Từ chối ngay tại bộ đọc"]
+    A["Bộ đọc bỏ qua trường extra"]
+    A --> B["Kiểm ID"]
+    B --> C["Chuỗi A hợp lệ: tạo Customer A<br/>Thiếu ID hoặc ID là số: từ chối"]
 
     %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
     MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
     C ~~~ MobileSpace
-    E ~~~ MobileSpace
     classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 

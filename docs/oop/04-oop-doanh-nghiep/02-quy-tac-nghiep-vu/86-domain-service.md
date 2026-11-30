@@ -17,19 +17,15 @@ Cửa hàng muốn thử giá một giỏ hàng trước khi cần lưu đơn.
 `Pricing` chỉ tính giá từ các dòng và policy, nên có thể kiểm bằng một lời gọi thuần. `Checkout` quyết định thời điểm chuyển kết quả sang cổng lưu.
 
 ```mermaid
----
-config:
-  flowchart:
-    nodeSpacing: 16
-    rankSpacing: 32
-    wrappingWidth: 90
-    padding: 7
----
 flowchart TD
-    A["Checkout chuyển dòng hàng và policy sang Pricing"]
-    A --> B["Pricing.quote tính giá 90"]
-    B --> C["Báo giá riêng có thể dừng ở 90"]
-    B --> D["Checkout gửi 90 qua cổng lưu"]
+    A["Pricing nhận dòng hàng và policy"]
+    A --> B["Pricing.quote tính 90"]
+    B --> C["Chỉ báo giá: trả 90<br/>Checkout: chuyển 90 qua cổng lưu"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    C ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

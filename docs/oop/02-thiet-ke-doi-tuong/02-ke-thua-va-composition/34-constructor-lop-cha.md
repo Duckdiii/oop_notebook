@@ -17,21 +17,16 @@ Hai loại nhân viên nhập từ hai nguồn nhưng cùng phải có mã hợp
 Mũi tên tam giác nét liền hướng về lớp cha. Cả `Staff` và `Contractor` đều gọi `super(id)`, vì vậy việc chặn mã rỗng diễn ra trong cùng một constructor.
 
 ```mermaid
-classDiagram
-    class Employee {
-        <<abstract>>
-        id
-        Employee(id)
-    }
-    class Staff {
-        Staff(id)
-    }
-    class Contractor {
-        Contractor(id)
-    }
-    Employee <|-- Staff
-    Employee <|-- Contractor
-    note for Employee "Constructor kiểm mã nhân viên"
+flowchart TD
+    A["Tạo Staff S1 hoặc Contractor C1"]
+    A --> B["Constructor của lớp con gọi super(id)"]
+    B --> C["Employee kiểm mã trong constructor chung"]
+    C --> D["Mã hợp lệ: tạo được<br/>Mã trống: báo lỗi"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    D ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học
@@ -48,7 +43,7 @@ Staff và Contractor đều là nhân viên phải có mã. **Lớp cha** giữ 
 
 [Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Hai mũi tên trên sơ đồ hướng về Employee. Cả hai constructor con chuyển mã tới Employee. Mã S1 và C1 được nhận, còn mã trắng bị chặn trước khi Staff hoặc Contractor dùng được.
+Theo sơ đồ, constructor của Staff và Contractor cùng chuyển mã tới Employee. Mã S1 và C1 được nhận, còn mã trắng bị chặn trước khi Staff hoặc Contractor dùng được.
 
 ### Khi áp dụng
 

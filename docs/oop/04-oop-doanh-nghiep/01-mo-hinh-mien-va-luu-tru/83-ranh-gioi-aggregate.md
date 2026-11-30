@@ -17,30 +17,16 @@ Hai người cùng thử thêm một dòng giá 60 vào đơn có hạn mức 10
 Một thứ tự chạy có thể xảy ra khi hai luồng dùng cùng `Order`. Lần đầu thêm được 60. Lần sau đọc tổng 60 và bị từ chối vì hạn mức 100. `synchronized` bao quanh cả phép kiểm lẫn cập nhật trên cùng instance.
 
 ```mermaid
----
-config:
-  sequence:
-    width: 68
-    actorMargin: 16
-    diagramMarginX: 8
-    diagramMarginY: 12
-    noteMargin: 4
-    boxMargin: 4
-    boxTextMargin: 3
-    mirrorActors: false
-    bottomMarginAdj: 100
-    wrap: true
----
-sequenceDiagram
-    participant A as Luồng A
-    participant B as Luồng B
-    participant O as Order
-    A->>O: add(60)
-    Note over O: Khóa: 0 → 60
-    O-->>A: true
-    B->>O: add(60)
-    Note over O: 120 > 100
-    O-->>B: false, giữ 60
+flowchart TD
+    A["Cùng một Order, tổng 0"]
+    A --> B["Luồng A giữ khóa, thêm 60: chấp nhận"]
+    B --> C["Luồng B giữ khóa, thấy sẽ lên 120"]
+    C --> D["Vượt hạn 100: từ chối, giữ 60"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    D ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học
@@ -57,7 +43,7 @@ Invariant, hay bất biến nghiệp vụ, là điều kiện phải đúng sau 
 
 [Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Sơ đồ tuần tự xét hai lần thêm 60 vào cùng đối tượng. Lần đầu đọc tổng 0 và chấp nhận. Lần sau đọc tổng 60, thấy 120 vượt giới hạn nên từ chối. Kết quả là `true` rồi `false` khi hai lần đi theo thứ tự đó.
+Sơ đồ theo dõi hai lần thêm 60 vào cùng đối tượng. Lần đầu đọc tổng 0 và chấp nhận. Lần sau đọc tổng 60, thấy 120 vượt giới hạn nên từ chối. Kết quả là `true` rồi `false` khi hai lần đi theo thứ tự đó.
 
 ### Khi áp dụng
 

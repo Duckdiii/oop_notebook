@@ -17,24 +17,16 @@ Một mô tả có dấu phẩy, dấu nháy và xuống dòng. Nếu xuất sai
 Hai exporter cùng nhận một chuỗi. `CsvExporter` xử lý cách thoát ký tự cho một ô CSV. `Base64Exporter` chuyển chuỗi sang byte UTF-8 rồi mã hóa Base64, nên bên giải mã cần dùng lại UTF-8.
 
 ```mermaid
----
-config:
-  class:
-    padding: 6
-    dividerMargin: 5
-    hideEmptyMembersBox: true
-    nodeSpacing: 16
-    rankSpacing: 38
----
-classDiagram
-    class Exporter {
-        <<interface>>
-        +export(value) String
-    }
-    class CsvExporter
-    class Base64Exporter
-    Exporter <|.. CsvExporter
-    Exporter <|.. Base64Exporter
+flowchart TD
+    A["Exporter: hợp đồng export(value)"]
+    A -->|CsvExporter| C["Bọc ô CSV, nhân đôi dấu nháy"]
+    A -->|Base64Exporter| B["Mã hóa byte UTF-8 thành Base64"]
+    C ~~~ B
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    B ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

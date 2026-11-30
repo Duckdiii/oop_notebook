@@ -15,19 +15,16 @@ Bạn xuất một playlist cho thiết bị phát rồi thêm nhạc trên đi�
 ## Sơ đồ minh họa
 
 ```mermaid
----
-config:
-  flowchart:
-    nodeSpacing: 16
-    rankSpacing: 32
-    wrappingWidth: 90
-    padding: 7
----
 flowchart TD
-    L["Danh sách nguồn: Intro"]
-    L -->|Chụp lúc tạo| P["Playlist: Intro"]
-    L -->|Thêm bài mới vào nguồn| N["Nguồn: Intro và bài mới"]
-    P --> R["Playlist đọc lại: vẫn Intro"]
+    A["Danh sách nguồn: Intro"]
+    A --> P["Tạo Playlist bằng bản chụp"]
+    P --> N["Thêm bài vào danh sách nguồn"]
+    N --> R["Đọc Playlist: vẫn chỉ Intro"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    R ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học
@@ -44,7 +41,7 @@ Tạo snapshot danh sách và kiểm tra cả nguồn lẫn bản trả về kh�
 
 [Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Sơ đồ có nhánh chụp Playlist từ nguồn Intro. Khi bạn thêm bài ở nhánh nguồn, nhánh Playlist vẫn chỉ có Intro. Trong Java, `List.copyOf` tạo cấu trúc danh sách không sửa được và không thấy các lần thêm, xóa tiếp theo của nguồn mutable.
+Sơ đồ theo dõi lúc tạo Playlist từ nguồn Intro và lúc sửa nguồn. Sau bước sửa, Playlist vẫn chỉ có Intro. Trong Java, `List.copyOf` tạo cấu trúc danh sách không sửa được và không thấy các lần thêm, xóa tiếp theo của nguồn mutable.
 
 ### Khi áp dụng
 

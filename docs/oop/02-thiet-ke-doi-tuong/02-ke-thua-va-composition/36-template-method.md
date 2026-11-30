@@ -17,26 +17,15 @@ Hai kiểu tệp cần đọc khác nhau, nhưng hệ thống luôn phải kiể
 `Importer` quyết định thứ tự đọc, kiểm tra và lưu. Lớp con chỉ cài `read(input)`. Đường dữ liệu rỗng kết thúc trước khi thêm vào danh sách.
 
 ```mermaid
----
-config:
-  flowchart:
-    nodeSpacing: 16
-    rankSpacing: 32
-    wrappingWidth: 90
-    padding: 7
----
 flowchart TD
-    C["Bên gọi: importRow(input)"]
-    C --> I["Importer gọi read(input) của lớp con"]
-    I --> H["Lớp con đọc theo định dạng rồi trả row"]
-    H --> V{"row có nội dung?"}
-    V -->|Không| E["Báo lỗi dữ liệu"]
-    V -->|Có| S["Importer thêm row vào rows"]
+    A["Importer nhận importRow(input)"]
+    A --> B["Gọi read(input) của lớp con"]
+    B --> C["Kiểm row lớp con trả về"]
+    C --> D["Rỗng: báo lỗi<br/>Hợp lệ: lưu row"]
 
     %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
     MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
-    E ~~~ MobileSpace
-    S ~~~ MobileSpace
+    D ~~~ MobileSpace
     classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 

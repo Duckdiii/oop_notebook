@@ -17,30 +17,15 @@ Bên đặt hàng biết giá bán. Kho chỉ cần biết sản phẩm nào và
 Mỗi ngữ cảnh giữ mô hình phục vụ quy tắc của mình. Bên đặt hàng gửi `ReservationRequested` gồm mã đơn, SKU và số lượng. Kho kiểm tồn mà không cần biết đơn giá hoặc cấu trúc dòng hàng.
 
 ```mermaid
----
-config:
-  flowchart:
-    nodeSpacing: 16
-    rankSpacing: 32
-    wrappingWidth: 90
-    padding: 7
----
 flowchart TD
-    subgraph Sales["Đặt hàng"]
-        L["Dòng hàng: SKU A, số lượng, giá"] --> A["Ordering.reserve"]
-    end
-    A --> M["ReservationRequested: mã đơn, SKU A, số lượng"]
-    subgraph Stock["Tồn kho"]
-        B["Inventory.reserve: còn 4 món"]
-        B -->|Yêu cầu 5| X["Từ chối, còn 4"]
-        B -->|Yêu cầu 4| Y["Chấp nhận, còn 0"]
-    end
-    M --> B
+    A["Ordering giữ SKU A, số lượng và giá"]
+    A --> B["Gửi ReservationRequested: mã đơn, SKU, số lượng"]
+    B --> C["Inventory tự kiểm: còn 4 món"]
+    C --> D["Xin 5: từ chối, còn 4<br/>Xin 4: chấp nhận, còn 0"]
 
     %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
     MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
-    X ~~~ MobileSpace
-    Y ~~~ MobileSpace
+    D ~~~ MobileSpace
     classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 

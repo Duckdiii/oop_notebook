@@ -15,22 +15,14 @@ Bạn cần kiểm vé hết hạn và đo mất bao lâu để xử lý. Đó l
 ## Sơ đồ minh họa
 
 ```mermaid
----
-config:
-  flowchart:
-    nodeSpacing: 16
-    rankSpacing: 32
-    wrappingWidth: 90
-    padding: 7
----
 flowchart TD
-    A["Cần biết gì về thời gian?"]
-    A -->|Kiểm hạn vé| B["Clock: trước hạn còn hiệu lực, đúng hạn thì hết"]
-    A -->|Đo thời lượng| C["Nguồn tick: lấy hiệu, được 25"]
+    A["Hai câu hỏi về thời gian"]
+    A -->|Đã hết hạn?| B["Clock so giờ với hạn<br/>Trước hạn: còn hiệu lực<br/>Đúng hạn: hết hiệu lực"]
+    A -->|Đã trôi qua bao lâu?| C["Đọc nguồn tick hai lần<br/>Tick sau trừ tick trước = 25"]
+    B ~~~ C
 
     %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
     MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
-    B ~~~ MobileSpace
     C ~~~ MobileSpace
     classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```

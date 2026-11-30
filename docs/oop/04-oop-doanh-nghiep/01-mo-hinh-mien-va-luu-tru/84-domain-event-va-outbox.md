@@ -17,26 +17,18 @@
 Đây là sơ đồ triển khai Transactional Outbox. Ví dụ Java mô phỏng bước ghi nguyên tử bằng một `Snapshot` và kiểm consumer với hai lần nhận cùng event. Worker, broker và kho lưu trong sơ đồ là các thành phần của phương án triển khai.
 
 ```mermaid
----
-config:
-  flowchart:
-    nodeSpacing: 16
-    rankSpacing: 32
-    wrappingWidth: 90
-    padding: 7
----
 flowchart TD
     A["Xác nhận đơn, tạo OrderConfirmed"]
-    A --> T{"Ghi chung được?"}
-    T -->|Lỗi| X["Rollback cả hai"]
-    T -->|Được| Q["Outbox giữ sự kiện chờ gửi"]
-    Q --> W["Worker gửi qua broker, đánh dấu sau khi được xác nhận"]
-    W -->|Broker chuyển sự kiện| C["Consumer tra mã sự kiện"]
+    A --> T["Ghi chung đơn và outbox"]
+    T --> X["Ghi lỗi: rollback cả hai"]
+    T --> Q["Ghi được: outbox giữ sự kiện chờ gửi"]
+    X ~~~ Q
+    Q --> W["Worker gửi qua broker<br/>Có xác nhận thì đánh dấu đã gửi"]
+    W -->|Broker chuyển sự kiện| C["Consumer xem mã sự kiện"]
     C --> D["Mã mới: xử lý<br/>Mã đã thấy: bỏ lượt trùng"]
 
     %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
     MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
-    X ~~~ MobileSpace
     D ~~~ MobileSpace
     classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```

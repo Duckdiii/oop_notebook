@@ -17,21 +17,17 @@
 Hai phiên bản DTO đi qua parser khác nhau rồi cùng tạo `Reservation` chứa `LocalDate`. Lỗi phiên bản hoặc lỗi parse dừng ở biên.
 
 ```mermaid
----
-config:
-  flowchart:
-    nodeSpacing: 16
-    rankSpacing: 32
-    wrappingWidth: 90
-    padding: 7
----
 flowchart TD
     A["Adapter đọc phiên bản PartnerDto"]
-    A --> V["v1: dd/MM/uuuu<br/>v2: ISO"]
-    V --> Q{"Ngày hợp lệ?"}
-    Q -->|Có| D["Cùng kiểu LocalDate"]
-    D --> R["Tạo Reservation"]
-    Q -->|Không, ví dụ 30/02| E["Báo lỗi ở adapter"]
+    A --> B["v1: đọc dd/MM/uuuu<br/>v2: đọc ISO<br/>Phiên bản lạ: báo lỗi"]
+    B --> C["Ngày hợp lệ → LocalDate → Reservation"]
+    B --> E["Ngày sai, ví dụ 30/02: báo lỗi"]
+    C ~~~ E
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    E ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

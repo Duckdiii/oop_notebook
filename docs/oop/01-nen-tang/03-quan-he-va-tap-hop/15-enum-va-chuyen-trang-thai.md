@@ -15,14 +15,17 @@
 ## Sơ đồ minh họa
 
 ```mermaid
-stateDiagram-v2
-    [*] --> DRAFT
-    DRAFT --> CONFIRMED : confirm()
-    DRAFT --> CANCELLED : cancel()
-    note right of CANCELLED
-        confirm() bị từ chối
-        Đơn vẫn đã hủy
-    end note
+flowchart TD
+    D["Bắt đầu: DRAFT"]
+    D -->|confirm| F["CONFIRMED"]
+    D -->|cancel| C["CANCELLED"]
+    F ~~~ C
+    C -->|Thử confirm| E["Bị từ chối, vẫn CANCELLED"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    E ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học
@@ -39,7 +42,7 @@ Một đơn có thể còn nháp, đã xác nhận hoặc đã hủy. **Enum** k
 
 [Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Theo mũi tên trên hình, đơn mới bắt đầu ở DRAFT. Từ đó bạn có thể `confirm()` hoặc `cancel()`. Không có mũi tên xác nhận đi ra từ CANCELLED. Đó là lý do yêu cầu xác nhận đến sau khi hủy bị từ chối.
+Theo mũi tên trên hình, đơn mới bắt đầu ở DRAFT. Từ đó bạn có thể `confirm()` hoặc `cancel()`. Khi đang ở CANCELLED, thử xác nhận đi tới ô từ chối và đơn vẫn ở trạng thái đã hủy.
 
 ### Khi áp dụng
 

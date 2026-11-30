@@ -15,25 +15,15 @@ Client cũ chỉ gửi mã đơn. Client mới có thể chọn nhãn trên phi�
 ## Sơ đồ minh họa
 
 ```mermaid
----
-config:
-  flowchart:
-    nodeSpacing: 16
-    rankSpacing: 32
-    wrappingWidth: 90
-    padding: 7
----
 flowchart TD
-    A["Cùng gửi mã A"] --> Q{"Có gửi label?"}
-    Q -->|Không| D["Dùng mặc định Order"]
-    Q -->|Có, gửi Invoice| I["Dùng nhãn Invoice"]
-    D --> O["Order A"]
-    I --> N["Invoice A"]
+    A["Cùng gửi mã A"]
+    A --> B["Thiếu label: mặc định Order<br/>Nhận Order A"]
+    A --> C["label là Invoice<br/>Nhận Invoice A"]
+    B ~~~ C
 
     %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
     MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
-    O ~~~ MobileSpace
-    N ~~~ MobileSpace
+    C ~~~ MobileSpace
     classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 

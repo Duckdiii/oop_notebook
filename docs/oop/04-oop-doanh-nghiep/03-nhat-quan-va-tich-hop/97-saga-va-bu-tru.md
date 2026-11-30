@@ -17,31 +17,17 @@ Kho đã giữ 3 món cho đơn A nhưng thanh toán thất bại. Kho cần m�
 Ví dụ nhận thông báo thanh toán thất bại hai lần. Lần đầu `release()` tìm thấy bản giữ chỗ và trả hàng. Khi thông báo lặp, bản giữ chỗ đã bị xóa, nên số tồn giữ nguyên.
 
 ```mermaid
----
-config:
-  sequence:
-    width: 68
-    actorMargin: 16
-    diagramMarginX: 8
-    diagramMarginY: 12
-    noteMargin: 4
-    boxMargin: 4
-    boxTextMargin: 3
-    mirrorActors: false
-    bottomMarginAdj: 100
-    wrap: true
----
-sequenceDiagram
-    participant P as Thanh toán
-    participant S as Saga
-    participant I as Kho
-    Note over I: Giữ 3, còn 2
-    P->>S: Báo lỗi A
-    S->>I: release(A)
-    Note over I: Trả 3, còn 5
-    P->>S: Báo lỗi A lần nữa
-    S->>I: release(A)
-    Note over I: Tồn vẫn 5
+flowchart TD
+    A["Inventory giữ 3 món, còn 2"]
+    A --> B["Saga nhận paymentFailed(A)"]
+    B --> C["release(A) trả 3, tồn lên 5"]
+    C --> D["Nhận lại cùng lỗi thanh toán"]
+    D --> E["Không còn lượt giữ, tồn vẫn 5"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    E ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học
@@ -58,7 +44,7 @@ Saga chia một việc đi qua nhiều dịch vụ thành các giao dịch cục
 
 [Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Theo sơ đồ tuần tự, kho đã giữ ba sản phẩm nên còn 2. Khi thanh toán thất bại, saga yêu cầu giải phóng lượt giữ và tồn khả dụng lên 5. Nếu lệnh giải phóng đến lại, ID của lượt giữ giúp tránh cộng thêm ba lần nữa.
+Theo sơ đồ, kho đã giữ ba sản phẩm nên còn 2. Khi thanh toán thất bại, saga yêu cầu giải phóng lượt giữ và tồn khả dụng lên 5. Nếu lệnh giải phóng đến lại, ID của lượt giữ giúp tránh cộng thêm ba lần nữa.
 
 ### Khi áp dụng
 

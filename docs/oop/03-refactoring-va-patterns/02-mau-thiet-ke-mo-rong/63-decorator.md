@@ -17,27 +17,15 @@ Bạn tra cùng một mã hai lần. Lần thứ hai đã có kết quả trong 
 Đọc hai nhánh từ trên xuống. Với hai lượt tra cùng khóa, đo ở ngoài cache đếm cả hai lượt. Đo ở trong cache chỉ đếm lượt mà cache phải gọi nguồn.
 
 ```mermaid
----
-config:
-  flowchart:
-    nodeSpacing: 16
-    rankSpacing: 32
-    wrappingWidth: 90
-    padding: 7
----
 flowchart TD
-    A["Bên gọi tra cùng khóa hai lần"]
-    A -->|Đo ở ngoài cache| B["measured đếm 2"]
-    B --> C["cached"]
-    C -->|Chỉ khi cache miss| D["source"]
-    A -->|Đo ở trong cache| E["cached"]
-    E -->|Chỉ khi cache miss| F["measured đếm 1"]
-    F --> G["source"]
+    A["Cùng tra một khóa hai lần"]
+    A --> B["Đo ngoài cache<br/>Bên gọi → đo → cache → nguồn<br/>Đếm 2 lượt"]
+    A --> C["Đo trong cache<br/>Bên gọi → cache → đo → nguồn<br/>Đếm 1 lượt cần hỏi nguồn"]
+    B ~~~ C
 
     %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
     MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
-    D ~~~ MobileSpace
-    G ~~~ MobileSpace
+    C ~~~ MobileSpace
     classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 

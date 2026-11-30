@@ -17,16 +17,16 @@ Màn hình tra đơn cần tìm đơn theo mã dù môi trường kiểm thử c
 Kiểm thử hợp đồng gọi `Repository`. Adapter bộ nhớ triển khai tìm và lưu theo đúng hợp đồng đó. Khi thêm adapter lưu trữ khác, dùng cùng kịch bản kiểm tra để đối chiếu hành vi.
 
 ```mermaid
-classDiagram
-    class Repository {
-        <<interface>>
-        +find(id)
-        +save(order)
-    }
-    class MemoryRepository
-    class Order
-    Repository <|.. MemoryRepository
-    Repository ..> Order : đọc và lưu
+flowchart TD
+    A["Gọi save và find qua Repository"]
+    A --> B["MemoryRepository thực hiện hợp đồng"]
+    B --> C["Lưu Order A"]
+    C --> D["find A: trả Order<br/>Mã lạ: Optional.empty"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    D ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học

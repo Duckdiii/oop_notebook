@@ -17,16 +17,16 @@ Hóa đơn có hai loại hàng. Mỗi loại có số lượng và giá riêng.
 `Invoice` giữ snapshot của danh sách dòng. Mỗi `Line` tính thành tiền và hóa đơn cộng các kết quả. Quan hệ một hóa đơn đến nhiều dòng trong hình mô tả cấu trúc dữ liệu. Các giá trị `Line` bất biến có thể được dùng lại.
 
 ```mermaid
-classDiagram
-    class Invoice {
-        +total() long
-    }
-    class Line {
-        +quantity() int
-        +unitPrice() long
-        +total() long
-    }
-    Invoice --> "0..*" Line : snapshot dòng hàng
+flowchart TD
+    A["Invoice giữ các Line của hóa đơn"]
+    A --> B["Mỗi Line tính số lượng × đơn giá"]
+    B --> C["Dòng A: 3 × 10 = 30<br/>Dòng B: 2 × 20 = 40"]
+    C --> D["Invoice.total(): 30 + 40 = 70"]
+
+    %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
+    MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
+    D ~~~ MobileSpace
+    classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Mục tiêu học
@@ -43,7 +43,7 @@ Hóa đơn có nhiều **dòng hàng**. Một dòng biết có bao nhiêu món v
 
 [Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Sơ đồ cho Invoice giữ từ 0 đến nhiều Line. Hãy đặt hai dòng vào đó: dòng có 3 × 10 tự trả 30, dòng có 2 × 20 tự trả 40. Hóa đơn gọi `total()` của từng dòng rồi cộng ra 70.
+Sơ đồ cho thấy Invoice dùng từng Line để tính tổng. Hãy đặt hai dòng vào đó: dòng có 3 × 10 tự trả 30, dòng có 2 × 20 tự trả 40. Hóa đơn gọi `total()` của từng dòng rồi cộng ra 70.
 
 ### Khi áp dụng
 

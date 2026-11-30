@@ -15,22 +15,13 @@ Hai cửa ra vào cần hai bộ đếm khách riêng.
 ## Sơ đồ minh họa
 
 ```mermaid
----
-config:
-  flowchart:
-    nodeSpacing: 16
-    rankSpacing: 32
-    wrappingWidth: 90
-    padding: 7
----
 flowchart TD
-    Z["Hai bộ đếm bắt đầu ở 0"]
-    Z -->|Gọi increment trên A| A["A: 0 → 1"]
-    Z -->|Không gọi trên B| B["B: vẫn là 0"]
+    Z["Hai bộ đếm cùng bắt đầu ở 0"]
+    Z --> A["Chỉ gọi increment trên A"]
+    A --> B["A lên 1, B vẫn 0"]
 
     %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
     MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
-    A ~~~ MobileSpace
     B ~~~ MobileSpace
     classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
@@ -49,7 +40,7 @@ Hai cửa có hai bộ đếm cùng bắt đầu ở 0. Con số mỗi bộ đan
 
 [Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Sơ đồ tách A và B sau khi chỉ gọi `increment()` trên A. A lên 1, B vẫn ở 0. Nếu sau đó gọi `reset()` trên A, chỉ A về 0. Dùng hai lần `new` để tự thấy mỗi bộ có trạng thái riêng.
+Sơ đồ cho thấy chuyện xảy ra sau khi chỉ gọi `increment()` trên A. A lên 1, B vẫn ở 0. Nếu sau đó gọi `reset()` trên A, chỉ A về 0. Dùng hai lần `new` để tự thấy mỗi bộ có trạng thái riêng.
 
 ### Khi áp dụng
 

@@ -15,22 +15,14 @@ Bạn viết “50.000 VND” lên hai tờ giấy riêng. Hai tờ giấy khác
 ## Sơ đồ minh họa
 
 ```mermaid
----
-config:
-  flowchart:
-    nodeSpacing: 16
-    rankSpacing: 32
-    wrappingWidth: 90
-    padding: 7
----
 flowchart TD
-    A["Hai Money khác nhau cùng ghi 50.000 VND"]
-    A -->|So bằng ==| B["false: khác đối tượng"]
-    A -->|So bằng equals| C["true: cùng giá trị"]
+    A["Hai Money khác nhau, cùng 50.000 VND"]
+    A --> B["So bằng ==: false<br/>Hai đối tượng khác nhau"]
+    A --> C["So bằng equals: true<br/>Cùng số tiền và đơn vị"]
+    B ~~~ C
 
     %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
     MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
-    B ~~~ MobileSpace
     C ~~~ MobileSpace
     classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```

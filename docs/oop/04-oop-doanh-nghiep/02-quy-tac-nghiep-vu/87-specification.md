@@ -17,24 +17,15 @@ Nhân viên hỏi vì sao một đơn không được ưu đãi: thiếu tiền,
 Cả phép kiểm đạt và danh sách lý do đều dùng chung tập `Rule`. Với ví dụ kết hợp AND, chỉ cần có một quy tắc sai là ứng viên không đủ điều kiện.
 
 ```mermaid
----
-config:
-  flowchart:
-    nodeSpacing: 16
-    rankSpacing: 32
-    wrappingWidth: 90
-    padding: 7
----
 flowchart TD
-    A["Applicant"] --> E["Eligibility"]
-    R["Danh sách Rule có mã"] --> E
-    E -->|isSatisfiedBy| B["Mọi rule đều đạt?"]
-    E -->|violations| V["Lấy mã của các rule không đạt"]
+    A["Eligibility chạy cùng danh sách Rule"]
+    A --> B["isSatisfiedBy: mọi rule đều đạt?"]
+    A --> C["violations: trả mã rule không đạt<br/>Ví dụ: MINIMUM và REGION"]
+    B ~~~ C
 
     %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
     MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
-    B ~~~ MobileSpace
-    V ~~~ MobileSpace
+    C ~~~ MobileSpace
     classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 

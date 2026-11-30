@@ -17,25 +17,15 @@ Dịch vụ gửi thông báo bị timeout. Trường hợp này khác với vi�
 Kênh phụ chỉ được gọi ở nhánh `TIMEOUT` của ví dụ. Nếu kênh chính trả `BAD_ADDRESS`, caller nhận kết quả đó để sửa dữ liệu. Hệ thống thật còn cần xét trường hợp kênh chính đã gửi nhưng phản hồi đến muộn.
 
 ```mermaid
----
-config:
-  flowchart:
-    nodeSpacing: 16
-    rankSpacing: 32
-    wrappingWidth: 90
-    padding: 7
----
 flowchart TD
-    C["send gọi kênh chính"]
-    C --> Q{"Kết quả là TIMEOUT?"}
-    Q -->|Có| F["Gọi kênh dự phòng"]
-    Q -->|Không| R["Giữ SENT hoặc BAD_ADDRESS"]
-    F --> X["Trả kết quả"]
-    R --> X
+    A["send gọi kênh chính"]
+    A --> B["Kiểm kết quả của kênh chính"]
+    B --> C["TIMEOUT: gọi kênh dự phòng<br/>SENT hoặc BAD_ADDRESS: giữ kết quả"]
+    C --> D["Trả kết quả cho bên gọi"]
 
     %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
     MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
-    X ~~~ MobileSpace
+    D ~~~ MobileSpace
     classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 

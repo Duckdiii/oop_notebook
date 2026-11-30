@@ -15,26 +15,15 @@ Bộ tạo mã hóa đơn cần tiền tố. Nếu bắt người gọi nhớ g�
 ## Sơ đồ minh họa
 
 ```mermaid
----
-config:
-  flowchart:
-    nodeSpacing: 16
-    rankSpacing: 32
-    wrappingWidth: 90
-    padding: 7
----
 flowchart TD
-    A["Cần tạo chuỗi INV-123"]
-    A -->|Khởi tạo riêng| I["Phải nhớ gọi init với INV-"]
-    I --> F["Sau đó mới gọi format với 123"]
-    A -->|Truyền vào constructor| C["Kiểm tiền tố INV- khi tạo"]
-    C --> G["Gọi format với 123 ngay"]
-    F --> R["INV-123"]
-    G --> R
+    A["Cần định dạng INV-123"]
+    A --> B["Khởi tạo riêng<br/>Gọi init trước rồi mới gọi format"]
+    A --> C["Constructor nhận INV-<br/>Tạo xong gọi format với 123 ngay"]
+    B ~~~ C
 
     %% Chừa chỗ cho nút thu phóng của GitHub trên màn hình hẹp.
     MobileSpace["<br/><br/><br/><br/>"]:::mobileSpace
-    R ~~~ MobileSpace
+    C ~~~ MobileSpace
     classDef mobileSpace fill:transparent,stroke:transparent,color:transparent;
 ```
 
