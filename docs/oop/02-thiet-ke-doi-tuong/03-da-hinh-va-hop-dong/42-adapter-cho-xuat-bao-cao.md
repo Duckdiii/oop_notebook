@@ -2,37 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Bên gọi làm việc với một giao diện xuất. Mỗi định dạng tự chịu trách nhiệm về quy tắc escape.
+Một mô tả có dấu phẩy, dấu nháy và xuống dòng. Nếu xuất sai, chương trình đọc CSV sẽ chia nhầm cột.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Xuất một ô theo hai adapter và xác nhận quy tắc escape CSV cùng phép giải mã của định dạng thứ hai.
+1. **Bắt đầu.** Đưa cùng chuỗi vào CsvExporter và Base64Exporter.
+2. **Xử lý.** Bản CSV bọc cả ô và nhân đôi dấu nháy bên trong. Bản Base64 mã hóa các byte UTF-8 của chuỗi.
+3. **Kết quả.** Bên đọc phải dùng đúng định dạng. Khi giải mã Base64 bằng UTF-8, ta thu được chuỗi gốc.
 
-## Lý thuyết
-
-Adapter chuyển một giao diện hoặc biểu diễn đã có sang hợp đồng caller cần. `Exporter` nhận một chuỗi, còn adapter CSV chịu trách nhiệm theo quy tắc của ô CSV và adapter thứ hai mã hóa byte theo định dạng riêng.
-
-Bài CSV bọc cả ô trong ngoặc kép và nhân đôi mọi dấu ngoặc kép bên trong. Dấu phẩy và xuống dòng trong ô có thể được giữ khi đã quote đúng. Base64 đổi byte UTF-8 thành ký tự ASCII để có thể giải ngược.
-
-Một bộ xuất bảng hoàn chỉnh còn phải thống nhất về nhiều ô, thứ tự cột và mã hóa tệp. So fixture chứa dấu phẩy, dấu ngoặc và xuống dòng giúp phân biệt lỗi escape với lỗi chuyển đổi byte.
-
-### Cơ chế và hợp đồng
-
-Thoát ký tự phụ thuộc đích. Ô CSV có thể bọc dấu ngoặc kép và nhân đôi dấu ngoặc kép bên trong. JSON có các quy tắc riêng cho dấu gạch chéo, ngoặc kép và ký tự điều khiển. Base64 là mã hóa byte thành văn bản, có thể giải ngược, và không thay việc serialize JSON.
-
-### Đối chiếu thiết kế
-
-Giữ hợp đồng `Exporter` cấp ứng dụng, còn từng adapter chọn bộ mã hóa phù hợp. Khi thêm định dạng thật, dùng parser hoặc serializer chuẩn cho bảng/nội dung đầy đủ thay vì nối chuỗi tùy ý. Test round-trip qua parser của định dạng, nhất là dữ liệu có dấu phẩy, dấu nháy và xuống dòng.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Có thể dùng hàm escape CSV rồi nhúng chuỗi đó trực tiếp vào JSON không?
-
-**Đáp án.** Không. Hai định dạng có ngữ pháp khác nhau. Áp dụng bộ mã hóa cho đúng ngữ cảnh đầu ra.
-
-## Tình huống thực tế
-
-Công cụ xuất danh mục cần xử lý mô tả chứa dấu phẩy, ngoặc kép và xuống dòng trước khi gửi cho hệ thống khác.
+**Hiểu theo cách này.** Adapter chuyển đầu vào chung sang định dạng mà nơi nhận hiểu được.
 
 ## Sơ đồ minh họa
 
@@ -53,6 +31,38 @@ classDiagram
     Exporter <|.. CsvExporter
     Exporter <|.. Base64Exporter
 ```
+
+## Mục tiêu học
+
+Xuất một ô theo hai adapter và xác nhận quy tắc escape CSV cùng phép giải mã của định dạng thứ hai.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Một chuỗi có dấu phẩy, ngoặc kép và xuống dòng. Bên đọc CSV và bên nhận Base64 hiểu dữ liệu theo hai quy tắc khác. **Adapter** là phần chuyển từ cách gọi chung sang định dạng một bên hiểu được.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Hình có một interface Exporter và hai cài đặt. Gọi `export(value)` qua cùng kiểu. CsvExporter quote ô và nhân đôi ngoặc kép bên trong. Base64Exporter chuyển chuỗi sang byte UTF-8 rồi mã hóa các byte ấy.
+
+### Khi áp dụng
+
+CSV có quy tắc để dấu phẩy hay xuống dòng vẫn thuộc một ô đã quote. JSON có cách thoát ký tự khác. Base64 cho phép giải ngược byte về chuỗi, nhưng không biến chuỗi thành một cấu trúc JSON.
+
+Với cả bảng báo cáo, còn cần xử lý cột, dòng, mã hóa tệp và môi trường đọc. Dùng bộ serialize/parser phù hợp và test round-trip, tức xuất rồi đọc ngược để xem có khôi phục dữ liệu ban đầu không.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Có dùng cách thoát CSV lên một giá trị JSON được không?
+
+**Đáp án.** Không. Mỗi định dạng có quy tắc riêng. Chọn đúng bộ mã hóa tại ranh giới xuất.
+
+## Tình huống thực tế
+
+Công cụ xuất danh mục cần xử lý mô tả chứa dấu phẩy, ngoặc kép và xuống dòng trước khi gửi cho hệ thống khác.
 
 ## Thực hành
 

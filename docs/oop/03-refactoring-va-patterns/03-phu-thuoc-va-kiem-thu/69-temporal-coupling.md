@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Các lời gọi bắt buộc theo thứ tự nên được làm rõ trong API. Constructor hoặc factory có thể trả đối tượng đã sẵn sàng.
+Bộ tạo mã hóa đơn cần tiền tố. Nếu bắt người gọi nhớ gọi init, rất dễ quên.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Tạo Formatter với tiền tố INV-.
+2. **Xử lý.** Constructor kiểm tiền tố ngay khi tạo. Sau đó có thể gọi format mà không cần bước chuẩn bị khác.
+3. **Kết quả.** format với 123 cho INV-123. Tiền tố chỉ có dấu cách bị từ chối khi tạo.
+
+**Hiểu theo cách này.** Temporal coupling là tình huống một thao tác chỉ chạy khi người dùng nhớ gọi thao tác khác trước đó.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Nhập tiền tố INV-"] --> B["Kiểm ngay lúc tạo"]
+    B --> C["Gọi format được ngay"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Tạo Formatter đủ cấu hình ngay trong constructor và xác nhận dùng �
 
 ## Lý thuyết
 
-Temporal coupling xuất hiện khi một thao tác chỉ hợp lệ sau một bước khác mà API chưa thể hiện rõ. Constructor rỗng rồi bắt buộc gọi init tạo trạng thái trung gian mà caller có thể dùng nhầm.
+### Hiểu thuật ngữ qua ví dụ
 
-`Formatter` nhận tiền tố khi tạo và từ chối giá trị thiếu. Vì trạng thái hợp lệ được thiết lập trước khi constructor trả về, caller có thể format ngay. Cách này biến phụ thuộc theo thời gian thành tham số rõ ràng.
+Temporal coupling là phụ thuộc vào thứ tự gọi. Một formatter có thể yêu cầu gọi `init(...)` rồi mới dùng `format(...)`. Người gọi bỏ qua bước đầu vẫn biên dịch được, nhưng chỉ phát hiện lỗi khi chạy.
 
-Một quy trình có giai đoạn tự nhiên, như đơn nháp rồi xác nhận, vẫn cần thứ tự. Khi đó mô hình trạng thái hoặc các kiểu riêng có thể diễn tả bước nào hợp lệ, thay vì yêu cầu caller nhớ thứ tự qua tài liệu.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Temporal coupling thường thể hiện thành `new → init → use`. Chữ ký cho phép caller quên init, đồng thời test dễ dựng một object chưa hợp lệ. Chuyển dữ liệu bắt buộc vào constructor hoặc factory giữ tiền điều kiện trước lúc object xuất hiện trong API.
+Theo hai luồng trên sơ đồ. Luồng có khởi tạo riêng cần nhớ bước cài tiền tố. Luồng mới đưa `INV-` vào khi tạo formatter. Lần gọi `format(123)` sau đó trả `INV-123` mà không cần thêm bước thiết lập.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Nếu thật sự có quá trình bắt đầu và dừng như tài nguyên mạng, có thể biểu diễn trạng thái qua các phương thức có kiểm, hoặc các kiểu riêng như ConfiguredClient và RunningClient. Khi đó caller thấy hợp đồng theo từng bước. Chọn cách nhẹ nhất bao phủ các chuyển tiếp thực sự tồn tại.
+Đưa dữ liệu bắt buộc vào constructor và từ chối tiền tố rỗng ngay lúc tạo. Một đối tượng đã tạo thành công có thể thực hiện ngay phương thức mà tên kiểu hứa hẹn.
+
+Có quy trình thực sự cần thứ tự, như xác nhận đơn rồi mới giao. Khi đó thể hiện thứ tự qua trạng thái và báo rõ thao tác nào hợp lệ, thay vì để người gọi đoán dựa vào lỗi bên trong.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Một Formatter cần prefix có nên chờ tới format mới báo prefix chưa cấu hình?
+**Câu hỏi.** Vì sao kiểm tra tiền tố trong constructor dễ dùng hơn chờ đến `format()`?
 
-**Đáp án.** Không nếu thiếu prefix là lỗi khởi tạo. Từ chối tại constructor để đảm bảo mọi Formatter có thể dùng ngay.
+**Đáp án.** Lỗi xuất hiện ngay tại đầu vào cấu hình. Khi đã có formatter hợp lệ, người gọi có thể dùng nó ngay.
 
 ## Tình huống thực tế
 

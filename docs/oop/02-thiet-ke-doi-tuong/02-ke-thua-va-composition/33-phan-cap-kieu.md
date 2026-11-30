@@ -2,37 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Lớp trừu tượng có thể định nghĩa hợp đồng diện tích. Phần gọi duyệt một danh sách hình mà không đọc kiểu cụ thể.
+Một bản vẽ có cả hình tròn và hình chữ nhật cần tính tổng diện tích.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Tính tổng diện tích sao cho caller chỉ dùng kiểu Shape và từng hình tự cài công thức.
+1. **Bắt đầu.** Đặt hai hình khác nhau vào danh sách Shape.
+2. **Xử lý.** Vòng lặp gọi area() cho từng hình. Hình tròn dùng công thức πr², hình chữ nhật nhân hai cạnh.
+3. **Kết quả.** Bên cộng nhận hai số diện tích qua cùng một lời gọi, dù công thức khác nhau.
 
-## Lý thuyết
-
-Phân cấp kiểu đưa các đối tượng có chung vai trò về một hợp đồng. `Shape` yêu cầu khả năng tính diện tích, nên `Circle` và `Rectangle` có thể đi chung trong `List<Shape>` dù dữ liệu và công thức khác nhau.
-
-Lúc biên dịch, caller chỉ cần biết `area()` trả số. Lúc chạy, Java chọn triển khai của đối tượng cụ thể. Phép tổng gọi cùng một phương thức cho từng phần tử mà không cần biết từng công thức.
-
-Hợp đồng nên nói rõ đơn vị đầu vào và ý nghĩa kết quả. Thêm hình tam giác có thể chỉ cần thêm lớp mới. Nếu caller cần cả chu vi, cân nhắc một vai trò bổ sung thay vì buộc mọi kiểu hiện có triển khai hành vi chưa cần.
-
-### Cơ chế và hợp đồng
-
-Tách việc dùng lại mã và quan hệ kiểu. Một lớp trừu tượng có thể cài phương thức chung `quote(rate)` rồi gọi `area()`. Khi chạy trên Circle, lời gọi diện tích vào Circle bằng điều phối động. Bản notebook dùng interface và đặt phép tổng ở caller để phô bày cùng cơ chế ở entry point khác.
-
-### Đối chiếu thiết kế
-
-Hợp đồng nên giữ đơn vị và tính hợp lệ giống nhau cho các subtype. Nếu diện tích có thể âm hoặc trả NaN ở một loại mà caller mong tổng hữu hạn, việc cùng cài interface chưa đủ. Xác định tiền điều kiện và kết quả dùng được trước khi tổ chức cây kiểu.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Khi mã cha gọi `area()` trên một Circle, việc chọn công thức dựa vào lớp chứa lời gọi hay instance?
-
-**Đáp án.** Với phương thức instance có thể override, triển khai được chọn theo instance thực tế, dù lời gọi viết ở lớp cha.
-
-## Tình huống thực tế
-
-Công cụ dự toán sơn tổng hợp các vùng hình tròn và chữ nhật từ một bản vẽ để tính lượng vật liệu.
+**Hiểu theo cách này.** Đa hình cho phép gọi cùng thao tác qua kiểu chung, còn đối tượng cụ thể tự chọn cách thực hiện.
 
 ## Sơ đồ minh họa
 
@@ -56,6 +34,38 @@ classDiagram
     Shape <|.. Circle
     Shape <|.. Rectangle
 ```
+
+## Mục tiêu học
+
+Tính tổng diện tích sao cho caller chỉ dùng kiểu Shape và từng hình tự cài công thức.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Bảng dự toán chứa hình tròn và hình chữ nhật. Cả hai đều có diện tích. **Interface** ghi điều bên gọi cần biết. **Đa hình** là gọi một thao tác chung rồi để từng hình thực hiện theo cách của nó.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Sơ đồ có Shape ở trên, hai nét đứt từ Circle và Rectangle trỏ về Shape. Điều đó nghĩa là cả hai thực hiện `area()`. Vòng cộng chỉ thấy từng phần tử kiểu Shape, lúc chạy chọn công thức của đúng hình.
+
+### Khi áp dụng
+
+Ví dụ hình tròn bán kính 2 trả 4π. Hình chữ nhật 2 × 3 trả 6. Tầng tổng chỉ cộng kết quả, không cần `instanceof` để đoán kiểu. Thêm tam giác thì viết công thức cho nó và đưa vào danh sách.
+
+Hợp đồng nên nêu diện tích dùng cùng đơn vị và giá trị trả về hợp lệ. Nếu chỉ vài nơi cần chu vi, cân nhắc một interface riêng thay vì bắt mọi kiểu cài thêm một phương thức không dùng.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Caller chỉ biết biến có kiểu Shape. Vì sao vẫn chạy được công thức của Circle?
+
+**Đáp án.** Vì Java gọi bản cài đặt trên đối tượng thực tế, miễn chữ ký `area()` thuộc kiểu mà caller thấy.
+
+## Tình huống thực tế
+
+Công cụ dự toán sơn tổng hợp các vùng hình tròn và chữ nhật từ một bản vẽ để tính lượng vật liệu.
 
 ## Thực hành
 

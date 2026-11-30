@@ -2,37 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Test miền kiểm hành vi thuần. Contract test kiểm cổng, test tích hợp kiểm transaction và lệnh cạnh tranh, E2E kiểm đường đi người dùng.
+Bạn muốn biết lỗi nằm trong luật đơn hàng, cách lưu hay khâu nhận yêu cầu. Mỗi chỗ cần một phép thử riêng.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Phân biệt kiểm thử miền, hợp đồng lưu và luồng qua cổng vào bằng ba kịch bản có kết quả kiểm được.
+1. **Bắt đầu.** Thử tạo đơn rỗng, ghi với phiên bản cũ và gửi một yêu cầu hợp lệ.
+2. **Xử lý.** Kiểm đơn rỗng ở lớp miền. Kiểm ghi cũ ở kho. Kiểm yêu cầu qua Endpoint.
+3. **Kết quả.** Lỗi ở bước nào cho biết nên nhìn vào luật, cách lưu hay biên xử lý yêu cầu.
 
-## Lý thuyết
-
-Kiểm thử miền xác nhận quy tắc bằng đối tượng và dữ liệu thuần. Contract test dùng cùng kịch bản cho các cài đặt của một cổng. Kiểm thử tích hợp xác nhận adapter thật và các cam kết như transaction, ghi có điều kiện hoặc ánh xạ dữ liệu.
-
-Ví dụ kiểm đơn rỗng tại constructor, xung đột phiên bản qua `Orders` và đường tạo đơn qua adapter request. Các lớp kiểm này giúp chỉ ra lỗi thuộc quy tắc, lưu trữ hay xử lý đầu vào.
-
-Kho bộ nhớ có thể kiểm cam kết đã mô phỏng. Nó không chứng minh cách database khóa hoặc rollback. Khi có adapter SQL, chạy test giao dịch trên nó, dùng hai kết nối cho cạnh tranh và giữ một số ít test qua đường người dùng.
-
-### Cơ chế và hợp đồng
-
-Mỗi lớp kiểm trả lời câu hỏi khác. Test miền kiểm hợp lệ và chuyển trạng thái. Contract test kiểm nghĩa cổng trên mỗi adapter. Integration test chạy adapter thật để kiểm SQL, isolation hay giao dịch. End-to-end kiểm một số đường quan trọng qua biên vận hành, kể cả ánh xạ đầu vào và đầu ra.
-
-### Đối chiếu thiết kế
-
-Ví dụ bộ nhớ minh họa stale version và endpoint nhỏ. Để chứng minh production, dùng hai kết nối đọc cùng version, ghi cạnh tranh và kiểm 1 tác dụng. Thêm test rollback khi outbox lỗi nếu lệnh cam kết atomicity. Test đầu ra quan sát được giúp refactor cài đặt mà không sửa mọi test mock.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Test fake qua hết có chứng minh ràng buộc UNIQUE hoặc transaction thật hoạt động không?
-
-**Đáp án.** Không. Fake kiểm hợp đồng đã mô phỏng. Chạy contract test và kịch bản rollback hoặc cạnh tranh trên adapter thật.
-
-## Tình huống thực tế
-
-Nhóm phát triển cần tìm nhanh lỗi đơn trống, lỗi ghi đè phiên bản và lỗi ánh xạ request để sửa đúng tầng.
+**Hiểu theo cách này.** Kiểm miền, kiểm hợp đồng lưu và kiểm luồng qua biên bổ sung cho nhau. Kho bộ nhớ chưa chứng minh giao dịch SQL thật.
 
 ## Sơ đồ minh họa
 
@@ -45,6 +23,38 @@ flowchart LR
     E["Kiểm luồng qua biên"] --> F["Endpoint.post"]
     F --> G["Đơn đọc lại được qua Orders"]
 ```
+
+## Mục tiêu học
+
+Phân biệt kiểm thử miền, hợp đồng lưu và luồng qua cổng vào bằng ba kịch bản có kết quả kiểm được.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Kiểm thử theo ranh giới nghĩa là mỗi bài thử quan sát một hợp đồng cụ thể. Ở mô hình, đơn rỗng phải bị từ chối. Ở repository, cập nhật bằng phiên bản cũ phải bị chặn. Ở endpoint, dữ liệu dòng `B` và `BOOK` phải đi qua đường nhận yêu cầu đúng cách.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Đọc sơ đồ từ lớp lõi ra đến lớp giao tiếp. Kiểm thử domain gọi thẳng `Order`. Kiểm thử hợp đồng gọi `MemoryOrders`. Kiểm thử endpoint đi qua bước chuyển đổi đầu vào. Từng lớp phát hiện một nhóm lỗi và cho biết chỗ cần xem khi lỗi xảy ra.
+
+### Khi áp dụng
+
+Dùng fake khi cần chạy nhanh qua hợp đồng và kiểm soát trạng thái. Một bản lưu thật cần cùng kiểm thử hợp đồng và bổ sung các trường hợp mà bộ nhớ không mô phỏng được, chẳng hạn tranh chấp phiên bản trong cơ sở dữ liệu.
+
+Chọn ít trường hợp xuyên nhiều lớp để xác nhận chúng lắp đúng với nhau. Dùng kiểm thử nhỏ cho nhiều biên của quy tắc vì thất bại ở đó dễ tìm nguyên nhân hơn.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Kiểm thử `MemoryOrders` từ chối phiên bản cũ đã chứng minh adapter SQL làm được chưa?
+
+**Đáp án.** Bài thử xác nhận hành vi của bản bộ nhớ. Cần chạy hợp đồng và kiểm thử đồng thời trên adapter SQL để xác nhận bản đó.
+
+## Tình huống thực tế
+
+Nhóm phát triển cần tìm nhanh lỗi đơn trống, lỗi ghi đè phiên bản và lỗi ánh xạ request để sửa đúng tầng.
 
 ## Thực hành
 

@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Từ chối sớm khi thiếu dữ liệu bắt buộc. Với hợp đồng phiên bản có mở rộng, client có thể bỏ qua trường tùy chọn chưa biết.
+API gửi thêm một trường mà màn hình cũ không biết. Màn hình vẫn phải đọc được ID.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Gửi id là chuỗi A cùng trường extra.
+2. **Xử lý.** Bỏ qua extra nhưng kiểm id là chuỗi có nội dung.
+3. **Kết quả.** Đọc được Customer A. Thiếu id hoặc id là số thì báo lỗi.
+
+**Hiểu theo cách này.** Fail fast là phát hiện dữ liệu bắt buộc bị sai ngay tại biên. Trường mở rộng có thể được bỏ qua theo hợp đồng.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["ID A và trường extra"] --> B["Bỏ extra, kiểm ID"]
+    B --> C["Nhận A hoặc báo ID sai"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Từ chối sớm khi thiếu dữ liệu bắt buộc. Với hợp đồng phi�
 
 ## Lý thuyết
 
-Fail fast xác thực các điều kiện cần để dữ liệu dùng được ngay tại biên. Tolerant reader chỉ bỏ qua phần mở rộng mà chính sách tương thích cho phép. Hai ý có thể cùng áp dụng với một DTO.
+### Hiểu thuật ngữ qua ví dụ
 
-Bài yêu cầu `id` là chuỗi có nội dung, đồng thời bỏ qua trường chưa biết. Lỗi thiếu hoặc sai kiểu được chặn sớm. Trường thêm mà client cũ không cần không làm thay đổi dữ liệu miền được dựng.
+Fail fast nghĩa là từ chối dữ liệu sai ngay tại nơi có đủ thông tin để nhận ra lỗi. Tolerant reader nghĩa là vẫn đọc được khi dữ liệu có thêm những trường mình chưa dùng. Hai cách có thể cùng tồn tại ở một biên đọc.
 
-Cần phân biệt thiếu, null và giá trị mặc định nếu giao thức gán nghĩa khác nhau cho chúng. Khi trường mới là bắt buộc hoặc thay đổi ngữ nghĩa cũ, chọn kế hoạch phiên bản hoặc di trú phù hợp.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Không phải mọi dữ liệu chưa biết đều là lỗi. Fail fast đúng cho thông tin bắt buộc để nghiệp vụ chạy an toàn, ví dụ ID sai kiểu. Tolerant reader phù hợp khi giao thức cho mở rộng với trường tùy chọn. Xác định đầu vào nào là lỗi, trường nào được bỏ qua và nơi báo.
+Nhìn nhánh dữ liệu thêm trường, bộ đọc bỏ qua phần dư và lấy được ID `A`. Nhánh thiếu ID hoặc ID sai kiểu dừng ngay, vì các bước sau cần một mã dạng chuỗi để nhận diện bản ghi.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Một client cũ có thể đọc DTO mới khi field bổ sung không đổi nghĩa cũ. Nhưng trường giống tên, đổi kiểu hoặc đổi mặc định vẫn có thể phá hợp đồng. Nếu bản ghi thiếu ID, chặn tại adapter thay vì tạo entity nửa hợp lệ. Nếu đầu vào batch, có thể ghi lỗi từng dòng thay vì làm hỏng cả lô nếu nghiệp vụ cho phép.
+Liệt kê phần tối thiểu cần có để một yêu cầu còn có nghĩa. Kiểm tra kiểu và trường bắt buộc tại biên, rồi chuyển dữ liệu sang kiểu nghiệp vụ. Báo cụ thể trường nào khiến dữ liệu bị từ chối.
+
+Giữ các trường mở rộng ngoài phần bắt buộc nếu muốn bên phát có thể nâng cấp trước. Một trường mới mang nghĩa bắt buộc cần có kế hoạch phiên bản hoặc chuyển đổi dữ liệu.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Một trường trạng thái có mã mới có nên bị bỏ qua như một field mới không?
+**Câu hỏi.** Đầu vào có ID `A` và một trường lạ có được đọc không?
 
-**Đáp án.** Không nhất thiết. Đó là giá trị lạ của trường đã biết và có thể ảnh hưởng quyết định. Quy định xử lý theo hợp đồng phiên bản.
+**Đáp án.** Có, theo hợp đồng của bài. ID đúng kiểu, trường lạ không ảnh hưởng quy tắc đang dùng.
 
 ## Tình huống thực tế
 

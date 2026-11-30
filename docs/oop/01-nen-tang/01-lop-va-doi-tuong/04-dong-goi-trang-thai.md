@@ -2,7 +2,24 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Trường private giới hạn việc sửa trạng thái vào các hành động đã công bố.
+Hai cửa ra vào cần hai bộ đếm khách riêng.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Tạo bộ đếm A và B, mỗi bộ bắt đầu ở 0.
+2. **Xử lý.** Một khách đi qua cửa A, nên chỉ gọi increment() trên bộ A.
+3. **Kết quả.** A lên 1, B giữ 0. Reset A đưa số đếm A về 0.
+
+**Hiểu theo cách này.** Đóng gói nghĩa là thao tác tăng và đặt lại do bộ đếm quản lý. Bên ngoài gọi phương thức để yêu cầu thay đổi.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    Z["Hai bộ đếm bắt đầu ở 0"]
+    Z -->|Gọi increment trên A| A["A: 0 → 1"]
+    Z -->|Không gọi trên B| B["B: vẫn là 0"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +27,27 @@ Thay đổi giá trị bộ đếm qua phương thức công khai và chứng mi
 
 ## Lý thuyết
 
-Đóng gói gồm giấu biểu diễn bên trong và công bố hành vi có chủ đích. Khi `value` là private, caller chỉ đọc qua `value()` và thay đổi qua `increment()` hoặc `reset()`. Lớp có một nơi để giữ quy tắc tăng.
+### Hiểu thuật ngữ qua ví dụ
 
-Mỗi instance khởi tạo trường `int` về 0 và giữ biến đếm riêng. `Math.incrementExact` báo ngoại lệ nếu phép tăng tràn kiểu int. Vì biểu thức bên phải được tính trước phép gán, bộ đếm giữ giá trị cũ khi thao tác thất bại.
+Hai cửa có hai bộ đếm cùng bắt đầu ở 0. Con số mỗi bộ đang giữ là **trạng thái** của bộ đó. **Đóng gói** nghĩa là giữ quyền đổi con số trong lớp Counter, rồi cho bên ngoài yêu cầu tăng hoặc đặt lại qua phương thức.
 
-API này giúp đổi biểu diễn hoặc cách xử lý tràn mà caller vẫn gọi cùng phương thức. Nếu nhiều luồng chia sẻ một bộ đếm, `private` chỉ giới hạn quyền truy cập. Tính nhất quán khi tăng cần cơ chế đồng bộ thích hợp.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Một counter có thể được mô tả qua chuỗi trạng thái `0 → 1 → 2 → 0`. `increment` thay đổi đúng một instance. `value` đọc và `reset` đưa nó về trạng thái ban đầu. Có thể test sau từng lệnh để xác định chuyển đổi nào sai, thay vì chỉ đo kết quả cuối của cả chuỗi.
+Sơ đồ tách A và B sau khi chỉ gọi `increment()` trên A. A lên 1, B vẫn ở 0. Nếu sau đó gọi `reset()` trên A, chỉ A về 0. Dùng hai lần `new` để tự thấy mỗi bộ có trạng thái riêng.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-So hai tình huống: `b = a` tạo tên thứ hai cho cùng counter nên hai biến thấy cùng số. Hai lần `new` tạo hai bộ đếm độc lập. Nếu nhiều luồng cùng tăng, phép đọc–tăng–ghi không tự nguyên tử. `AtomicInteger` có thể xử lý một biến đơn lẻ khi hợp đồng cũng giải quyết reset và tràn số theo ý nghiệp vụ.
+`private` ngăn caller gán trực tiếp trường `value`. Phép tăng dùng `Math.incrementExact` để báo lỗi khi kết quả vượt kiểu int. Khi phép tính bên phải báo lỗi, phép gán chưa diễn ra nên số cũ vẫn được giữ.
+
+Nếu viết `Counter b = a` thì hai biến chỉ chung một bộ. Nếu nhiều luồng dùng chung bộ đếm, cần phối hợp việc đọc, tăng và ghi. Khả năng che trường bằng private không đảm bảo các luồng tăng an toàn.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Nếu a và b cùng tham chiếu, sau `a.increment()` thì `b.value()` là bao nhiêu khi ban đầu là 0?
+**Câu hỏi.** Nếu A và B cùng chỉ một Counter, sau khi tăng qua A thì B đọc được gì?
 
-**Đáp án.** Là 1. Khác tên biến vẫn có thể là cùng object.
+**Đáp án.** B đọc số mới. Hai tên biến đang nhìn cùng một bộ đếm.
 
 ## Tình huống thực tế
 

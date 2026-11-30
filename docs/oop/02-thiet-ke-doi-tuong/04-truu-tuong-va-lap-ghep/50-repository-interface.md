@@ -2,37 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Ứng dụng định nghĩa thao tác lưu và tìm theo nhu cầu. Adapter chọn bộ nhớ, file hoặc database.
+Màn hình tra đơn cần tìm đơn theo mã dù môi trường kiểm thử chưa nối database.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Khai báo find và save, dùng Optional cho trường hợp thiếu và chạy kiểm thử hợp đồng trên adapter bộ nhớ.
+1. **Bắt đầu.** Lưu đơn A qua Repository dùng bộ nhớ.
+2. **Xử lý.** Gọi find với A và với mã chưa tồn tại, qua cùng interface.
+3. **Kết quả.** Mã A trả đơn vừa lưu. Mã lạ trả Optional.empty.
 
-## Lý thuyết
-
-Repository tạo một hợp đồng để ứng dụng lấy hoặc lưu các đối tượng theo nhu cầu của miền. Hợp đồng nói về mã đơn và đơn, còn cách lưu bằng map, tệp hoặc database thuộc adapter. `Optional` diễn tả kết quả không tồn tại.
-
-Cài trong bộ nhớ hữu ích cho test nhanh. Cùng một bộ kiểm thử hợp đồng có thể áp dụng cho adapter khác để xác nhận, ví dụ, tìm mã lạ trả rỗng và dữ liệu đã lưu được đọc lại.
-
-Chỉ đưa thao tác thực sự cần vào cổng. Nếu thêm cập nhật, cần quy định save ghi đè, tạo mới hay dùng version. Kiểm thử adapter thật cần bao phủ các cam kết mà map không mô phỏng, như giao dịch và cạnh tranh.
-
-### Cơ chế và hợp đồng
-
-Repository dùng ngôn ngữ ứng dụng như `find(orderId)` hoặc `save(order)`, thay cho hợp đồng SQL tổng quát. Nó đóng gói cách thu hồi một đối tượng hoặc aggregate. Query phân trang phục vụ màn hình có thể cần cổng đọc riêng để không tải cấu trúc quá lớn.
-
-### Đối chiếu thiết kế
-
-Định nghĩa rõ mã thiếu, bản ghi trùng, ghi đè và version. Repository bộ nhớ chạy nhanh để test logic, nhưng phải giữ cùng các cam kết public đã chọn. Tầng giao dịch có thể nằm ở use case để nhiều thao tác cùng commit. Adapter quyết định ORM hay JDBC.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Nếu tìm không thấy trả Optional.empty, khi database mất kết nối cũng trả empty được không?
-
-**Đáp án.** Chỉ nếu hợp đồng cố ý gộp hai điều đó. Bình thường cần báo lỗi kỹ thuật để caller phân biệt chưa biết với thật sự không có dữ liệu.
-
-## Tình huống thực tế
-
-Ứng dụng đặt hàng cần xem đơn theo mã trong môi trường thử nghiệm dù hệ quản trị dữ liệu chưa được kết nối.
+**Hiểu theo cách này.** Repository là cổng để tìm hoặc lưu đối tượng theo câu hỏi của ứng dụng. Cách lưu cụ thể nằm sau cổng.
 
 ## Sơ đồ minh họa
 
@@ -50,6 +28,38 @@ classDiagram
     Repository <|.. MemoryRepository
     Repository ..> Order : đọc và lưu
 ```
+
+## Mục tiêu học
+
+Khai báo find và save, dùng Optional cho trường hợp thiếu và chạy kiểm thử hợp đồng trên adapter bộ nhớ.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Màn hình hỏi “đơn A ở đâu?”. Nó không cần biết chương trình dùng map hay database. **Repository** là cổng tìm hoặc lưu bằng từ ngữ của bài toán, như `find(orderId)` và `save(order)`.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Sơ đồ cho MemoryRepository thực hiện Repository. Một test dùng cổng để lưu rồi tìm A. Mã không tồn tại trả `Optional.empty`, tức kết quả vắng có chủ đích. Thay cách lưu vẫn cần giữ nghĩa đó.
+
+### Khi áp dụng
+
+Khi thêm adapter SQL, thống nhất save tạo mới, cập nhật hay ghi theo version. Tách lỗi không tìm thấy khỏi lỗi như database mất kết nối. Trả empty cho lỗi kết nối khiến caller nghĩ đơn chưa tồn tại.
+
+Một màn hình danh sách lớn có thể cần cổng đọc riêng hoặc truy vấn phân trang. Dùng cùng kiểm thử hợp đồng cho bộ nhớ và nơi lưu thật. Phép thử đó chưa thay kiểm tích hợp cho SQL, giao dịch và cạnh tranh.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Find trả empty nghĩa là hệ thống lỗi phải không?
+
+**Đáp án.** Không. Theo hợp đồng bài này, empty nghĩa là không có mã đó. Lỗi kỹ thuật cần cách báo khác.
+
+## Tình huống thực tế
+
+Ứng dụng đặt hàng cần xem đơn theo mã trong môi trường thử nghiệm dù hệ quản trị dữ liệu chưa được kết nối.
 
 ## Thực hành
 

@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Một kiểu riêng gom chính sách kiểm tra và so sánh. Biểu diễn tương đương phải thống nhất với quy tắc nghiệp vụ.
+Một biểu mẫu lấy địa chỉ email. Chuỗi a@ là dữ liệu chưa đủ để lưu.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Thử tạo EmailAddress từ a@example.org và a@.
+2. **Xử lý.** Constructor kiểm đúng một dấu @ và có nội dung ở hai phía.
+3. **Kết quả.** Địa chỉ đầy đủ được nhận, a@ bị từ chối.
+
+**Hiểu theo cách này.** Value object là kiểu riêng cho một giá trị có ý nghĩa. Kiểm cú pháp cơ bản ở đây chưa xác minh hộp thư có thật.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["a@example.org và a@"] --> B["Kiểm hai phía của dấu @"]
+    B --> C["Nhận chuỗi đủ, chặn a@"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Tạo EmailAddress có quy tắc kiểm tra xác định và xác nhận hai gi�
 
 ## Lý thuyết
 
-Value object gói một ý nghĩa của miền vào kiểu riêng, thay vì để mọi hàm tự hiểu một `String`. `EmailAddress` chọn tập chuỗi chấp nhận được và record dùng nội dung để so bằng nhau. Constructor thiết lập điều kiện cho mọi instance.
+### Hiểu thuật ngữ qua ví dụ
 
-Ví dụ chỉ kiểm cấu trúc tối thiểu như vị trí và số lượng dấu @ cùng khoảng trắng. Đây là chính sách đầu vào của bài. Xác minh hộp thư có thật hoặc thuộc về người dùng cần một quy trình bên ngoài kiểu giá trị.
+`String` cho biết dữ liệu là chuỗi, chưa cho biết đây là email hay mã khách. **Value object** là kiểu riêng chứa một giá trị có nghĩa với bài toán. `EmailAddress` gom quy tắc nhận địa chỉ và cách so địa chỉ vào cùng một nơi.
 
-Chuẩn hóa và bình đẳng phải phù hợp nhau. Nếu miền chọn chuẩn hóa phần tên miền, áp dụng trước khi tạo và kiểm nhất quán. Tránh chuyển toàn bộ địa chỉ sang chữ thường một cách mặc định nếu yêu cầu giữ nghĩa của phần trước @.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Dùng kiểu riêng giải quyết primitive obsession khi hai tham số `String` có ý nghĩa khác nhau như mã người dùng và email. Constructor hoặc factory là nơi thống nhất điều kiện nhận. Một phương thức nhận `EmailAddress` có thể trông đợi quy tắc cấu trúc đã được kiểm ở biên.
+Sơ đồ đưa `a@example.org` và `a@` qua bước kiểm hai phía của @. Một bên được tạo, bên thiếu phần sau @ bị chặn. Mọi lối tạo value object dùng cùng phép kiểm.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Tách ba quyết định: chuỗi đúng cú pháp mà ứng dụng chấp nhận, chuẩn hóa dùng để so, và xác minh hộp thư. Kiểm tối thiểu trong notebook cho ví dụ dễ đọc và không phải bộ kiểm đầy đủ. Phạm vi chấp nhận thực tế nên khớp với hệ thống gửi và quy trình xác minh.
+Kiểu của ví dụ chỉ kiểm cấu trúc tối thiểu, gồm đúng một dấu @, hai phần có nội dung và không có khoảng trắng. Nó không biết hộp thư có tồn tại hay thuộc về ai. Xác minh hộp thư là quy trình riêng.
+
+Nếu ứng dụng cần chuẩn hóa để tìm trùng, nêu rõ phần nào được chuẩn hóa. Ví dụ thay đổi hoa thường phần tên miền và thay đổi toàn bộ địa chỉ là hai chính sách khác nhau. Chuẩn hóa phải nhất quán với phép so.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Nếu có hai form nhập email, nên chép regex vào cả hai và bỏ validate ở value object không?
+**Câu hỏi.** Có nên chép kiểm email vào hai form rồi bỏ kiểm tại EmailAddress?
 
-**Đáp án.** Không. Form có thể báo lỗi sớm cho UX, nhưng biên dựng value object cần một quy tắc chung cho mọi đường nhập.
+**Đáp án.** Không. Form có thể báo sớm, nhưng kiểu giá trị cần tự giữ quy tắc dùng chung cho mọi đường nhập.
 
 ## Tình huống thực tế
 

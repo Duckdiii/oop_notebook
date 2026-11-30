@@ -2,7 +2,24 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Trong Java, == so tham chiếu object. equals mô tả bình đẳng theo miền và hashCode phải tương thích.
+Bạn viết “50.000 VND” lên hai tờ giấy riêng. Hai tờ giấy khác nhau nhưng cùng ghi một giá trị.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Tạo hai đối tượng Money cùng số tiền 50.000 và cùng đơn vị VND.
+2. **Xử lý.** Dùng == để hỏi có phải cùng một đối tượng. Dùng equals để hỏi số tiền và đơn vị có giống nhau.
+3. **Kết quả.** == trả false, equals trả true. HashSet giữ một giá trị.
+
+**Hiểu theo cách này.** Tham chiếu trả lời “có phải cùng một object?”. So giá trị trả lời “nội dung có bằng nhau?”.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Hai Money khác nhau cùng ghi 50.000 VND"]
+    A -->|So bằng ==| B["false: khác đối tượng"]
+    A -->|So bằng equals| C["true: cùng giá trị"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +27,27 @@ Dự đoán kết quả của ==, equals và HashSet với hai object cùng giá
 
 ## Lý thuyết
 
-Với kiểu tham chiếu, `==` hỏi hai biến có trỏ đến cùng đối tượng hay không. `equals` có thể định nghĩa bình đẳng theo nội dung. Record sinh `equals` và `hashCode` dựa trên các thành phần khai báo.
+### Hiểu thuật ngữ qua ví dụ
 
-`HashSet` dùng mã băm để khoanh vùng tìm, sau đó dùng `equals` phân biệt các giá trị. Hai object bằng nhau phải có cùng hash code. Hai giá trị khác nhau vẫn có thể trùng mã băm và được phân biệt bằng `equals`.
+Tạo hai đối tượng cùng ghi 50.000 VND. **Cùng tham chiếu** nghĩa là hai biến chỉ đúng một đối tượng. **Bằng theo giá trị** nghĩa là nội dung cần so giống nhau, dù hai đối tượng được tạo riêng.
 
-Hai khoản 50.000 VND được tạo riêng có tham chiếu khác nhưng bằng nhau theo nội dung. Thêm cả hai vào `HashSet` cho một phần tử. Nếu đơn vị tiền khác, cùng con số vẫn biểu diễn giá trị khác.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Đối với kiểu giá trị tiền, kiểm ba trường hợp: cùng số cùng đơn vị, cùng số khác đơn vị và cùng đơn vị khác số. Với record hai thành phần, `equals` và `hashCode` dùng cả hai. `Set` dựa vào bình đẳng nên chọn đúng các thành phần mang nghĩa nghiệp vụ quan trọng hơn chọn thuật toán băm.
+Sơ đồ rẽ thành hai câu hỏi. Với `==`, Java kiểm có cùng đối tượng không nên trả false. Với `equals`, record so số tiền và đơn vị nên trả true. Nếu đơn vị đổi thành USD, cùng con số không còn là cùng giá trị.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Tạo hai object bằng cùng constructor thường cho hai tham chiếu khác nhau. `equals` có thể đúng dù `==` sai. Nếu số tiền dùng `BigDecimal`, `1.0` và `1.00` có cùng thứ tự số học nhưng equals phân biệt scale. Chọn cách biểu diễn hoặc chuẩn hóa phù hợp trước khi dùng nó làm khóa.
+`hashCode()` tạo một số hỗ trợ map hoặc set khoanh vùng tìm kiếm. Hai đối tượng bằng nhau phải có cùng số băm để được tìm trong cùng vùng. Nếu hai đối tượng khác nhau vô tình có cùng số băm, `equals` vẫn phân biệt được.
+
+Record `Money` dùng cả hai thành phần khi so. Nếu biểu diễn tiền bằng `BigDecimal`, lưu ý `1.0` và `1.00` có thể nằm ở cùng giá trị số học nhưng khác nhau theo `equals` vì số chữ số sau dấu thập phân khác.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Hai khóa có hashCode giống nhau có thể cùng tồn tại trong HashSet không?
+**Câu hỏi.** Vì sao thêm hai bản 50.000 VND vào HashSet chỉ còn một phần tử?
 
-**Đáp án.** Có, nếu equals phân biệt chúng. Mã băm trùng chỉ làm tăng số lần cần so.
+**Đáp án.** HashSet thấy chúng bằng nhau theo nội dung và dùng mã băm nhất quán để nhận ra bản đã có.
 
 Đọc thêm. [Hợp đồng Object trong Java 17](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html)
 

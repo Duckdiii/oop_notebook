@@ -2,45 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Sự kiện mô tả điều đã xảy ra. Khi cần phát đáng tin cậy, lưu outbox cùng transaction với thay đổi trạng thái, rồi gửi qua worker.
+Đơn đã xác nhận cần phát sự kiện, nhưng tiến trình có thể dừng giữa lúc lưu và lúc gửi.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Mô phỏng ghi trạng thái cùng mục outbox và kiểm rollback không để lại sự kiện, đồng thời kiểm phía nhận xử lý an toàn khi giao lặp.
+1. **Bắt đầu.** Lệnh xác nhận chuẩn bị trạng thái mới và một sự kiện OrderConfirmed.
+2. **Xử lý.** Ghi hai phần cùng nhau. Nếu ghi lỗi, giữ bản cũ. Nếu ghi được, worker có thể đọc bản ghi chờ gửi sau đó.
+3. **Kết quả.** Ví dụ Java kiểm nhánh ghi lỗi và kiểm hai lượt giao cùng mã chỉ tạo một thông báo. Worker trong hình là phương án triển khai.
 
-## Lý thuyết
-
-Domain event ghi nhận một điều đã xảy ra trong miền, thường dùng tên diễn tả hành động đã hoàn tất. Một sự kiện như `OrderConfirmed` có thể được chuyển thành thông điệp tích hợp sau khi trạng thái đã được commit.
-
-Transactional outbox ghi thay đổi nghiệp vụ và một bản ghi chờ phát trong cùng giao dịch. Worker gửi sau commit. Nếu tiến trình dừng sau khi gửi nhưng trước khi đánh dấu đã gửi, worker có thể giao lại, nên phía nhận cần nhận diện mã sự kiện ổn định.
-
-Ví dụ gộp trạng thái và outbox vào snapshot bộ nhớ để quan sát lỗi trước khi công bố. Với hệ thật, test rollback transaction và cơ chế giao lại bằng adapter bền vững. Khi xử lý thông điệp, lưu dấu đã nhận cùng hiệu ứng của consumer nếu cần tính nguyên tử.
-
-### Cơ chế và hợp đồng
-
-Command yêu cầu một hành động có thể bị từ chối, còn event xác nhận điều đã xảy ra. `ConfirmOrder` là yêu cầu và `OrderConfirmed` là sự kiện. Khi đưa sự kiện ra ngoài, thêm mã sự kiện và thông tin schema mà consumer cần để xử lý khi giao lại hoặc triển khai không cùng lúc.
-
-### Đối chiếu thiết kế
-
-Ba mốc quan trọng là trước commit, sau commit trước publish, và sau publish trước xác nhận đã gửi. Outbox tránh mất ý định phát ở mốc giữa bằng cách lưu cùng giao dịch. Mốc cuối vẫn có thể giao lặp. Consumer cần lưu dấu xử lý cùng hiệu ứng nếu yêu cầu nhất quán, hoặc áp dụng khóa lũy đẳng ở hệ thống nhận.
-
-| Tiến trình dừng ở đâu? | Điều cần quan sát khi chạy lại |
-| --- | --- |
-| Trước commit | Đơn và bản ghi chờ phát đều chưa được công bố. |
-| Sau commit, trước gửi | Worker còn bản ghi chờ phát để tiếp tục. |
-| Sau gửi, trước đánh dấu | Có thể gửi lại. Consumer phải xử lý cùng mã mà không tạo tác dụng lần hai. |
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Worker đã gửi rồi dừng trước khi đánh dấu đã gửi. Lần khởi động lại có thể phát cùng event không?
-
-**Đáp án.** Có. Đây là lý do dùng event ID ổn định và thiết kế phía nhận chịu được giao lặp.
-
-Đọc thêm. [Transactional Outbox trên Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/databases/guide/transactional-out-box-cosmos)
-
-## Tình huống thực tế
-
-Sau khi xác nhận đơn, dịch vụ gửi thông báo. Ghi đơn có thể thành công trong lúc broker tạm ngừng, nên yêu cầu gửi cần được lưu để thử lại.
+**Hiểu theo cách này.** Outbox là nơi giữ bản ghi cần gửi sau khi giao dịch lưu đơn đã hoàn tất.
 
 ## Sơ đồ minh họa
 
@@ -67,6 +37,46 @@ sequenceDiagram
         C->>C: Kiểm mã sự kiện và xử lý một lần
     end
 ```
+
+## Mục tiêu học
+
+Mô phỏng ghi trạng thái cùng mục outbox và kiểm rollback không để lại sự kiện, đồng thời kiểm phía nhận xử lý an toàn khi giao lặp.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Transactional outbox là cách lưu thay đổi nghiệp vụ và một bản ghi sự kiện chờ gửi trong cùng giao dịch. Ví dụ xác nhận đơn đồng thời ghi `OrderConfirmed`. Sau khi giao dịch thành công, một tiến trình riêng mới lấy sự kiện đó để gửi.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Lần theo sơ đồ từ lệnh qua bước lưu đơn và outbox trong cùng giao dịch, rồi từ outbox qua worker đến broker và bên nhận. Java của bài dùng một ảnh chụp trạng thái để minh họa bước lưu chung. Worker và broker thuộc luồng triển khai trên sơ đồ.
+
+### Khi áp dụng
+
+Nếu tiến trình chết trước khi giao dịch hoàn tất, cả đơn lẫn sự kiện chưa được lưu. Nếu chết sau khi lưu mà trước khi gửi, worker có thể đọc sự kiện đang chờ và thử lại. Đây là lý do cần lưu dấu vết gửi cùng thay đổi nghiệp vụ.
+
+Nếu gửi xong mà chết trước khi đánh dấu đã gửi, worker có thể gửi lại. Dùng ID sự kiện ổn định để bên nhận xử lý lặp an toàn. Trong triển khai thật, đơn và outbox phải dùng cùng giao dịch của kho.
+
+| Tiến trình dừng ở đâu? | Điều cần quan sát khi chạy lại |
+| --- | --- |
+| Trước commit | Đơn và bản ghi chờ phát đều chưa được công bố. |
+| Sau commit, trước gửi | Worker còn bản ghi chờ phát để tiếp tục. |
+| Sau gửi, trước đánh dấu | Có thể gửi lại. Consumer phải xử lý cùng mã mà không tạo tác dụng lần hai. |
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Đơn đã xác nhận nhưng tiến trình dừng trước lúc gửi thì chuyện gì xảy ra?
+
+**Đáp án.** Sự kiện vẫn nằm trong outbox đã lưu. Worker có thể đọc và gửi trong lần xử lý tiếp theo.
+
+Đọc thêm. [Transactional Outbox trên Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/databases/guide/transactional-out-box-cosmos)
+
+## Tình huống thực tế
+
+Sau khi xác nhận đơn, dịch vụ gửi thông báo. Ghi đơn có thể thành công trong lúc broker tạm ngừng, nên yêu cầu gửi cần được lưu để thử lại.
 
 ## Thực hành
 

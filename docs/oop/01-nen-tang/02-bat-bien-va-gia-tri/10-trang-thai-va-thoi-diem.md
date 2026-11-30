@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Truyền thời điểm vào thao tác giúp kiểm tra quy tắc hết hạn ngay tại ranh giới.
+Vé hết hạn đúng 10:00. Máy quét cần biết có cho vào ở chính thời điểm đó không.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Chọn mốc hết hạn 10:00 UTC.
+2. **Xử lý.** So thời điểm quét với mốc này. Quy tắc của bài chỉ nhận nếu còn sớm hơn.
+3. **Kết quả.** Ngay trước 10:00 thì được vào. Đúng 10:00 và sau đó đều bị chặn.
+
+**Hiểu theo cách này.** Instant là một mốc thời gian cụ thể. Dùng cùng mốc giúp các máy ở múi giờ khác nhau đưa ra cùng quyết định.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Vé hết hạn 10:00 UTC"] --> B["So giờ quét với hạn"]
+    B --> C["Đúng 10:00 thì hết hạn"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Kiểm tra vé còn hiệu lực ngay trước hạn và hết hiệu lực ngay
 
 ## Lý thuyết
 
-`Instant` biểu diễn một mốc trên trục thời gian. Hai máy có thể hiển thị giờ địa phương khác nhau cho cùng một instant. Chuyển về instant trước khi kiểm hạn giúp phép so không phụ thuộc máy gọi.
+### Hiểu thuật ngữ qua ví dụ
 
-Bài dùng quy ước còn hiệu lực khi `now.isBefore(expiresAt)`. Đây là nửa khoảng kết thúc mở. Ngay đúng mốc expiresAt, kết quả là hết hạn. Truyền `now` vào phương thức giúp tái tạo chính xác các mốc cần thử.
+Vé hết hạn lúc 10 giờ UTC. **Instant** là cách ghi một thời điểm trên cùng một trục thời gian. Máy ở hai múi giờ có thể hiển thị giờ khác nhau, nhưng vẫn so được với cùng một mốc.
 
-Với hạn 10:00 UTC, 09:59:59.999999999 vẫn hợp lệ còn 10:00:00 thì hết hạn. Nếu nghiệp vụ quy định theo ngày địa phương, chọn múi giờ trước khi đổi ngày sang mốc so sánh.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Vé có hai chiều mô hình khác nhau: định danh vé và hiệu lực theo thời gian. Bản Java của notebook minh họa hiệu lực bằng `Instant`. Bài nguồn minh họa kiểu dữ liệu lớp bằng bộ đếm tạo mã. Trường instance giữ mã từng vé, còn bộ đếm `static` nếu có được dùng chung trong phạm vi lớp đã nạp.
+Trong sơ đồ, ô giữa hỏi lúc quét có sớm hơn lúc hết hạn không. `now.isBefore(expiresAt)` trả true ngay trước 10 giờ và false đúng 10 giờ. Vì vậy ô cuối ghi hết hạn ở chính mốc này. Đây là một lựa chọn nghiệp vụ khá phổ biến nhưng cần nêu rõ.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Bộ đếm đơn lẻ trong JVM có thể cấp số cho ví dụ. Nếu nhiều luồng, cần tránh hai lần tăng trùng. Nếu nhiều tiến trình hoặc cần mã tồn tại qua khởi động lại, dùng nguồn định danh bền vững. Quy tắc hết hạn vẫn nên so hai instant và độc lập với cách cấp mã.
+Cho người gọi truyền thời điểm quét giúp kiểm ba ca trước hạn, đúng hạn và sau hạn một cách lặp lại. Nếu yêu cầu là hết hạn cuối một ngày địa phương, xác định múi giờ của ngày đó rồi mới đổi ra instant để so.
+
+Cách cấp mã vé là quy tắc khác với thời hạn vé. Bộ đếm `static` trong bài nguồn có thể cấp số trong một tiến trình. Nếu cần giữ mã qua lần khởi động lại hoặc nhiều máy cùng cấp, chọn nguồn định danh bền vững hơn.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Nếu khởi động lại tiến trình, bộ đếm static vừa dùng có tự tiếp tục từ giá trị đã cấp không?
+**Câu hỏi.** Nếu vé phải được nhận đúng 10 giờ, có thể giữ nguyên `isBefore` không?
 
-**Đáp án.** Không. Dữ liệu lớp khởi tạo lại. Mã cần tính duy nhất dài hạn phải được cấp hoặc lưu bằng cơ chế phù hợp.
+**Đáp án.** Không. Phải đổi điều kiện cho phép bằng mốc và bổ sung phép thử đúng ranh giới đó.
 
 ## Tình huống thực tế
 

@@ -2,39 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Một adapter dịch mã và nghĩa của hệ thống ngoài thành ngôn ngữ nội bộ. Giá trị chưa biết cần chính sách xử lý rõ.
+Hãng giao hàng trả DROP_OK. Ứng dụng của bạn gọi trạng thái đó là DELIVERED.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Ánh xạ hai trạng thái hãng giao sang kiểu nội bộ và trả lỗi có nhà cung cấp, mã gốc khi gặp giá trị lạ.
+1. **Bắt đầu.** Nhận một mã từ hãng ở biên tích hợp.
+2. **Xử lý.** fromCourier tra quy tắc chuyển đổi. Nó nhận DROP_OK, còn mã WHAT chưa có ánh xạ.
+3. **Kết quả.** DROP_OK thành DELIVERED. WHAT trở thành UnknownCode để xử lý rõ.
 
-## Lý thuyết
-
-Anti-corruption Layer bảo vệ mô hình nội bộ khỏi việc phải sử dụng trực tiếp các kiểu và khái niệm của hệ thống khác. Nó có thể gồm mapper, adapter hoặc dịch vụ nhỏ, tùy độ phức tạp của việc dịch.
-
-Ví dụ dịch mã của hãng giao sang `ShippingStatus`. Mã chưa biết trả `UnknownCode` có tên nhà cung cấp và mã gốc. Nhờ vậy, miền giữ tập trạng thái có nghĩa, còn nhóm tích hợp có đủ dữ liệu để chẩn đoán.
-
-Dịch đúng có thể cần tập hợp nhiều trường hoặc xử lý cả lỗi, giờ và đơn vị. Đặt test hợp đồng tại biên với các ví dụ đã biết và phiên bản mới. Quy định rõ mã lạ bị từ chối, chờ xử lý hay ánh xạ thành trạng thái riêng.
-
-### Cơ chế và hợp đồng
-
-Lớp chống nhiễm chuyển đổi cả ngữ nghĩa lẫn hình dạng. Mã `DROP_OK` có thể là giao thành công. Mã `ON_ROUTE` là đang giao. Cần quy định mã lạ, đơn vị, múi giờ, ID ngoài và lý do lỗi tại một ranh giới để lõi không suy đoán mã đối tác.
-
-### Đối chiếu thiết kế
-
-Khi đối tác thêm mã, kiểm xem có thể ánh xạ đúng vào enum miền hay cần luồng xử lý thủ công. Tránh ép mã không biết thành trạng thái thành công. Contract test dùng fixture cả phiên bản cũ, mã chưa biết và dữ liệu thiếu. Log có thể giữ mã gốc để chẩn đoán mà không biến thành luật miền.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Có nên dùng phép so thứ tự các mã ngoài để tự đoán trạng thái mới không?
-
-**Đáp án.** Không nếu hợp đồng của đối tác không công bố thứ tự. Dùng bảng ánh xạ đã xác nhận và đường xử lý mã lạ rõ ràng.
-
-Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
-
-## Tình huống thực tế
-
-Một hãng vận chuyển dùng DROP_OK cho giao thành công, trong khi hệ thống đơn hàng dùng DELIVERED. Hãng có thể bổ sung mã mới.
+**Hiểu theo cách này.** Lớp chống nhiễm dịch tiếng nói của bên ngoài sang tiếng nói trong ứng dụng.
 
 ## Sơ đồ minh họa
 
@@ -47,6 +23,40 @@ flowchart LR
     M -->|DROP_OK| D["Mapped: DELIVERED"]
     M -->|Mã khác| U["UnknownCode: nhà cung cấp và mã gốc"]
 ```
+
+## Mục tiêu học
+
+Ánh xạ hai trạng thái hãng giao sang kiểu nội bộ và trả lỗi có nhà cung cấp, mã gốc khi gặp giá trị lạ.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Anti-corruption layer, viết tắt ACL, là lớp chuyển ý nghĩa giữa hệ thống bên ngoài và mô hình của mình. Nhà vận chuyển gửi mã `ON_ROUTE` hoặc `DROP_OK`. Quy tắc của ứng dụng dùng trạng thái nội bộ sau khi lớp chuyển đổi hiểu mã đó.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Theo sơ đồ, mã từ nhà cung cấp đi qua adapter dịch nghĩa rồi mới tới mô hình vận chuyển. Mã biết trước được chuyển sang enum tương ứng. Mã chưa biết đi vào đường lỗi có giữ mã gốc để điều tra.
+
+### Khi áp dụng
+
+DTO chỉ mang dữ liệu qua ranh giới. ACL còn quyết định mã đó tương ứng với khái niệm nào và cách xử lý khi không chuyển được. Nếu nhiều nhà cung cấp dùng tên khác nhau, có thể giữ bảng chuyển đổi ở adapter của từng bên.
+
+Cần thử cả mã đúng lẫn mã mới chưa biết. Gán bừa mã lạ thành đã giao có thể khiến hệ thống gửi xác nhận sai. Giữ mã gốc hỗ trợ bổ sung quy tắc khi đã xác minh ý nghĩa.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Nhà vận chuyển thêm mã mới mà ứng dụng chưa hiểu, đường nào chạy?
+
+**Đáp án.** Adapter báo trường hợp chưa ánh xạ và giữ mã gốc. Nghiệp vụ chưa nhận trạng thái đã suy đoán.
+
+Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
+
+## Tình huống thực tế
+
+Một hãng vận chuyển dùng DROP_OK cho giao thành công, trong khi hệ thống đơn hàng dùng DELIVERED. Hãng có thể bổ sung mã mới.
 
 ## Thực hành
 

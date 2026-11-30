@@ -2,37 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Chia giao diện theo nhu cầu của người gọi. Màn hình chỉ đọc có thể phụ thuộc vào thao tác tìm.
+Nhân viên tổng đài cần tra đơn nhưng màn hình này không có chức năng sửa.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Cho màn hình chỉ phụ thuộc OrderReader và kiểm tra cả kết quả tìm thấy lẫn không tìm thấy.
+1. **Bắt đầu.** Đưa một OrderReader vào OrderScreen.
+2. **Xử lý.** Màn hình gọi find(id) để tra A hoặc B. Nó chỉ cần thao tác đọc.
+3. **Kết quả.** A hiện Keyboard, B hiện Not found.
 
-## Lý thuyết
-
-Interface Segregation thiết kế hợp đồng theo cách từng caller dùng. Màn hình tra cứu cần `OrderReader`, còn luồng lưu có thể cần `OrderWriter`. Hai vai trò có thể được cùng một adapter triển khai khi adapter có đủ quyền.
-
-Tách interface giúp caller chỉ được thấy thao tác liên quan. Adapter chỉ đọc không phải xây phương thức ghi giả. Điều này cũng giảm số phụ thuộc cần giả lập khi test màn hình.
-
-Chia quá nhỏ thành một interface cho mỗi phương thức có thể làm việc lắp ghép khó theo dõi. Gom những thao tác mà cùng nhóm caller thường dùng, rồi chỉ tách khi quyền hoặc lý do thay đổi khác nhau.
-
-### Cơ chế và hợp đồng
-
-Tách interface theo caller sử dụng dữ liệu, không theo số phương thức tùy ý. Màn hình cần find, luồng ghi cần save, còn công cụ quản trị có thể dùng cả hai. Một adapter vẫn có thể triển khai hai interface để tái sử dụng cài đặt mà kiểu của caller giữ quyền hẹp.
-
-### Đối chiếu thiết kế
-
-Nếu một thao tác bắt đầu vừa đọc vừa ghi trong cùng ranh giới nghiệp vụ, có thể nhận cả hai cổng hoặc dùng hợp đồng hợp lý cho use case đó. Tách quá nhỏ làm tăng wiring và không giúp gì nếu mọi caller đều cần mọi phương thức. Quan sát quyền, luồng thay đổi và nhu cầu test.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Một adapter có cả find và save có thể phục vụ màn hình chỉ nhận OrderReader không?
-
-**Đáp án.** Có. Kiểu OrderReader chỉ công bố thao tác dùng để đọc. Bản cài đặt phía sau có thể có thêm khả năng.
-
-## Tình huống thực tế
-
-Màn hình tra cứu đơn cho tổng đài chỉ cần đọc thông tin đơn. Adapter dùng cho màn hình có thể trỏ đến bản sao chỉ đọc.
+**Hiểu theo cách này.** Interface Segregation nghĩa là cho mỗi nơi dùng đúng phần giao diện nó cần. Màn hình tra cứu chỉ nhận quyền đọc.
 
 ## Sơ đồ minh họa
 
@@ -53,6 +31,38 @@ classDiagram
     }
     OrderScreen --> "1" OrderReader : chỉ đọc
 ```
+
+## Mục tiêu học
+
+Cho màn hình chỉ phụ thuộc OrderReader và kiểm tra cả kết quả tìm thấy lẫn không tìm thấy.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Nhân viên tổng đài chỉ cần xem đơn. **Interface Segregation** là tách hợp đồng theo việc từng nơi cần làm. Màn hình nhận OrderReader để đọc, còn luồng lưu có thể dùng OrderWriter.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Sơ đồ chỉ vẽ mũi tên từ màn hình tới OrderReader. Khi tra A, màn hình nhận Keyboard. Khi tra mã B chưa có, nó chọn Not found. OrderWriter tồn tại bên cạnh cho nhu cầu ghi, không tham gia hai ca đọc đó.
+
+### Khi áp dụng
+
+Một adapter có thể cài cả hai interface và giữ dữ liệu chung một chỗ. Kiểu được đưa vào màn hình chỉ công bố khả năng đọc. Nếu buộc kho chỉ đọc cài save rồi ném lỗi, mọi caller dễ tưởng thao tác ghi là được hỗ trợ.
+
+Tách theo quyền và use case thay vì đếm số phương thức. Nếu toàn bộ caller cần cùng nhóm thao tác, gom lại có thể rõ hơn. Khi test màn hình, chỉ cần chuẩn bị khả năng tìm.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Một adapter có cả đọc và ghi có dùng được cho màn hình không?
+
+**Đáp án.** Có. Màn hình nhận qua OrderReader và chỉ dựa vào phần đọc.
+
+## Tình huống thực tế
+
+Màn hình tra cứu đơn cho tổng đài chỉ cần đọc thông tin đơn. Adapter dùng cho màn hình có thể trỏ đến bản sao chỉ đọc.
 
 ## Thực hành
 

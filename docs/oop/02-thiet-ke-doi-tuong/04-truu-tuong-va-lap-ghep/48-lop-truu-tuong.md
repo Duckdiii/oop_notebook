@@ -2,7 +2,34 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Dùng lớp trừu tượng khi các subtype cùng chia sẻ trạng thái, bất biến hoặc quy trình ổn định.
+Gói cơ bản và gói nâng cao hết hạn theo cùng cách nhưng có giá khác.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Tạo Basic và Premium với cùng ngày hết hạn.
+2. **Xử lý.** Cả hai dùng activeOn() của Plan. Phép tính giá do mỗi loại cung cấp.
+3. **Kết quả.** Cả hai còn hiệu lực ngày trước hạn và hết hiệu lực đúng mốc.
+
+**Hiểu theo cách này.** Lớp trừu tượng giữ phần dùng chung và yêu cầu lớp cụ thể điền phần còn thiếu.
+
+## Sơ đồ minh họa
+
+```mermaid
+classDiagram
+    class Plan {
+        <<abstract>>
+        activeOn(date)
+        monthlyPrice()
+    }
+    class Basic {
+        monthlyPrice()
+    }
+    class Premium {
+        monthlyPrice()
+    }
+    Plan <|-- Basic
+    Plan <|-- Premium
+```
 
 ## Mục tiêu học
 
@@ -10,25 +37,27 @@ Chia sẻ phép kiểm tra hạn trong Plan và chứng minh hai subtype tính g
 
 ## Lý thuyết
 
-Lớp trừu tượng có thể giữ trạng thái và cài một phần hành vi nhưng không được trực tiếp tạo bằng `new`. Nó thích hợp khi nhiều subtype thực sự dùng chung bất biến hoặc quy trình. Lớp cụ thể phải cài các phương thức trừu tượng còn thiếu.
+### Hiểu thuật ngữ qua ví dụ
 
-Trong `Plan`, constructor giữ ngày hết hạn, còn `activeOn` áp dụng cùng quy tắc cho mọi gói. `monthlyPrice` là điểm khác nhau. Điều này phân tách hành vi ổn định với phần cần từng loại tự chọn.
+Gói Basic và Premium cùng có hạn. Chúng khác cách tính giá. **Lớp trừu tượng** giữ phần làm chung nhưng để lại phần lớp cụ thể phải điền. Ta dùng biến kiểu Plan được, còn khi tạo cần một gói cụ thể.
 
-Lớp trừu tượng có thể cho caller làm việc qua một kiểu chung mà vẫn có cài đặt dùng lại. Nếu loại mới chỉ chia sẻ một vai trò và không cần trạng thái hay quy trình chung, một interface thường nhẹ hơn.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Abstract class phù hợp khi kiểu cha có ý nghĩa nhưng cần thông tin subtype để hoàn thành hành vi. Constructor cha vẫn chạy mỗi khi dựng subtype. Nó có thể cất trạng thái chung và từ chối dữ liệu làm hỏng hợp đồng.
+Nhìn sơ đồ, Basic và Premium đều đi lên Plan. Phương thức `activeOn` ở Plan dùng chung quy tắc ngày. `monthlyPrice` ở hai nhánh cho giá khác. Tại đúng mốc hết hạn, cả hai dừng hiệu lực.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-`Plan.activeOn` dùng ngày kết thúc chung, còn giá tháng phải do kiểu cụ thể cung cấp. Giữ activeOn final khi mọi subtype phải dùng đúng ranh giới ngày. Bản cài đặt mới có thể mở rộng phép tính giá mà không cần thêm nhánh trong caller.
+Constructor của Plan vẫn chạy khi tạo gói con và có thể giữ dữ liệu chung. Nếu mọi loại phải tính hạn giống nhau, có thể giữ activeOn final. Chọn một điểm mở rộng phù hợp cho giá mà không trao quyền đổi quy tắc ngày.
+
+Nếu một kiểu khác chỉ có khả năng báo giá nhưng không dùng chung ngày hết hạn, dùng interface hoặc một đối tượng tính giá riêng phù hợp hơn ép nó làm con của Plan.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Khai báo `Plan p = new Basic(...)` có hợp lệ dù Plan abstract không?
+**Câu hỏi.** `Plan p = new Basic(...)` có hợp lệ không?
 
-**Đáp án.** Có. Biến mang kiểu cha, còn đối tượng được tạo là Basic cụ thể.
+**Đáp án.** Có. Biến dùng kiểu chung. Đối tượng thực tế được tạo từ Basic, lớp có đủ cài đặt.
 
 Đọc thêm. [Đặc tả Java 17 về lớp](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html)
 

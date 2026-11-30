@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Constructor thiết lập bất biến, tức điều kiện mỗi đối tượng hợp lệ luôn thỏa.
+Sổ điểm phải lưu được cả điểm 0 lẫn điểm 10, nhưng điểm 11 là dữ liệu sai.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Yêu cầu tạo hồ sơ S1, điểm 0.
+2. **Xử lý.** Lúc tạo, Java chạy constructor để kiểm mã và điểm. Điểm 0 thỏa từ 0 đến 10.
+3. **Kết quả.** Hồ sơ S1 được tạo. Với điểm 11, thao tác báo lỗi và không trả về hồ sơ.
+
+**Hiểu theo cách này.** Constructor là đoạn chạy lúc tạo đối tượng. Điều kiện điểm luôn nằm từ 0 đến 10 là một bất biến.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Mã S1, điểm 0 hoặc 11"] --> B["Kiểm từ 0 đến 10"]
+    B --> C["0 được nhận, 11 bị chặn"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Viết constructor chỉ tạo hồ sơ có mã hợp lệ và điểm từ 0 đ
 
 ## Lý thuyết
 
-Bất biến của lớp là điều kiện mọi đối tượng hợp lệ phải giữ sau khi tạo và sau mỗi thao tác công khai. Với hồ sơ điểm, mã cần có nội dung và miền giá trị điểm là đoạn đóng từ 0 đến 10.
+### Hiểu thuật ngữ qua ví dụ
 
-Constructor là điểm thiết lập trạng thái đầu tiên. Compact constructor của record kiểm tra các tham số trước khi Java gán chúng cho các thành phần. Nếu ném ngoại lệ, lời gọi tạo đối tượng không trả về một hồ sơ để caller sử dụng.
+Khi bạn viết `new Student("S1", 0)`, Java chạy một đoạn tạo hồ sơ gọi là **constructor**. Đoạn này phải bảo đảm hồ sơ có mã và điểm nằm từ 0 đến 10. Điều kiện phải luôn đúng với hồ sơ hợp lệ được gọi là **bất biến**.
 
-Với điều kiện `score < 0 || score > 10`, hai đầu mút 0 và 10 đều hợp lệ. `isBlank()` loại cả chuỗi chỉ có khoảng trắng. Nếu kiểu về sau cho sửa điểm, thao tác sửa cũng phải giữ miền giá trị đã chọn.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Bất biến trả lời cái gì luôn đúng trên một hồ sơ. `0 <= score && score <= 10` là bất biến. `score >= passingScore` là câu hỏi nghiệp vụ và điểm rớt vẫn có thể hợp lệ. Một phương thức `summary()` có thể gọi `isPassed()` trên cùng instance thay vì nhúng lại ngưỡng, giúp đổi ngưỡng ở một nơi.
+Ô đầu đưa hai điểm 0 và 11 qua cùng một phép kiểm. Ô cuối cho thấy 0 được nhận còn 11 bị loại. Với Java, điều kiện từ chối là `score < 0 || score > 10`, nên 10 cũng được nhận. Constructor báo lỗi trước khi trả hồ sơ ra ngoài.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Constructor nên kiểm trạng thái cần tồn tại suốt vòng đời. Quy tắc phụ thuộc lớp học hoặc một ngày cụ thể có thể thuộc policy bên ngoài. Với số nguyên, cận dưới và cận trên cần test riêng. Nếu thêm điểm lẻ bằng double, NaN sẽ cần kiểm tường minh vì hai phép so thứ tự đơn giản không bắt được nó.
+Trong record, phần constructor viết gọn có thể kiểm tham số trước khi Java gán chúng cho các trường. `isBlank()` giúp loại cả mã chỉ có dấu cách. Nếu sau này cho sửa điểm, phương thức sửa cũng cần kiểm như lúc tạo.
+
+Điểm hợp lệ và điểm đậu là hai chuyện khác nhau. Điểm 4 là dữ liệu hợp lệ dù ngưỡng đậu là 5. Nếu trường thay đổi ngưỡng đậu, đổi quy tắc xét đậu mà không đổi điều kiện dùng để lưu hồ sơ.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Có nên chặn tạo hồ sơ điểm 4 nếu ngưỡng đạt là 5?
+**Câu hỏi.** Điểm 0 và điểm 10 có bị loại không?
 
-**Đáp án.** Không. Điểm 4 nằm trong miền hợp lệ. Quy tắc đạt hay không được quyết định riêng bằng hành vi hoặc policy.
+**Đáp án.** Không. Hai số này là hai đầu mút hợp lệ. Âm một và 11 mới nằm ngoài khoảng.
 
 Đọc thêm. [Đặc tả Java 17 về lớp](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html)
 

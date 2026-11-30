@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Result có kiểu phù hợp với kết quả nghiệp vụ thường gặp. Exception truyền lỗi kỹ thuật bất thường tới tầng có cách phục hồi.
+Màn hình bán vé cần phân biệt hết chỗ với mất kết nối kho.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Thử kho báo còn 1 chỗ, rồi kho báo 0 chỗ.
+2. **Xử lý.** Hai con số đi qua cùng phép kiểm. Một lần kho ném lỗi được xử lý theo đường ngoại lệ.
+3. **Kết quả.** 0 chỗ trả SOLD_OUT. Mất kết nối không biến thành thông báo hết vé.
+
+**Hiểu theo cách này.** Result phù hợp với kết cục thường gặp. Exception báo hành vi không hoàn tất vì lỗi cần xử lý riêng.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Kho báo 0 hoặc ném lỗi"] --> B["Tách hai loại kết quả"]
+    B --> C["SOLD_OUT hoặc lỗi kỹ thuật"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Biểu diễn hết chỗ bằng giá trị kết quả và giữ lỗi hạ t�
 
 ## Lý thuyết
 
-Result biểu diễn các kết cục dự kiến bằng kiểu mà caller xử lý như luồng bình thường. Exception truyền một lỗi sang nơi có đủ thông tin để xử lý hoặc phục hồi. Ranh giới giữa hai loại phụ thuộc hợp đồng của use case.
+### Hiểu thuật ngữ qua ví dụ
 
-Hết vé là kết cục hợp lệ nên trả `SOLD_OUT`. Mất kết nối kho khiến ứng dụng chưa biết còn vé hay không. Truyền lỗi hạ tầng giúp tầng trên chọn thử lại hoặc báo trạng thái chưa xác định.
+Result là giá trị mô tả kết quả nghiệp vụ mà người gọi có thể dự đoán. Khách đặt vé khi còn 0 ghế nhận kết quả hết chỗ. Kho dữ liệu không truy cập được là sự cố kỹ thuật và cần đường xử lý lỗi riêng.
 
-Có thể dùng enum cho tập kết quả đơn giản, hoặc các kiểu có dữ liệu đi kèm khi cần lý do. Tránh bắt ngoại lệ rộng rồi gán cùng một kết quả nghiệp vụ, vì caller sẽ không biết đã xảy ra sự cố nào.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Result mô hình hóa các kết quả dự kiến như được đặt hoặc hết chỗ. Kiểu có thể mang lý do và buộc caller xét từng nhánh. Exception dùng khi không thể hoàn tất hành vi đã cam kết, hoặc để chuyển lỗi qua những tầng thiếu ngữ cảnh phục hồi.
+Sơ đồ đặt hai tình huống cạnh nhau: kho báo 0 thì nhận kết quả hết chỗ, còn kho ném lỗi thì xử lý như sự cố kỹ thuật. Chương trình chưa biết số ghế trong tình huống thứ hai. Mã Java còn thử trường hợp còn một ghế và đặt thành công.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Chọn theo mức thường gặp và nơi xử lý. Hết chỗ trả kết quả để UI hiển thị. Mất kết nối không đồng nghĩa hết chỗ, nên có thể đưa lỗi kỹ thuật cho tầng retry. Cả Result và exception đều cần hợp đồng rõ. Bắt quá rộng và bỏ nguyên nhân khiến việc khôi phục mù mờ.
+Dùng kết quả có tên rõ để phía hiển thị chọn đúng thông báo hoặc bước tiếp theo. Exception có thể mang nguyên nhân kỹ thuật để phía xử lý phục hồi, ghi nhận hoặc báo dịch vụ tạm thời lỗi.
+
+Ranh giới phụ thuộc vào hợp đồng. Chọn cách biểu diễn sao cho phía gọi phân biệt được một từ chối có nghĩa nghiệp vụ với tình trạng chương trình chưa thể đưa ra quyết định.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Nếu query kho thất bại, trả SOLD_OUT có làm API đơn giản hơn theo hướng hữu ích không?
+**Câu hỏi.** Vì sao kho mất kết nối không nên trả hết chỗ?
 
-**Đáp án.** Không. Nó báo một kết cục nghiệp vụ chưa được xác minh và ngăn caller chọn thử lại đúng cách.
+**Đáp án.** Chương trình chưa xác định được số ghế. Trả hết chỗ sẽ đưa người dùng một kết luận sai về dữ liệu.
 
 ## Tình huống thực tế
 

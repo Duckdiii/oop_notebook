@@ -2,7 +2,24 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Khoảng thời gian yêu cầu start nhỏ hơn end. Kiểm tra cả cặp trong một thao tác.
+Phòng họp được đặt 9–10 giờ. Bạn muốn đặt tiếp 10–11 giờ.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Tạo hai khoảng [9, 10) và [10, 11).
+2. **Xử lý.** Hai khoảng dùng quy ước không tính mốc kết thúc, nên giờ 10 không thuộc ca thứ nhất.
+3. **Kết quả.** Hai ca không trùng. Một khoảng có giờ bắt đầu bằng giờ kết thúc bị từ chối.
+
+**Hiểu theo cách này.** Bất biến nhiều trường kiểm các giá trị trong quan hệ với nhau. Mỗi giờ riêng có thể hợp lệ nhưng cặp giờ mới quyết định.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart LR
+    A["Ca A: 09:00 đến trước 10:00"] --> B["10:00 là điểm giáp nhau"]
+    B --> C["Ca B: 10:00 đến trước 11:00"]
+    B --> D["10:00 chỉ thuộc ca B"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +27,27 @@ Tạo khoảng thời gian hợp lệ và xác định chính xác giao nhau the
 
 ## Lý thuyết
 
-Một bất biến nhiều trường mô tả quan hệ giữa chúng. Lịch cần start nhỏ hơn end, nên hai giá trị phải được kiểm như một cặp. Hai setter độc lập có thể tạo một khoảng đảo dù mỗi mốc riêng có vẻ hợp lệ.
+### Hiểu thuật ngữ qua ví dụ
 
-Với nửa khoảng `[start, end)`, đầu được tính và cuối không được tính. Hai khoảng giao nhau nếu đầu mỗi khoảng nhỏ hơn cuối khoảng kia. Điều kiện này xử lý cả trường hợp một khoảng nằm hoàn toàn trong khoảng còn lại.
+Hai giờ 9 và 10 đều là số hợp lệ, nhưng khoảng 10–9 không hợp lệ. **Bất biến nhiều trường** là quy tắc cần nhìn các giá trị cùng nhau, ở đây giờ đầu phải nhỏ hơn giờ cuối.
 
-Hai ca [9, 10) và [10, 11) chạm ở 10 nhưng được đặt liền kề. Hai ca [9, 10) và [8, 11) giao nhau. Với giờ thật, chọn kiểu thời gian và quy ước múi giờ trước khi kiểm.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Khoảng thời gian có hai đầu, nên quy tắc chỉnh sửa cần xem cặp mới. Một thao tác `reschedule(newStart, newEnd)` kiểm cặp và cập nhật cùng lúc. Hai setter riêng có thể chặn một thay đổi hợp lệ ở bước trung gian, ví dụ dời [9,10) thành [11,12) lần lượt theo từng trường.
+Sơ đồ lấy ca 09:00 đến trước 10:00 và ca 10:00 đến trước 11:00. Điểm 10:00 chỉ thuộc ca sau. Cách ghi `[9, 10)` nghĩa là tính đầu 9 và loại cuối 10.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Điều kiện giao nhau của hai khoảng nửa mở là `startA < endB && startB < endA`. Có thể suy từ phủ định của tách rời: A kết thúc trước hoặc đúng lúc B bắt đầu, hoặc ngược lại. Quy ước cuối mở phải được dùng cả khi đọc dữ liệu lẫn tính trùng.
+Hai khoảng A, B trùng nếu đầu A nhỏ hơn cuối B và đầu B nhỏ hơn cuối A. Phép so chặt giúp hai ca chạm biên không trùng. Constructor chặn khoảng có hai đầu bằng nhau trước khi dùng quy tắc này.
+
+Nếu muốn dời [9,10) sang [11,12), cập nhật từng đầu có thể tạo trạng thái trung gian sai. Dùng thao tác nhận cả cặp giờ mới. Với thời gian thật, thống nhất múi giờ và quy ước cuối mở trước khi so.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Khoảng [9,10) và [10,10) có thể cùng tồn tại không?
+**Câu hỏi.** [9,10) và [10,11) có giành nhau mốc 10 không?
 
-**Đáp án.** Theo constructor của bài, khoảng thứ hai bị từ chối vì start phải nhỏ hơn end. Khoảng [10,11) thì hợp lệ và không giao khoảng đầu.
+**Đáp án.** Không. 10 chỉ tính ở ca 10–11, nên hai phòng đặt liền nhau được.
 
 ## Tình huống thực tế
 

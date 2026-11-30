@@ -2,39 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Event sourcing dùng chuỗi sự kiện làm nguồn trạng thái có thẩm quyền. Ghi version, hỗ trợ replay và định nghĩa tương thích dữ liệu sự kiện.
+Bạn muốn dựng lại số lượng mà không đọc một con số cuối đã lưu riêng.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Replay chuỗi sự kiện theo version để dựng snapshot và kiểm projection gặp sự kiện lặp chỉ áp dụng một lần.
+1. **Bắt đầu.** Dòng sự kiện có lần đầu tăng 2, lần sau tăng 3.
+2. **Xử lý.** Đọc theo sequence. Cộng 2 rồi 3 để dựng trạng thái; phần đọc riêng nhớ mã đã xử lý để tránh cộng lặp.
+3. **Kết quả.** Snapshot có số lượng 5 ở phiên bản 2. Phát lại vào projection không làm tổng lên 10.
 
-## Lý thuyết
-
-Event sourcing lưu dòng sự kiện làm nguồn có thẩm quyền. Trạng thái được dựng lại bằng cách áp dụng sự kiện theo thứ tự của stream. Mô hình này khác với lưu trạng thái hiện tại rồi phát vài sự kiện thông báo.
-
-Ví dụ replay kiểm sequence liền kề rồi áp dụng delta để dựng số lượng. Projection có thể đọc lại cùng event. Mã sự kiện giúp phía đọc tránh áp dụng tác dụng thêm lần nữa, độc lập với quy tắc thứ tự của stream gốc.
-
-Một snapshot có thể giảm số sự kiện cần replay nếu gắn đúng version. Cần quy định tiến hóa schema sự kiện, checkpoint của projection và cách phục hồi khi replay lỗi. Đây là chi phí nên cân nhắc nếu lịch sử đầy đủ hoặc khả năng dựng lại thực sự cần thiết.
-
-### Cơ chế và hợp đồng
-
-Command xét trạng thái đã dựng và đề xuất event mới. Hàm apply dùng event đã lưu để cập nhật snapshot mà không gọi I/O hay áp lại luật ở phiên bản hiện tại. Khi giao lặp, projection dùng event ID hoặc checkpoint phù hợp. Stream thể hiện thứ tự theo version chứ không dựa vào timestamp.
-
-### Đối chiếu thiết kế
-
-Nếu thêm trường vào event, reader cần hiểu bản cũ hoặc chuyển đổi khi replay. Snapshot là tối ưu có thể dựng lại. Với ghi cạnh tranh, append cần expected stream version. Dùng event store khi cần lịch sử làm nguồn sự thật, thay vì áp dụng chỉ vì ứng dụng phát event tích hợp.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Trong replay đơn cũ, có nên gọi lại dịch vụ thanh toán hoặc áp luật giảm giá mới không?
-
-**Đáp án.** Không. Apply chỉ tái hiện điều đã ghi. Gọi I/O hoặc luật mới sẽ làm lịch sử đổi kết quả và có thể lặp tác dụng phụ.
-
-Đọc thêm. [Event sourcing trên Azure Architecture Center](https://learn.microsoft.com/azure/architecture/patterns/event-sourcing)
-
-## Tình huống thực tế
-
-Một nhóm cần dựng lại số lượng đặt tại một version để đối soát. Projection có thể đọc lại một đoạn sau khi khởi động lại.
+**Hiểu theo cách này.** Event sourcing coi chuỗi sự kiện là nguồn dữ liệu gốc. Trạng thái hiện tại được dựng lại bằng cách áp dụng chuỗi đó.
 
 ## Sơ đồ minh họa
 
@@ -50,6 +26,40 @@ flowchart LR
     Q -->|Có| N["Bỏ lượt lặp"]
     Q -->|Không| U["Cộng delta và nhớ ID"]
 ```
+
+## Mục tiêu học
+
+Replay chuỗi sự kiện theo version để dựng snapshot và kiểm projection gặp sự kiện lặp chỉ áp dụng một lần.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Event sourcing lưu chuỗi sự kiện làm nguồn dữ liệu chính. Ví dụ trạng thái số lượng được dựng từ `e1` cộng 2 rồi `e2` cộng 3. Đọc chuỗi theo thứ tự cho số lượng 5. Replay là việc chạy lại các sự kiện để dựng kết quả.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Theo sơ đồ, hai sự kiện đi vào bước dựng trạng thái, cho ảnh chụp ở phiên bản 2 với số lượng 5. Nhánh projection nhận sự kiện lặp thì nhận diện qua ID để tránh cộng lại phần đã xử lý.
+
+### Khi áp dụng
+
+Snapshot ghi nhớ kết quả tại một phiên bản để lần sau chỉ chạy các sự kiện sau mốc đó. Chuỗi sự kiện vẫn dùng được để tái dựng. Giữ thứ tự theo dòng sự kiện của từng đối tượng, và kiểm soát phiên bản lúc ghi thêm.
+
+Hợp đồng sự kiện tồn tại lâu hơn mã đang chạy. Khi đổi cấu trúc, cần cách đọc dữ liệu cũ và bài thử chạy lại sự kiện của các phiên bản đã có.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Nếu tạo lại từ `e1` và `e2`, trạng thái phải có gì?
+
+**Đáp án.** Số lượng 5 ở phiên bản 2. Snapshot cho cùng kết quả và chỉ rút ngắn thời gian tái dựng.
+
+Đọc thêm. [Event sourcing trên Azure Architecture Center](https://learn.microsoft.com/azure/architecture/patterns/event-sourcing)
+
+## Tình huống thực tế
+
+Một nhóm cần dựng lại số lượng đặt tại một version để đối soát. Projection có thể đọc lại một đoạn sau khi khởi động lại.
 
 ## Thực hành
 

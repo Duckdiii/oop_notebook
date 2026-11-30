@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Đơn giữ định danh qua nhiều lần cập nhật. Dòng hàng hoặc địa chỉ gắn với đơn có thể được mô hình hóa theo giá trị.
+Bản chụp đơn lúc nháp và lúc đã giao khác dữ liệu, nhưng vẫn nói về cùng đơn.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Tạo hai snapshot có cùng mã A, một nháp và một đã giao.
+2. **Xử lý.** sameOrderAs chỉ hỏi hai bản có cùng mã không; equals của snapshot còn kiểm trạng thái.
+3. **Kết quả.** Hai bản là của cùng một đơn, nhưng không phải hai snapshot bằng nhau.
+
+**Hiểu theo cách này.** Entity giữ danh tính xuyên suốt thay đổi. Value object được so theo các giá trị tạo nên nó.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Hai snapshot cùng mã A"] --> B["Xét mã hoặc mọi trường"]
+    B --> C["Cùng đơn, khác trạng thái"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ So sánh hai snapshot đơn theo mã định danh và so sánh hai địa chỉ 
 
 ## Lý thuyết
 
-Entity có định danh tồn tại qua thay đổi trạng thái. Hai snapshot khác nhau của cùng mã đơn là hai bản quan sát của một entity. Value object biểu diễn dữ liệu theo nội dung, chẳng hạn địa chỉ được so theo những thành phần đã định nghĩa.
+### Hiểu thuật ngữ qua ví dụ
 
-Trong bài, `sameOrderAs` so riêng mã, còn `equals` của record snapshot so toàn bộ thành phần, kể cả trạng thái. Làm rõ hai phép so giúp test chọn đúng câu hỏi đang hỏi về danh tính hay dữ liệu.
+Đơn A ở nháp rồi giao xong vẫn là đơn A. **Entity** là đối tượng được theo dõi qua một mã dù nội dung đổi. **Value object** là dữ liệu chủ yếu được so theo các thành phần, chẳng hạn một địa chỉ dùng để ghi nhãn.
 
-Một kiểu dữ liệu có thể đóng vai trò khác ở ngữ cảnh khác. Địa chỉ trên đơn có thể là giá trị, trong khi một địa điểm nhận hàng cần theo dõi lịch sử bằng mã. Định danh dựa trên vòng đời miền.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Câu hỏi phân loại hữu ích là nếu hai bản có thuộc tính giống nhau, nghiệp vụ có phân biệt chúng không? Hai đơn cùng giá vẫn là hai đơn nếu mã khác. Hai địa chỉ có thành phần đã chọn giống nhau có thể dùng thay nhau trong việc in nhãn.
+Sơ đồ bắt đầu từ hai bản chụp cùng mã A. Nếu nhìn mã, chúng chỉ cùng một đơn. Nếu nhìn toàn bộ bản chụp, trạng thái khác. Bài dùng `sameOrderAs` cho câu hỏi thứ nhất và `equals` cho câu hỏi thứ hai.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Một entity được theo dõi qua thay đổi. Một snapshot record có thể giữ cả mã và trạng thái, với equals của snapshot so toàn bộ dữ liệu. Định nghĩa `sameOrderAs` cho câu hỏi về identity. Nếu dùng entity làm khóa, tránh đưa trạng thái mutable vào phép băm.
+Hai bản ghi cùng địa chỉ có thể thay nhau khi in nhãn nếu các thành phần cần in bằng nhau. Hai đơn cùng giá vẫn khác nếu mã khác. Khi đưa entity làm khóa băm, tránh dùng tình trạng giao hay dữ liệu có thể sửa.
+
+Một kiểu trong database có khóa kỹ thuật chưa nói được nó là entity của nghiệp vụ. Hỏi có cần theo dõi đối tượng qua nhiều trạng thái hay chỉ giữ một giá trị tại thời điểm dùng.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Hai snapshot cùng đơn nhưng khác trạng thái có phải cùng bản quan sát không?
+**Câu hỏi.** Đơn nháp A và đơn đã giao A có equals giống nhau không?
 
-**Đáp án.** Không, chúng là hai ảnh trạng thái khác nhau của cùng thực thể. So theo identity hoặc theo toàn bộ snapshot tùy câu hỏi.
+**Đáp án.** Với snapshot của bài, không. Chúng chỉ cùng mã entity, còn dữ liệu của bản chụp khác.
 
 Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
 

@@ -2,37 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Một triển khai trung tính hữu ích khi hành vi trống là hợp lệ. Dữ liệu bắt buộc bị thiếu cần được báo rõ.
+Một lượt checkout thử nghiệm cần giao hàng, nhưng không cần ghi log.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Dùng logger trung tính khi ghi log là tùy chọn và vẫn kiểm được dữ liệu bắt buộc khi tạo checkout.
+1. **Bắt đầu.** Tạo Checkout có phương thức pickup với Logger.NONE.
+2. **Xử lý.** finish() vẫn gọi info() như bình thường. Logger.NONE nhận lời gọi rồi bỏ qua việc ghi.
+3. **Kết quả.** Kết quả vẫn là pickup. Nếu thiếu phương thức giao, constructor vẫn báo lỗi.
 
-## Lý thuyết
-
-Null Object là một triển khai hợp đồng với hành vi trung tính khi chức năng vắng mặt được chấp nhận. Logger bỏ qua tin nhắn cho phép caller gọi `info` bình thường và tránh lặp kiểm null. Công dụng trung tính phải có ý nghĩa trong miền.
-
-Trong checkout, việc không ghi log có thể hợp lệ, nhưng thiếu phương thức giao là dữ liệu cấu hình lỗi. Chọn triển khai trung tính cho dependency tùy chọn và bảo vệ dữ liệu bắt buộc tại constructor.
-
-Với chức năng quan trọng như ghi kiểm toán bắt buộc, triển khai im lặng có thể che lỗi vận hành. Xác định rõ khi nào hành vi trống được phép và kiểm cấu hình để tránh vô tình lắp Null Object ở môi trường thật.
-
-### Cơ chế và hợp đồng
-
-Null Object tạo một giá trị hợp lệ khi thao tác trung tính có ý nghĩa. `Logger.NONE` do nothing và caller vẫn dùng hợp đồng gửi log. Giá trị này khác với lỗi cấu hình hoặc trường hợp chưa biết cần quyết định trước khi hành động.
-
-### Đối chiếu thiết kế
-
-So `Optional<Customer>` khi kết quả có thể thiếu với `Logger.NONE` khi chế độ tắt log là hợp lệ. Optional đẩy lựa chọn xử lý vắng mặt tới nơi hiểu nó. Null Object gom hành vi trung tính tại chính object. Khi việc bỏ thao tác có hậu quả, ưu tiên báo trạng thái thiếu rõ ràng.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Có nên thay cổng thanh toán chưa cấu hình bằng gateway im lặng trả thành công không?
-
-**Đáp án.** Không. Thành công là tác dụng nghiệp vụ thật. Thiếu cổng phải được phát hiện trước khi khẳng định đã thu tiền.
-
-## Tình huống thực tế
-
-Một bài kiểm thử checkout chỉ quan tâm kết quả, nên có thể dùng logger không ghi gì. Phương thức giao vẫn cần có để xử lý đơn.
+**Hiểu theo cách này.** Null Object là một đối tượng có sẵn hành vi trung tính. Chỉ dùng khi không làm gì là lựa chọn hợp lệ.
 
 ## Sơ đồ minh họa
 
@@ -48,6 +26,38 @@ flowchart LR
     N --> R["Trả phương thức giao"]
     L --> R
 ```
+
+## Mục tiêu học
+
+Dùng logger trung tính khi ghi log là tùy chọn và vẫn kiểm được dữ liệu bắt buộc khi tạo checkout.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Null Object là đối tượng làm hành vi trung tính khi một vai trò có thể vắng mặt. `Logger.NONE` nhận lời gọi ghi log nhưng không ghi gì. Nhờ vậy đường nghiệp vụ gọi logger bình thường, dù cấu hình có bật log hay không.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Đọc hai trường hợp trên sơ đồ theo ý nghĩa của dữ liệu. Nhánh logger có thể thay bằng đối tượng rỗng. Nhánh phương thức giao hàng cần một lựa chọn hợp lệ. Tự nhận hàng là một phương thức rõ ràng, còn thiếu phương thức làm yêu cầu bị từ chối.
+
+### Khi áp dụng
+
+Null Object hữu ích khi hợp đồng cho phép việc bỏ qua có nghĩa rõ ràng và không đổi kết quả nghiệp vụ. Hãy đặt tên kiểu như `NONE` để thấy lựa chọn đó ngay tại chỗ cấu hình.
+
+Một ô bắt buộc chưa được điền cần lỗi hoặc phản hồi yêu cầu bổ sung. Nếu tự nhận hàng là lựa chọn mong muốn, biểu diễn nó như một chính sách thật để giữ ngữ nghĩa của đơn hàng.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Vì sao `Logger.NONE` phù hợp còn một đơn hàng thiếu phương thức giao bị từ chối?
+
+**Đáp án.** Ghi log là tùy chọn trong ví dụ. Đơn phải có lựa chọn giao hoặc nhận thì mới xác định được cách xử lý.
+
+## Tình huống thực tế
+
+Một bài kiểm thử checkout chỉ quan tâm kết quả, nên có thể dùng logger không ghi gì. Phương thức giao vẫn cần có để xử lý đơn.
 
 ## Thực hành
 

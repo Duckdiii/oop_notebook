@@ -2,7 +2,25 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Thay đổi trường dùng cho hashCode khi object đã ở trong HashMap có thể làm lookup thất bại.
+Bạn lưu một mục trong map bằng mã 1, rồi sửa mã của chính đối tượng khóa thành 2.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Chèn mục với MutableKey khi id còn 1.
+2. **Xử lý.** Sau khi sửa id, hashCode thay đổi. Map tra theo vị trí phù hợp với mã mới.
+3. **Kết quả.** get không tìm được nhưng size vẫn bằng 1. Dùng khóa bất biến thì tra và xóa được.
+
+**Hiểu theo cách này.** Khóa băm phải giữ ổn định các trường dùng trong equals và hashCode khi đã nằm trong map.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Map có một mục, khóa ban đầu có id 1"]
+    A -->|Sửa id của khóa thành 2| B["Phép tra dùng mã băm mới"]
+    B --> C["Không tìm thấy, size vẫn bằng 1"]
+    A -->|Dùng khóa bất biến| D["Tra và xóa được bằng khóa cùng giá trị"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +28,27 @@ Tái hiện lookup thất bại sau khi khóa băm đổi, rồi chứng minh đ
 
 ## Lý thuyết
 
-HashMap định vị một entry bằng mã băm tại lúc chèn. Khi cùng object đổi trường ảnh hưởng tới hashCode hoặc equals, phép tra sau đó có thể tìm vùng khác hoặc so ra khác. Entry cũ vẫn tồn tại cho đến khi được dọn bằng cách phù hợp.
+### Hiểu thuật ngữ qua ví dụ
 
-Bài đổi id của khóa từ 1 sang 2 sau khi chèn. `size()` vẫn là 1 nhưng `get` thất bại. Key dạng record có thành phần bất biến cho phép tái tạo cùng giá trị và đọc hoặc xóa đúng entry.
+`HashMap` dùng `hashCode()` để định vị nơi tìm khóa, rồi dùng `equals()` để nhận ra khóa bằng nhau. Nếu mã định danh của khóa đổi sau khi thêm, cách tra có thể dẫn sang vị trí khác với nơi mục đã được lưu.
 
-Một khóa có thể tham chiếu dữ liệu mutable miễn những dữ liệu đó không tham gia phép so. Khi định danh thực sự phải đổi, di chuyển giá trị bằng khóa cũ và khóa mới như một thao tác có kiểm soát.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Khóa băm dẫn Map vào vùng lưu dựa trên hash lúc chèn. Sửa trường tham gia băm có thể đưa phép tra tới vùng khác dù dùng chính tham chiếu đã chèn. Entry vẫn giữ giá trị nên một cache có thể giữ dữ liệu ngoài dự kiến cho hết vòng đời.
+Ở nhánh khóa có thể đổi, thêm mục khi mã là 1 rồi sửa thành 2. Tra lại không thấy dù kích thước của map vẫn là 1. Nhánh khóa ổn định cho thấy vẫn có thể đọc hoặc xóa mục theo cùng giá trị khóa.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Thiết kế khóa tách định danh bất biến khỏi entity mutable. Nếu cần đổi mã có thể xóa mapping theo khóa cũ rồi thêm khóa mới với xử lý xung đột rõ. Khi tái hiện lỗi, kiểm cả size, get và remove để thấy khác nhau giữa mất khả năng tra và entry thật sự đã bị xóa.
+Chọn dữ liệu bất biến cho các trường tham gia `equals()` và `hashCode()`, chẳng hạn một ID. Các đối tượng bằng nhau phải có cùng mã băm. Mã băm giống nhau vẫn có thể thuộc hai đối tượng khác nhau.
+
+Khi cần đổi khóa về mặt nghiệp vụ, xóa mục theo khóa cũ trước rồi thêm lại với khóa mới. Nếu chỉ đổi thông tin hiển thị, cân nhắc để phần đó trong giá trị của map.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** `map.remove(mutatedKey)` có chắc giải phóng entry cũ không?
+**Câu hỏi.** Vì sao map còn 1 mục mà tra khóa vừa sửa lại không thấy?
 
-**Đáp án.** Không. Phép remove cũng tìm theo khóa hiện tại. Tốt nhất tránh thay trường tham gia equals/hashCode sau khi chèn.
+**Đáp án.** Mục được lưu theo mã băm cũ. Lần tra sau dùng mã băm tính từ khóa đã đổi.
 
 ## Tình huống thực tế
 

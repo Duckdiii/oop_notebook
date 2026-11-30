@@ -2,45 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Ghi kèm phiên bản đã đọc. Nếu bản ghi không còn đúng phiên bản, ứng dụng xử lý xung đột hoặc đọc lại và kiểm tra lại bất biến.
+A và B cùng mở một đơn. A lưu trước trong khi B vẫn đang sửa bản cũ.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Cho hai client đọc cùng version rồi kiểm lần ghi với version cũ bị từ chối và dữ liệu mới nhất còn nguyên.
+1. **Bắt đầu.** Cả hai đọc phiên bản 1.
+2. **Xử lý.** A lưu giá trị 100 với điều kiện vẫn là phiên bản 1. Kho ghi thành công và chuyển sang phiên bản 2.
+3. **Kết quả.** B gửi 200 kèm phiên bản 1 thì bị từ chối. Kho giữ 100 ở phiên bản 2.
 
-## Lý thuyết
-
-Optimistic concurrency cho nhiều caller đọc cùng lúc và phát hiện xung đột ở bước ghi. Caller gửi phiên bản đã quan sát. Kho chỉ ghi khi phiên bản đang lưu còn khớp, rồi tăng phiên bản của kết quả.
-
-Hai client đọc phiên bản 1. Lần ghi đầu thành công lên phiên bản 2, lần sau với dự kiến 1 bị từ chối. Trong SQL, điều kiện mã bản ghi và version cũ nằm trong cùng UPDATE. Số dòng cập nhật bằng 0 báo cần xử lý xung đột hoặc bản ghi đã mất.
-
-Đọc lại rồi ghi thẳng sẽ ghi đè thay đổi của người khác. Nếu thử lại, đọc dữ liệu mới và đánh giá lại tiền điều kiện nghiệp vụ. Với thao tác cần người dùng chọn cách hòa nhập, trả xung đột thay vì tự ghi.
-
-### Cơ chế và hợp đồng
-
-Khóa lạc quan phát hiện xung đột ở điều kiện ghi. Câu `UPDATE orders SET version = version + 1 WHERE id = ? AND version = ?` minh họa kiểm version cùng lúc ghi. Kho thực tế vẫn có thể dùng khóa nội bộ. Điểm của mẫu là ứng dụng không giữ khóa trong suốt thời gian người dùng chỉnh.
-
-### Đối chiếu thiết kế
-
-Hai phiên cùng đọc số 1, A commit thành 2, B gửi expected 1 và cập nhật 0 dòng. Dựa vào hợp đồng để phân biệt bản ghi đã bị xóa với tranh chấp nếu cần. Retry tự động phải tải lại trạng thái và áp lại quy tắc hiện thời, thay vì dán dữ liệu cũ lên bản mới.
-
-| Bước | Phiên bản trong kho | Kết quả |
-| --- | ---: | --- |
-| A và B cùng đọc | 1 | Cả hai giữ phiên bản dự kiến 1. |
-| A ghi với phiên bản dự kiến 1 | 2 | Cập nhật một hàng. |
-| B ghi với phiên bản dự kiến 1 | 2 | Cập nhật 0 hàng. Dữ liệu của A vẫn còn. |
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Sau conflict có nên lấy version mới và gửi lại nguyên dữ liệu đã chỉnh từ bản cũ không?
-
-**Đáp án.** Chỉ khi nghiệp vụ xác định đó là merge hợp lệ. Nếu không, cần đọc lại, kiểm luật và cho phép người dùng giải quyết chồng lấn.
-
-Đọc thêm. [Cơ chế xung đột phiên bản trên Microsoft Learn](https://learn.microsoft.com/en-us/ef/core/saving/concurrency)
-
-## Tình huống thực tế
-
-Nhân viên tổng đài và khách đều mở một đơn. Nếu khách cập nhật trước, lần lưu từ bản cũ của nhân viên cần phát hiện xung đột.
+**Hiểu theo cách này.** Khóa lạc quan cho phép đọc đồng thời, sau đó dùng phiên bản đã đọc để phát hiện ghi từ bản cũ.
 
 ## Sơ đồ minh họa
 
@@ -60,6 +30,46 @@ sequenceDiagram
     B->>S: save(1, 200)
     S-->>B: false, giữ giá trị 100
 ```
+
+## Mục tiêu học
+
+Cho hai client đọc cùng version rồi kiểm lần ghi với version cũ bị từ chối và dữ liệu mới nhất còn nguyên.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Optimistic concurrency, hay kiểm soát đồng thời lạc quan, cho phép nhiều phiên đọc cùng lúc nhưng kiểm tra lại phiên bản lúc ghi. Khi A và B cùng đọc đơn ở phiên bản 1, cả hai có thể tính thay đổi trên dữ liệu đó.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Theo sơ đồ tuần tự, A lưu giá trị 100 với kỳ vọng phiên bản 1 và nhận phiên bản 2. B muốn lưu 200 nhưng vẫn gửi kỳ vọng 1. Kho hiện ở phiên bản 2 nên từ chối, giữ thay đổi của A.
+
+### Khi áp dụng
+
+Ở cơ sở dữ liệu, câu lệnh cập nhật cần lọc theo ID và phiên bản mong đợi, rồi tăng phiên bản trong cùng câu lệnh. Số dòng cập nhật bằng 0 báo thao tác thiếu bản ghi phù hợp hoặc đã cũ.
+
+Bên gọi có thể tải hiện trạng mới để quyết định lại hoặc báo xung đột cho người dùng. Tự thử lại hợp lý khi phép thay đổi có thể tính lại từ trạng thái mới và tác động bên ngoài được kiểm soát.
+
+| Bước | Phiên bản trong kho | Kết quả |
+| --- | ---: | --- |
+| A và B cùng đọc | 1 | Cả hai giữ phiên bản dự kiến 1. |
+| A ghi với phiên bản dự kiến 1 | 2 | Cập nhật một hàng. |
+| B ghi với phiên bản dự kiến 1 | 2 | Cập nhật 0 hàng. Dữ liệu của A vẫn còn. |
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Vì sao B không ghi đè được thay đổi của A?
+
+**Đáp án.** Điều kiện ghi của B yêu cầu phiên bản 1, trong khi phiên bản hiện tại đã là 2.
+
+Đọc thêm. [Cơ chế xung đột phiên bản trên Microsoft Learn](https://learn.microsoft.com/en-us/ef/core/saving/concurrency)
+
+## Tình huống thực tế
+
+Nhân viên tổng đài và khách đều mở một đơn. Nếu khách cập nhật trước, lần lưu từ bản cũ của nhân viên cần phát hiện xung đột.
 
 ## Thực hành
 

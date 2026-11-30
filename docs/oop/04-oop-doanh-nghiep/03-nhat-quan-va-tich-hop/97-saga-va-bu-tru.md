@@ -2,39 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Saga điều phối nhiều bước, mỗi bước commit cục bộ. Bù trừ là hành động nghiệp vụ mới, nên cần theo dõi và thử lại được.
+Kho đã giữ 3 món cho đơn A nhưng thanh toán thất bại. Kho cần mở bán lại số hàng ấy.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Mô hình hóa giữ hàng và trả hàng như hai bước nghiệp vụ, rồi kiểm xử lý hai thông báo thất bại chỉ trả tồn một lần.
+1. **Bắt đầu.** Tồn lúc đầu 5, giữ 3 thì còn 2.
+2. **Xử lý.** Saga nhận báo thất bại và gọi release. Kho bỏ bản giữ chỗ và cộng trả 3 món.
+3. **Kết quả.** Tồn về 5. Nhận lại cùng báo lỗi không cộng thêm nữa.
 
-## Lý thuyết
-
-Saga điều phối các giao dịch cục bộ cho một quy trình qua nhiều ranh giới. Mỗi bước đã commit có thể quan sát được. Khi bước sau thất bại, một hành động bù trừ đưa hệ thống về trạng thái nghiệp vụ chấp nhận được.
-
-Ví dụ giữ hàng trước và giải phóng khi thanh toán thất bại. Việc bỏ bản ghi giữ chỗ cùng lúc hoàn tồn giúp lần bù trừ tiếp theo không cộng lại. Bù trừ tạo thêm hành động có dấu vết để theo dõi.
-
-Một số việc đã xảy ra khó đảo ngược hoàn toàn, chẳng hạn thông báo đã gửi. Thiết kế saga cần ghi trạng thái, retry có thể phục hồi và quyết định bước nào đảo được. Chọn orchestration hoặc phản ứng theo sự kiện dựa trên khả năng quan sát luồng.
-
-### Cơ chế và hợp đồng
-
-Saga lưu trạng thái của tiến trình qua nhiều local transaction. Bắt đầu bằng cách liệt kê bước đã commit, bước bù tương ứng và tác dụng khó đảo ngược. Trả hàng ở kho là nghiệp vụ mới, nên có thể lỗi, được thử lại hoặc cần can thiệp qua hàng chờ riêng.
-
-### Đối chiếu thiết kế
-
-Trong orchestration một bộ điều phối nêu bước tiếp theo. Trong choreography các bước phản ứng với sự kiện. Cả hai cần mã tương quan cho từng lần chạy, quy tắc giao lặp và trạng thái nhìn thấy giữa các bước. Nếu giữ hàng hết hạn trước lúc thanh toán được xác nhận, cần định nghĩa cách xử lý sự kiện đến muộn.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Một bước bù bị gọi lặp hai lần thì có nên xem như rollback tự động của database không?
-
-**Đáp án.** Không. Bù là hành động mới đã được lập trình. Cần hợp đồng lũy đẳng và theo dõi kết quả của chính bước bù.
-
-Đọc thêm. [Saga trên Azure Architecture Center](https://learn.microsoft.com/azure/architecture/patterns/saga)
-
-## Tình huống thực tế
-
-Checkout giữ hàng trước khi yêu cầu thanh toán. Nếu thanh toán bị từ chối, hệ thống kho phải giải phóng phần giữ để khách khác mua.
+**Hiểu theo cách này.** Bù trừ là một hành động mới để xử lý hậu quả của bước đã xong. Ở đây giữ hàng được bù bằng trả hàng.
 
 ## Sơ đồ minh họa
 
@@ -53,6 +29,40 @@ sequenceDiagram
     S->>I: release(A)
     Note over I: Không còn giữ chỗ, tồn giữ nguyên
 ```
+
+## Mục tiêu học
+
+Mô hình hóa giữ hàng và trả hàng như hai bước nghiệp vụ, rồi kiểm xử lý hai thông báo thất bại chỉ trả tồn một lần.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Saga chia một việc đi qua nhiều dịch vụ thành các giao dịch cục bộ. Compensation, hay thao tác bù, sửa tác động nghiệp vụ của một bước đã hoàn tất khi bước sau thất bại. Giữ ba sản phẩm rồi thanh toán lỗi thì cần trả ba sản phẩm lại kho.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Theo sơ đồ tuần tự, kho đã giữ ba sản phẩm nên còn 2. Khi thanh toán thất bại, saga yêu cầu giải phóng lượt giữ và tồn khả dụng lên 5. Nếu lệnh giải phóng đến lại, ID của lượt giữ giúp tránh cộng thêm ba lần nữa.
+
+### Khi áp dụng
+
+Trả hàng giữ là một việc mới được ghi nhận và có thể thất bại, nên cần lưu trạng thái và thử lại phù hợp. Các bước đã xảy ra vẫn có thể được quan sát trong lịch sử.
+
+Orchestration dùng một thành phần theo dõi và ra lệnh các bước. Choreography để dịch vụ tự phản ứng với sự kiện. Cả hai cần quy định bước bù, thứ tự và cách xử lý trùng.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Vì sao gửi giải phóng hai lần vẫn cho tồn 5?
+
+**Đáp án.** Cả hai nhắm cùng lượt giữ. Sau khi giải phóng thành công, lượt giữ đã hoàn tất và lần lặp không cộng thêm.
+
+Đọc thêm. [Saga trên Azure Architecture Center](https://learn.microsoft.com/azure/architecture/patterns/saga)
+
+## Tình huống thực tế
+
+Checkout giữ hàng trước khi yêu cầu thanh toán. Nếu thanh toán bị từ chối, hệ thống kho phải giải phóng phần giữ để khách khác mua.
 
 ## Thực hành
 

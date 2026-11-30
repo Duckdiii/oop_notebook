@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Đổi mặc định, nullability hoặc quy tắc trạng thái có thể phá client dù mã vẫn biên dịch.
+Client cũ chỉ gửi mã đơn. Client mới có thể chọn nhãn trên phiếu.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Gửi mã A mà không chọn nhãn.
+2. **Xử lý.** Server dùng mặc định Order. Nếu client mới gửi Invoice thì chọn nhãn mới.
+3. **Kết quả.** Client cũ vẫn nhận Order A. Client mới có thể nhận Invoice A.
+
+**Hiểu theo cách này.** Tương thích hợp đồng nghĩa là các lối gọi cũ còn nhận hành vi mà trước đó chúng được hứa.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Client cũ thiếu label"] --> B["Áp dụng mặc định Order"]
+    B --> C["Kết quả cũ Order A"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Dùng fixture cũ và mới để xác nhận trường tùy chọn mới vẫn 
 
 ## Lý thuyết
 
-Tương thích hợp đồng bao gồm định dạng, mặc định và hành vi quan sát được. Client cũ vẫn cần nhận phản hồi theo ý nghĩa đã thỏa thuận khi gửi dữ liệu hợp lệ trước đây. Biên dịch thành công chưa đủ để kiểm điều đó.
+### Hiểu thuật ngữ qua ví dụ
 
-Bài thêm tùy chọn `label`. Khi khóa chưa được gửi, mặc định vẫn là `Order`. Khi caller gửi `Invoice`, kết quả thay đổi có chủ đích. Fixture cho hai đường này giữ rõ hành vi cũ và nơi hành vi mới bắt đầu.
+Tương thích ngược nghĩa là đầu vào cũ còn được hệ thống mới xử lý theo nghĩa mà người dùng cũ dựa vào. Ví dụ trước đây đơn `A` có nhãn mặc định `Order A`. Nếu thêm trường nhãn tùy chọn, dữ liệu cũ vẫn phải tạo được nhãn đó.
 
-Thay kiểu, đổi giá trị mặc định hoặc đổi ý nghĩa null có thể là thay đổi phá vỡ. Ghi lại hợp đồng và dùng test chạy với mẫu request thật đã hỗ trợ trước khi quyết định kế hoạch chuyển đổi.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Tương thích chữ ký, tương thích nhị phân và tương thích hành vi là ba câu hỏi. Java interface có thể thêm default method để giảm yêu cầu sửa các lớp triển khai, nhưng mặc định mới vẫn có thể làm thay đổi hành vi hoặc gây xung đột khi có nhiều interface.
+Theo hai nhánh trên sơ đồ, bản ghi cũ thiếu nhãn đi qua giá trị mặc định để ra `Order A`. Đầu vào mới có nhãn `Invoice A` giữ lựa chọn đó. Hai đường cùng đưa dữ liệu về một mô hình mà phần sau hiểu được.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Bài minh họa thêm field `label` vào request và giữ mặc định cũ. Dùng cả fixture client cũ và mới để kiểm. Nếu dự định bỏ tên cũ hoặc đổi giá trị mặc định, công bố giai đoạn tương thích và kiểm cả client đã lưu payload cũ. Hợp đồng dữ liệu chi phối hành vi qua nhiều bản deploy.
+Giá trị mặc định cần giữ cả ý nghĩa hiển thị và cách hệ thống vận hành. Đọc được tệp là tương thích cú pháp. Trả đúng nhãn người dùng cũ đã trông đợi là tương thích hành vi.
+
+Kiểm thử với mẫu dữ liệu từ phiên bản cũ. Nếu yêu cầu mới làm thay đổi ý nghĩa bắt buộc của một trường, cân nhắc phiên bản hợp đồng hoặc bước di chuyển thay vì để mặc định đoán thay.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Thêm một phương thức default hoặc field tùy chọn có luôn tương thích không?
+**Câu hỏi.** Thêm trường nhãn tùy chọn thì kiểm tra trường hợp cũ bằng cách nào?
 
-**Đáp án.** Không. Còn phải xem mặc định, xung đột, serialization và kết quả mà các caller hiện tại quan sát được.
+**Đáp án.** Đọc lại bản ghi `A` thiếu nhãn và kiểm tra kết quả vẫn là `Order A`.
 
 ## Tình huống thực tế
 

@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-fromCelsius và fromFahrenheit làm đơn vị rõ ở chỗ gọi. Cả hai có thể dùng cùng biểu diễn nội bộ.
+Một cảm biến báo 32 °F, cảm biến khác báo 0 °C. Hai số khác nhau nói về cùng nhiệt độ.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Gọi fromFahrenheit(32) với cảm biến thứ nhất và fromCelsius(0) với cảm biến thứ hai.
+2. **Xử lý.** Hàm có chữ Fahrenheit đổi đơn vị sang Celsius. Hàm còn lại giữ số 0.
+3. **Kết quả.** Cả hai giá trị bên trong đều là 0 °C.
+
+**Hiểu theo cách này.** Static factory là một hàm tạo có tên. Tên hàm ở đây cho biết người gọi đang truyền đơn vị nào.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["32 °F và 0 °C"] --> B["Đổi về cùng đơn vị"]
+    B --> C["Cùng 0 °C"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Tạo hai factory có tên theo đơn vị và chứng minh 0 °C tương đươ
 
 ## Lý thuyết
 
-Static factory là phương thức có tên trả về đối tượng. Các tên như `fromCelsius` và `fromFahrenheit` thể hiện đơn vị ở chỗ gọi dù cả hai đều nhận `double`. Phương thức có thể chuẩn hóa đầu vào trước khi tạo giá trị.
+### Hiểu thuật ngữ qua ví dụ
 
-Bài chọn Celsius làm đơn vị nội bộ. Fahrenheit được chuyển bằng `(F - 32) * 5 / 9`. Khi hai lối vào cùng trả một biểu diễn, các thao tác đọc và so sánh dùng chung cách diễn giải.
+Hai người đưa vào 32 và 0 nhưng một số là Fahrenheit, một số là Celsius. Cùng một kiểu `double` chưa nói được đơn vị. **Static factory** là hàm tạo có tên, như `fromFahrenheit` và `fromCelsius`, để người gọi chọn cách diễn giải rõ.
 
-32 °F tương ứng 0 °C và −40 có cùng giá trị ở hai thang. Với giá trị thập phân bất kỳ, lỗi làm tròn có thể làm hai biểu diễn gần nhau nhưng `equals` khác. Dùng độ chính xác nghiệp vụ hoặc ngưỡng riêng khi cần.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Hai constructor `Temperature(double celsius)` và `Temperature(double fahrenheit)` có cùng chữ ký trong Java. Đổi tên biến không tạo overload. Hai factory có tên giải quyết nhầm đơn vị tại chỗ gọi và vẫn trả cùng kiểu giá trị.
+Sơ đồ cho hai đầu vào đi qua ô đổi về cùng đơn vị. Với 32 °F, phép tính `(32 - 32) * 5 / 9` ra 0 °C. Bản đi vào bằng Celsius đã là 0 nên có cùng dữ liệu lưu.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Factory có thể chuẩn hóa và xác thực trước khi chuyển về cách lưu nội bộ. Nếu API chỉ chấp nhận lối vào qua factory, dùng class có constructor private hoặc một thiết kế kiểm toán được mọi đường tạo. Record bài mẫu vẫn hỗ trợ đường tạo trực tiếp theo tham số thành phần đã công bố.
+Hai constructor đều nhận một double không thể phân biệt chỉ vì tên tham số khác nhau. Hai tên factory giải quyết nhầm lẫn ở chỗ gọi. Nếu phải bắt buộc dùng factory, một lớp thường có thể đặt constructor riêng tư. Record ví dụ vẫn cho tạo thẳng theo thành phần đã khai báo.
+
+Giá trị số thực có thể lệch rất nhỏ sau quy đổi. Các mốc 0/32 và −40 được dùng để thấy công thức. Nếu so nhiệt độ đo thật, chọn độ chính xác cần so thay vì mặc định kết quả bit nào cũng giống.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Chỉ đổi tên đối số của constructor có làm Java chọn bản khác không?
+**Câu hỏi.** Đổi tên tham số constructor từ `celsius` thành `fahrenheit` có tạo được nạp chồng không?
 
-**Đáp án.** Không. Chữ ký phụ thuộc danh sách kiểu tham số. Hai tên factory mô tả đơn vị rõ ràng cho caller.
+**Đáp án.** Không. Java nhìn kiểu tham số. Dùng tên factory khác nhau để diễn tả đơn vị nhận.
 
 ## Tình huống thực tế
 

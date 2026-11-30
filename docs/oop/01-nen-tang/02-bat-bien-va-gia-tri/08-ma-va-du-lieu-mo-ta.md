@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Các bản sao của cùng một đầu sách có thể cùng nhan đề nhưng có mã bản sao khác nhau.
+Hai bản của cùng một cuốn sách nằm trên giá. Một người chỉ mượn một bản.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Cả hai bản có mã đầu sách BOOK-1. Mã từng bản là COPY-A và COPY-B.
+2. **Xử lý.** Nhân viên quét COPY-A và đổi tình trạng của chính bản này sang đã mượn.
+3. **Kết quả.** COPY-B vẫn sẵn sàng cho người tiếp theo.
+
+**Hiểu theo cách này.** Định danh là mã dùng để biết chính xác đang nói tới món nào. Mã đầu sách và mã bản sao trả lời hai câu hỏi khác nhau.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Hai bản cùng BOOK-1"] --> B["Quét bản COPY-A"]
+    B --> C["COPY-B vẫn còn"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Phân biệt mã đầu sách, mã bản sao và trạng thái mượn của t�
 
 ## Lý thuyết
 
-Định danh trả lời câu hỏi đang nói về thực thể nào. Mã đầu sách xác định một đầu sách trong danh mục, còn mã bản sao xác định một bản vật lý. Một đầu sách có thể có nhiều bản sao cùng nhan đề.
+### Hiểu thuật ngữ qua ví dụ
 
-Trạng thái mượn thuộc về bản sao vì thao tác quét diễn ra trên một quyển cụ thể. Đưa `borrowed` lên đầu sách làm việc mượn một quyển khóa mọi bản cùng đầu sách. Quy tắc mượn lặp được kiểm trên từng bản.
+Thư viện có hai quyển cùng nội dung. **Mã đầu sách** cho biết chúng thuộc cùng nhan đề. **Mã bản sao** giúp tìm đúng quyển được quét tại quầy. Hai mã trả lời hai câu hỏi khác nhau.
 
-Nếu có hai bản COPY-A và COPY-B cùng mã BOOK-1, sau khi mượn A, B vẫn sẵn sàng. Trong kho dữ liệu, khóa duy nhất của bản sao có thể kết hợp với khóa tham chiếu đầu sách để giữ quan hệ một–nhiều.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-`toString()` là điểm mở rộng để cung cấp thông tin gỡ lỗi. Lớp bản sao sách có thể hiển thị mã bản sao, mã đầu sách và trạng thái. Giữ định danh rõ giúp phân biệt hai quyển trùng nhan đề. Dạng mặc định `ClassName@... ` từ `Object` không cam kết xuất nội dung miền hay địa chỉ vật lý.
+Sơ đồ bắt đầu bằng hai bản cùng BOOK-1. Nhân viên quét COPY-A, nên chỉ bản A đổi trạng thái. Ô cuối cho thấy COPY-B vẫn cho mượn được. Nếu đặt trạng thái mượn trên đầu sách chung, cả hai quyển có thể bị khóa nhầm.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Phân biệt chuỗi debug với định dạng tích hợp. Nếu đối tác cần đọc mã bản sao, dùng DTO hay serialization có trường ổn định. Chuỗi `toString` có thể đổi cách trình bày giữa các bản và cần bỏ dữ liệu người mượn nếu không cần thiết.
+Trong hệ thống lưu trữ, mỗi bản sao nên có mã riêng và trường chỉ về đầu sách. Việc đổi nhan đề hoặc sửa thông tin tác giả không cần đổi mã bản sao. Trạng thái đang mượn cũng thay đổi mà định danh của quyển vẫn giữ nguyên.
+
+Khi ghi log, `toString()` có thể hiển thị mã bản sao để bạn phân biệt chúng lúc gỡ lỗi. Dùng dữ liệu có tên trường rõ ràng nếu một ứng dụng khác cần đọc mã đó. Chuỗi debug có thể thay khi đổi cách trình bày.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Một cuốn đổi trạng thái sang đã mượn thì có cần đổi mã bản sao không?
+**Câu hỏi.** Quét mã đầu sách có đủ để biết quyển nào đã ra khỏi thư viện không?
 
-**Đáp án.** Không. Trạng thái có thể đổi theo vòng đời. Mã bản sao giữ nguyên để theo dõi đúng thực thể.
+**Đáp án.** Không nếu có nhiều bản. Cần mã bản sao hoặc một cách xác định rõ đúng quyển vật lý.
 
 ## Tình huống thực tế
 

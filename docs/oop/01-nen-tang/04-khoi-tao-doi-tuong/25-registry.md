@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Một registry dùng chung các giá trị bất biến theo mã. Với tập mã đóng, dùng map cố định hoặc enum.
+Dữ liệu nhập có cả vnd viết thường lẫn VND viết hoa, nhưng hai cách viết nói đến một loại tiền.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Gửi mã có khoảng trắng ở hai đầu và viết thường.
+2. **Xử lý.** Bỏ khoảng trắng, chuyển sang chữ hoa theo quy tắc cố định, rồi tra mã trong danh sách được hỗ trợ.
+3. **Kết quả.** Nhận cùng Currency.VND như khi nhập VND. Mã ZZZ bị từ chối.
+
+**Hiểu theo cách này.** Registry là nơi tra cứu đối tượng hoặc giá trị theo mã. Trong bài, enum làm danh sách mã cố định.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Chuỗi vnd có dấu cách"] --> B["Chuẩn hóa rồi tra enum"]
+    B --> C["Nhận VND, mã lạ bị chặn"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Chuẩn hóa chuỗi mã và tra từ tập tiền tệ cố định, rồi ki�
 
 ## Lý thuyết
 
-Registry ánh xạ khóa tới một tập giá trị được hỗ trợ. Với tập đóng và mỗi mã chỉ có một giá trị, enum cung cấp danh sách hữu hạn và các instance dùng chung. `valueOf` tra tên hằng theo đúng chuỗi nhận vào.
+### Hiểu thuật ngữ qua ví dụ
 
-Chuẩn hóa trước khi tra giúp ` vnd ` và `VND` chọn cùng giá trị. `Locale.ROOT` cho quy tắc chữ hoa độc lập thiết lập ngôn ngữ máy. Mã ngoài tập trả lỗi thay vì tự tạo giá trị lạ.
+Một tệp có cả “vnd” lẫn “VND”. **Registry** là bảng tra từ mã tới giá trị đã được hệ thống hỗ trợ. Enum của bài giữ tập mã đóng, nên mỗi tên như VND chỉ đến một hằng duy nhất.
 
-Tập mã cấu hình thay đổi khi chạy có thể phù hợp với map bất biến được nạp từ cấu hình hơn enum. Khi đó, cần xác định cách phát hiện mã trùng và quy tắc xử lý bản cấu hình mới.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Registry có thể chọn từ tập đóng như enum, hoặc là map cấu hình. Bài nguồn còn chỉ ra cache theo mã có thể trả lại cùng instance. Trả cùng instance là lựa chọn cài đặt khác với hợp đồng bình đẳng theo giá trị. Enum có danh tính ổn định trong phạm vi lớp đã nạp.
+Theo sơ đồ, dữ liệu đi từ chuỗi có khoảng trắng, qua bước bỏ khoảng trắng và viết hoa, rồi tra enum. Hai cách nhập chọn cùng Currency.VND. Mã ZZZ không thuộc tập nên bị báo lỗi.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Với map nạp cấu hình, cần xác định việc thay cấu hình có tái sử dụng object hay tạo snapshot mới. Nếu dùng cache cho tập mã mở, cân nhắc giới hạn bộ nhớ và truy cập đồng thời. Nếu nghiệp vụ chỉ cần so mã, `equals` theo mã phù hợp hơn yêu cầu mọi lần tra có cùng identity.
+`Locale.ROOT` tránh việc chuyển chữ hoa theo ngôn ngữ mặc định của máy. Nếu danh sách mã có thể thay theo cấu hình đang chạy, map bất biến được nạp lại có thể phù hợp hơn enum. Khi dựng map, kiểm trùng và chốt cách xử lý mã lạ.
+
+Hai lượt tra cùng enum có thể cho đúng một instance trong cùng lớp đã nạp. Với registry nạp lại từ cấu hình, mã có thể giữ nguyên nhưng object mới được tạo. Nếu nghiệp vụ chỉ hỏi cùng mã tiền, so giá trị ổn định hơn phụ thuộc vào `==`.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Qua hai lần reload cấu hình, hai currency cùng mã có cần dùng `==` để so không?
+**Câu hỏi.** Registry nhận “ usd ” thì vì sao không cần thêm một mã riêng có dấu cách?
 
-**Đáp án.** Chỉ nếu registry công bố cùng instance xuyên suốt reload. So mã hoặc giá trị thường bền vững hơn.
+**Đáp án.** Bước chuẩn hóa bỏ dấu cách và chuyển hoa trước khi tra, nên nó chọn USD đã có.
 
 ## Tình huống thực tế
 

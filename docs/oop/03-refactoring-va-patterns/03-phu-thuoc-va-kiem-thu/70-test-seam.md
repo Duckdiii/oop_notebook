@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Chỗ nối kiểm thử cho phép thay thế I/O với thay đổi nhỏ. Characterization test lưu lại hành vi đang có trước khi refactor.
+Chương trình cũ xuất báo cáo ra một đích khó đọc trong test. Ta muốn kiểm văn bản mà chưa đổi cách trình bày.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Chọn đầu ra mong đợi Order;ABC của mã cũ.
+2. **Xử lý.** Đưa Output vào hàm export. Trong test, đích nhận là một danh sách.
+3. **Kết quả.** Test đọc đúng Order;ABC trong danh sách mà không chạy I/O thật.
+
+**Hiểu theo cách này.** Test seam là điểm nhỏ cho phép thay một cộng tác viên để quan sát hành vi cần kiểm.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Kỳ vọng đầu ra cũ"] --> B["Thay đích Output trong test"]
+    B --> C["Thu được cùng văn bản"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Tạo chỗ nối Output và chứng minh định dạng xuất ra vẫn giống
 
 ## Lý thuyết
 
-Test seam là điểm có thể thay một cộng tác viên để kiểm hành vi mà không chạy I/O thật. Nó hữu ích khi mã cũ gắn với tệp, mạng hoặc console. Thay đổi nhỏ ở biên có thể giúp quan sát kết quả trước khi refactor lớn.
+### Hiểu thuật ngữ qua ví dụ
 
-Bài đưa `Output` vào hàm export để test lưu chuỗi vào danh sách. Dùng dữ liệu mẫu và kết quả của hành vi cũ làm characterization test. Sau khi tách, kiểm cùng định dạng và số lượt ghi.
+Test seam là điểm cho phép thay một cộng tác viên lúc kiểm thử trong khi vẫn chạy phần logic cần kiểm tra. Khi in đơn, phần cần giữ là cách tạo dòng `Order;ABC`. Điểm có thể thay là nơi dòng đó được gửi tới.
 
-Chọn seam sát tác dụng ngoài hệ thống để phần nghiệp vụ còn chạy thật. Giả cả quy trình sẽ bỏ qua hành vi cần xác minh. Việc thay đích ghi và việc thay định dạng là hai thay đổi nên được kiểm riêng.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Seam là điểm có thể đổi hành vi từ ngoài, chẳng hạn truyền đối tượng `Output` để test ghi vào danh sách. Nó cho phép kiểm hệ thống cũ mà không phải thay đổi định dạng và thuật toán cùng lúc. Thường đặt seam sát I/O để phần còn lại vẫn chạy thật.
+Theo sơ đồ, luồng cũ gắn trực tiếp với nơi xuất. Sau khi thêm `Output`, luồng vẫn tạo cùng chuỗi, rồi một đối tượng xuất thật hoặc đối tượng ghi lại kết quả nhận chuỗi. Quan sát nội dung nhận được ở cả hai đường.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Có thể bắt đầu bằng wrapper mỏng quanh lời gọi thư viện hoặc tham số có mặc định giữ lối gọi cũ. Characterization test ghi kết quả quan sát được cho input tiêu biểu và lỗi. Khi có test bảo vệ, di chuyển công việc từng phần. Dùng so đầu ra thay vì chỉ assert một mock đã được gọi.
+Truyền `Output` từ ngoài giúp kiểm tra đầu ra mà không phụ thuộc cửa sổ terminal. Viết phép thử quan sát cùng giá trị trước và sau khi thay cấu trúc.
+
+Nếu thay luôn phần tạo nội dung bằng một đối tượng trả sẵn, phép thử sẽ mất khả năng phát hiện lỗi định dạng. Chỉ thay ranh giới xuất, nơi kiểm tra cần kiểm soát hoặc quan sát.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Nếu chỉ mock toàn bộ export để test caller, phần định dạng CSV có được kiểm không?
+**Câu hỏi.** Nên thay phần nào để kiểm thử đúng dòng `Order;ABC`?
 
-**Đáp án.** Không. Đặt seam ở đích ghi và để logic định dạng chạy, rồi kiểm chuỗi đã thu.
+**Đáp án.** Thay nơi nhận dòng. Mã tạo nội dung phải chạy thật.
 
 ## Tình huống thực tế
 

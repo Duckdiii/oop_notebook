@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Query đọc dữ liệu, command thay đổi dữ liệu. Một command có thể trả kết quả của chính thao tác nếu hợp đồng cần.
+Mở báo cáo doanh thu hai lần không được vô tình ghi thêm hai giao dịch.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Ghi một khoản bán hàng 40.
+2. **Xử lý.** Gọi total() hai lần. Cả hai lần chỉ đọc, trong khi recordSale() mới thay đổi số liệu.
+3. **Kết quả.** Cả hai lượt đọc đều được 40; số giao dịch vẫn là 1.
+
+**Hiểu theo cách này.** Command là lệnh làm đổi trạng thái. Query là câu hỏi chỉ đọc dữ liệu.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Ghi một khoản 40"] --> B["Đọc tổng hai lần"]
+    B --> C["Doanh thu 40, một giao dịch"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,29 @@ Tách ghi doanh thu khỏi đọc tổng và chứng minh truy vấn lặp lại
 
 ## Lý thuyết
 
-Command–Query Separation phân biệt thao tác thay đổi trạng thái với thao tác đọc. Query nên có thể được gọi lại mà không tạo hiệu ứng nghiệp vụ. Command công bố thay đổi đã yêu cầu, chẳng hạn `recordSale`.
+### Hiểu thuật ngữ qua ví dụ
 
-Bài giữ cả tổng và số giao dịch. `total()` chỉ quan sát số liệu. Nếu query vô tình tăng số giao dịch, việc giao diện làm mới sẽ thay đổi báo cáo dù không có giao dịch mới.
+CQS, tách lệnh và truy vấn, là cách đặt ranh giới ở cấp phương thức. Lệnh `recordSale(40)` ghi một giao dịch. Truy vấn `total()` cho biết tổng hiện tại. Người đọc tên `total()` có thể gọi nó để hiển thị báo cáo mà không sợ phát sinh thêm giao dịch.
 
-Một command có thể trả kết quả mô tả chính thao tác nếu API cần, ví dụ mã đơn vừa tạo. Điểm kiểm chính là caller có thể dự đoán lời gọi nào gây thay đổi. CQRS ở [bài 95](../../04-oop-doanh-nghiep/03-nhat-quan-va-tich-hop/95-cqrs-o-muc-don-gian.md) áp dụng ở cấp mô hình đọc và ghi.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-CQS bảo vệ những caller thường gọi truy vấn nhiều lần, như UI, log hoặc debug. Hai lần đọc tổng trên cùng trạng thái nên cho kết quả phù hợp và không tăng số giao dịch. Đổi một getter thành hành động ghi sẽ làm số liệu phụ thuộc cách caller quan sát trạng thái.
+Theo mũi tên ghi, `recordSale(40)` đưa doanh số lên 40. Hai lần đi theo mũi tên đọc `total()` đều cho 40, còn `salesCount()` vẫn là 1. Mũi tên đọc quan sát trạng thái do lệnh tạo ra.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Đôi khi API command phải trả kết quả của tác dụng vừa thực hiện, ví dụ hàng đợi `pop` trả phần tử đã lấy. Nêu rõ tên và tác dụng. Một query nội bộ có thể memoize nếu hiệu ứng đó không làm đổi dữ liệu nghiệp vụ hay hợp đồng caller. CQRS đi xa hơn và tách hình dạng mô hình đọc/ghi.
+Khi khó đặt tên một hàm vừa ghi vừa đọc, xem bên gọi muốn tạo thay đổi hay chỉ xem dữ liệu. Một lệnh thực tế có thể trả kết quả thực hiện, chẳng hạn mã giao dịch vừa tạo. Tên lệnh nên nói rõ thay đổi đó.
+
+CQS hướng dẫn thiết kế phương thức trong đối tượng. CQRS ở Bài 95 xem xét việc tách cả mô hình phục vụ ghi và đọc, nên có phạm vi thiết kế rộng hơn.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Sau khi log gọi total thêm một lượt, số giao dịch có tăng không?
+**Câu hỏi.** Gọi `total()` hai lần sau một giao dịch có thể làm số giao dịch thành 2 không?
 
-**Đáp án.** Không. Query đọc số hiện tại. Chỉ command ghi giao dịch mới được làm thay đổi số đó.
+**Đáp án.** Theo hợp đồng của truy vấn, số giao dịch vẫn là 1.
+
+Xem liên hệ. [bài 95](../../04-oop-doanh-nghiep/03-nhat-quan-va-tich-hop/95-cqrs-o-muc-don-gian.md).
 
 ## Tình huống thực tế
 

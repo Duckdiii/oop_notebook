@@ -2,39 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Lõi định nghĩa use case và cổng cần dùng. Adapter chuyển dữ liệu từ HTTP, DB hoặc bộ nhớ mà không kéo framework vào miền.
+Một đơn có thể đi vào từ lời gọi Java trực tiếp hoặc từ biên nhận yêu cầu.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Định nghĩa cổng vào và cổng lưu cho use case, rồi chạy cùng quy tắc số lượng qua lời gọi trực tiếp và adapter nhận request.
+1. **Bắt đầu.** Truyền số lượng 2 trực tiếp, hoặc gửi chuỗi 3 qua RequestAdapter.
+2. **Xử lý.** Adapter chuyển chuỗi sang số rồi gọi cùng cổng đặt đơn. Use case kiểm số lượng và gọi cổng lưu.
+3. **Kết quả.** Cả hai lối vào đều lưu được dữ liệu hợp lệ và chặn số lượng 0.
 
-## Lý thuyết
-
-Kiến trúc lục giác đặt ứng dụng và miền ở phía trong. Port định nghĩa hợp đồng đi qua ranh giới theo mục đích. Adapter vào chuyển HTTP hoặc dữ liệu nhập thành lệnh. Adapter ra triển khai cách lưu hoặc gọi dịch vụ ngoài.
-
-Ví dụ cả lời gọi trực tiếp và `RequestAdapter` đều đi qua `PlaceOrder`. Use case kiểm số lượng rồi gọi cổng `Orders`. Đổi triển khai lưu trữ không cần kéo HTTP, SQL hay framework vào quy tắc số lượng.
-
-Điểm quan trọng là hướng phụ thuộc giữa hợp đồng và cài đặt. Cấu trúc thư mục chỉ hỗ trợ đọc, còn biên được chứng minh khi core chạy test mà không cần hạ tầng và các adapter tuân đúng hợp đồng.
-
-### Cơ chế và hợp đồng
-
-Cổng vào nêu use case cho actor như đặt đơn. Cổng ra nêu khả năng ứng dụng cần từ bên ngoài như lưu đơn. Adapter HTTP và CLI chuyển dữ liệu vào cùng một cổng vào. Adapter SQL và bộ nhớ triển khai cổng ra. Hướng mã nguồn của adapter quay về hợp đồng ứng dụng.
-
-### Đối chiếu thiết kế
-
-Việc đặt tên thư mục domain hay adapter chưa đủ chứng minh kiến trúc. Thử biên dịch hoặc chạy core với adapter bộ nhớ, kiểm core không import framework. Test adapter xác nhận việc parse, ánh xạ lỗi và lưu dữ liệu theo hợp đồng. Cấu hình lắp cụ thể nằm ngoài core.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Nếu chuyển HTTP từ framework A sang B, phần nào cần đổi trước tiên?
-
-**Đáp án.** Adapter vào và cấu hình lắp ghép. Nếu ngữ nghĩa use case giữ nguyên, hợp đồng đặt đơn và luật số lượng có thể tiếp tục dùng.
-
-Đọc thêm. [Hexagonal Architecture của Alistair Cockburn](https://alistair.cockburn.us/hexagonal-architecture)
-
-## Tình huống thực tế
-
-Hệ thống nhận đơn từ HTTP và từ một tác vụ nhập liệu. Hai lối vào cần áp dụng cùng quy tắc số lượng trước khi lưu.
+**Hiểu theo cách này.** Port là hợp đồng để đi vào hoặc đi ra ứng dụng. Adapter đổi cách giao tiếp bên ngoài cho khớp hợp đồng đó.
 
 ## Sơ đồ minh họa
 
@@ -63,6 +39,40 @@ classDiagram
     Orders <|.. MemoryAdapter
     note for MemoryAdapter "Trong Java: storage::put"
 ```
+
+## Mục tiêu học
+
+Định nghĩa cổng vào và cổng lưu cho use case, rồi chạy cùng quy tắc số lượng qua lời gọi trực tiếp và adapter nhận request.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Trong kiến trúc hexagonal, port là hợp đồng mà lõi ứng dụng công bố hoặc cần dùng. Adapter là phần nối hợp đồng đó với bên ngoài. `PlaceOrder` là cổng vào của ca đặt đơn. `Orders` là cổng ra mà lõi dùng để lưu.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Lần từ `RequestAdapter` vào `PlaceOrderUseCase`: adapter chuyển chuỗi số lượng `3` thành số. Gọi trực tiếp với 2 và gọi qua adapter với 3 cùng dùng quy tắc đặt đơn, nên cả hai đường đều từ chối số 0. Khi hợp lệ, cổng ra dẫn tới bộ lưu.
+
+### Khi áp dụng
+
+Tách chuyển đổi dữ liệu giao tiếp khỏi kiểm tra nghiệp vụ. Adapter có thể báo chuỗi không chuyển được thành số. Lõi kiểm tra số lượng dương để giữ quy tắc cho cả giao diện web lẫn lời gọi trực tiếp.
+
+Cổng lưu diễn đạt điều ca sử dụng cần. Bộ lưu triển khai hợp đồng và được truyền vào, ví dụ `storage::put`. Nhờ vậy lớp lõi có thể biên dịch và kiểm thử mà không nhập kiểu của SDK lưu trữ.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Nếu thêm một adapter nhận lệnh từ CLI, đặt quy tắc cấm số 0 ở đâu?
+
+**Đáp án.** Giữ nó ở lõi. Adapter CLI chỉ đọc tham số và chuyển sang kiểu mà cổng vào nhận.
+
+Đọc thêm. [Hexagonal Architecture của Alistair Cockburn](https://alistair.cockburn.us/hexagonal-architecture)
+
+## Tình huống thực tế
+
+Hệ thống nhận đơn từ HTTP và từ một tác vụ nhập liệu. Hai lối vào cần áp dụng cùng quy tắc số lượng trước khi lưu.
 
 ## Thực hành
 

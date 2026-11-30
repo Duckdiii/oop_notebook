@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Lớp học quản lý thành viên bằng hành động thêm hoặc bỏ để bảo vệ sĩ số và tính duy nhất.
+Lớp có hai chỗ. Một học viên bấm đăng ký hai lần.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Cho A đăng ký, rồi gửi lại A.
+2. **Xử lý.** Dùng tập hợp mã để biết A đã có chỗ. Lần gửi lại không tăng sĩ số.
+3. **Kết quả.** B lấy chỗ thứ hai. C gửi sau thì lớp đã đầy.
+
+**Hiểu theo cách này.** Set là tập hợp không giữ các phần tử trùng theo quy tắc so sánh của chúng.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Lớp hai chỗ, A gửi lặp"] --> B["Kiểm mã trùng và sĩ số"]
+    B --> C["Chỉ A và B có chỗ"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Dùng Set để đảm bảo mỗi mã chỉ có một chỗ và kiểm tra đă
 
 ## Lý thuyết
 
-Một tập hợp `Set` biểu diễn tính duy nhất theo bình đẳng của phần tử. Dùng mã học viên làm phần tử khiến hai lần đăng ký cùng mã không tạo thêm chỗ. Giới hạn sĩ số là một bất biến bổ sung của lớp.
+### Hiểu thuật ngữ qua ví dụ
 
-Thao tác enroll kiểm mã trùng và kiểm kích thước trước khi thêm. Hai lý do có thể cùng trả false khi caller chỉ cần biết thất bại. Nếu giao diện cần thông báo khác nhau, API có thể trả kết quả có mã lý do.
+Lớp còn hai chỗ để đăng ký. Một người bấm hai lần vẫn chỉ chiếm một chỗ. **Set** là kiểu tập hợp dùng để giữ các phần tử duy nhất. Ở đây phần tử là mã học viên.
 
-Với sức chứa 2, A đăng ký lần đầu thành công, A lặp không chiếm chỗ, B lấy chỗ cuối và C bị từ chối. Trong ứng dụng nhiều luồng, kiểm số chỗ và ghi danh cần diễn ra trong cùng vùng đồng bộ.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Set phù hợp cho ràng buộc duy nhất và mẫu kiểm sĩ số. Khi cần lưu cả điểm hoặc hồ sơ, map từ mã đến Student giúp tra đúng người, hoặc một danh sách có thể được dùng chung với kiểm trùng rõ ràng. Với bảng điểm, tính trung bình cần quy định trường hợp lớp rỗng.
+Sơ đồ yêu cầu kiểm hai việc trong ô giữa. Trước hết kiểm mã đã có chưa. Nếu chưa có, kiểm số chỗ. A gửi hai lần chỉ được thêm một lần, B lấy chỗ thứ hai và C bị từ chối.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Duyệt n học viên để tính tổng hoặc tìm điểm cao nhất có chi phí O(n). Nếu có nhiều học viên đồng hạng, chọn trả tất cả hoặc dùng tiêu chí phụ. Khi chỉ kiểm thuộc lớp theo mã, HashSet thường cho tra trung bình O(1), tùy cách băm và phân bố khóa.
+Nếu cần giữ thêm tên hoặc điểm, có thể dùng map từ mã học viên tới hồ sơ. Khi tính điểm trung bình, chương trình cần duyệt các điểm và quyết định lớp rỗng nên trả gì. Số 0 có thể bị hiểu nhầm là có học viên nhưng điểm trung bình bằng 0.
+
+Khi dùng HashSet, tra mã thường nhanh vì dùng mã băm. Các quy tắc kiểm trùng và giữ chỗ phải thuộc cùng lần cập nhật nếu có nhiều yêu cầu đồng thời. Hai yêu cầu cùng nhìn còn một chỗ có thể cùng thêm nếu kiểm và ghi rời nhau.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Lớp rỗng nên trả điểm trung bình 0 hay vắng kết quả?
+**Câu hỏi.** Một lớp hai chỗ nhận A, A, B, C. Cuối cùng có những ai?
 
-**Đáp án.** Do hợp đồng quyết định. Giá trị vắng rõ nghĩa hơn nếu cần phân biệt chưa có học viên với lớp thực sự đạt trung bình 0.
+**Đáp án.** A và B. Gửi lại A không lấy thêm chỗ và C đến lúc lớp đã đầy.
 
 ## Tình huống thực tế
 

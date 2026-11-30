@@ -2,39 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Root quản lý thay đổi các đối tượng con và giữ bất biến của cả cụm. Snapshot giúp bên ngoài đọc mà vẫn giữ quyền kiểm soát tại root.
+Đơn mua nội bộ có hạn mức 100. Một dòng giá 65 đã được duyệt.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Buộc thêm dòng đi qua aggregate root và kiểm thử vượt hạn mức không đổi danh sách hoặc tổng.
+1. **Bắt đầu.** Đơn đang chứa một dòng và tổng 65.
+2. **Xử lý.** Yêu cầu thêm giá 36 đi qua Order.addLine. Order thấy tổng dự kiến là 101.
+3. **Kết quả.** Yêu cầu bị chặn; tổng và danh sách cũ đều giữ nguyên.
 
-## Lý thuyết
-
-Aggregate gom những đối tượng phải tuân cùng một bất biến khi cập nhật. Aggregate root là điểm truy cập và điều phối thay đổi từ bên ngoài. Ở ví dụ, đơn kiểm hạn mức dựa trên tổng tất cả dòng trước khi chấp nhận dòng mới.
-
-Caller thêm dòng qua root. Khi tổng vượt giới hạn, cả danh sách và số tiền giữ nguyên. Bản đọc trả snapshot để caller không thể chỉnh tập hợp bên trong qua tham chiếu đã lấy ra.
-
-Aggregate được chọn theo ranh giới nhất quán, không chỉ theo quan hệ dữ liệu. Gom quá nhiều đối tượng làm thao tác ghi và khóa nặng. Tách quá nhỏ có thể khiến quy tắc cần cập nhật đồng thời khó thực thi.
-
-### Cơ chế và hợp đồng
-
-Root chịu trách nhiệm cho thay đổi trong aggregate. Một dòng hàng có thể là kiểu nội bộ, nhưng bên ngoài ra lệnh qua đơn để đảm bảo hạn mức xét cả tổng lẫn dòng. Quy tắc gồm kiểm và cập nhật trong một ranh giới. Snapshot cho phép quan sát mà khó sửa lén cấu trúc.
-
-### Đối chiếu thiết kế
-
-Nhận diện bất biến bằng việc hỏi dữ liệu nào phải đúng ngay sau lệnh. Nếu một quy tắc chỉ cần đồng bộ về sau, dữ liệu có thể thuộc aggregate khác và trao đổi qua sự kiện. Nếu hai thao tác phải cạnh tranh cùng một giới hạn, xem lại version hoặc transaction bảo vệ ở nơi lưu.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Trả List không sửa được đủ bảo vệ nếu phần tử là Line mutable không?
-
-**Đáp án.** Chưa. Caller vẫn có thể sửa trường trên Line. Trả snapshot bất biến của dòng hoặc cung cấp truy vấn hẹp.
-
-Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
-
-## Tình huống thực tế
-
-Hệ thống mua sắm nội bộ đặt hạn mức theo đơn. Nhân viên chỉ được thêm mặt hàng nếu cả đơn vẫn trong hạn.
+**Hiểu theo cách này.** Aggregate root là đối tượng đứng ở cửa cập nhật. Nó kiểm quy tắc của cả nhóm trước khi cho đổi.
 
 ## Sơ đồ minh họa
 
@@ -49,6 +25,40 @@ flowchart TD
     C --> R["Order.lines"]
     R --> S["Snapshot danh sách"]
 ```
+
+## Mục tiêu học
+
+Buộc thêm dòng đi qua aggregate root và kiểm thử vượt hạn mức không đổi danh sách hoặc tổng.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Aggregate là nhóm đối tượng được sửa qua một điểm vào để giữ một quy tắc chung. `Order` là aggregate root, tức đối tượng đứng đầu nhóm. Dòng hàng là thành phần của đơn, nên thêm dòng phải đi qua đơn để kiểm tra tổng.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Lần từ người gọi qua `Order.addLine(...)` đến bước kiểm tra tổng. Đơn đang có 65, thêm dòng 36 cho 101, vượt giới hạn 100. Nhánh từ chối giữ nguyên tổng 65 và danh sách dòng.
+
+### Khi áp dụng
+
+Trả một ảnh chụp của danh sách giúp mã bên ngoài đọc mà không tự thêm dòng. Nếu phần tử có thể thay đổi và tác động tổng, cần bảo vệ cả phần tử hoặc thiết kế chúng bất biến.
+
+Kiểm tra điều kiện trước khi cập nhật nhiều trường liên quan. Quy tắc cục bộ này xử lý một đơn trong mô hình. Hệ thống ghi nhiều luồng còn cần cơ chế lưu trữ giữ nhất quán cho cùng đơn.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Vì sao thêm dòng qua danh sách trả ra sẽ phá hợp đồng?
+
+**Đáp án.** Thao tác đó đi vòng qua `addLine(...)` và có thể làm tổng vượt hạn mức mà không được kiểm tra.
+
+Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
+
+## Tình huống thực tế
+
+Hệ thống mua sắm nội bộ đặt hạn mức theo đơn. Nhân viên chỉ được thêm mặt hàng nếu cả đơn vẫn trong hạn.
 
 ## Thực hành
 

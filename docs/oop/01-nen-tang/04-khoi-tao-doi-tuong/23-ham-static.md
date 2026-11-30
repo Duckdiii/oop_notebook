@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Biến đổi thuần có thể là phương thức static. Đối tượng có ích nếu các lời gọi cần cấu hình dùng chung.
+Ô tìm kiếm có tab, xuống dòng và nhiều dấu cách. Bạn muốn các từ cách nhau đúng một dấu cách.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Nhập some và words, giữa chúng có nhiều ký tự khoảng trắng.
+2. **Xử lý.** Gọi normalize() để gom mỗi cụm khoảng trắng thành một dấu cách rồi bỏ khoảng trắng hai đầu.
+3. **Kết quả.** Nhận some words. Chạy lại với kết quả này vẫn như cũ.
+
+**Hiểu theo cách này.** Hàm static gọi được qua lớp, không cần tạo đối tượng. Trong ví dụ kết quả chỉ phụ thuộc chuỗi đầu vào.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Chuỗi nhiều khoảng trắng"] --> B["Gom cụm và bỏ hai đầu"]
+    B --> C["Chuỗi some words"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Viết hàm static thuần chuẩn hóa khoảng trắng và kiểm tra tính �
 
 ## Lý thuyết
 
-Phương thức `static` thuộc về lớp và không có `this`. Dùng nó cho biến đổi chỉ dựa trên tham số, ví dụ chuẩn hóa một chuỗi. Việc chọn static riêng nó chưa đảm bảo thuần nếu phương thức vẫn đọc hay ghi trạng thái dùng chung.
+### Hiểu thuật ngữ qua ví dụ
 
-Ví dụ rút mỗi cụm khoảng trắng thành một dấu cách rồi bỏ khoảng trắng ở hai đầu. Sau một lần, chuỗi đã có dạng chuẩn. Chạy lần hai cho cùng kết quả, gọi là tính lũy đẳng của phép biến đổi.
+Bạn muốn biến chuỗi có tab, xuống dòng và nhiều dấu cách thành “some words”. **Static** nghĩa là gọi phương thức qua lớp mà không cần tạo một đối tượng riêng. **Hàm thuần** là hàm trả kết quả từ đầu vào mà không sửa dữ liệu bên ngoài.
 
-Chuỗi chỉ có khoảng trắng thành chuỗi rỗng. Khi các nơi gọi cần quy tắc khác nhau theo ngôn ngữ hoặc cấu hình, một đối tượng lưu chính sách rõ ràng có thể phù hợp hơn hàm dùng giá trị mặc định toàn cục.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Một utility class có thể gom hàm thuần dùng rộng rãi. Constructor private giúp ngăn tạo instance không có nghĩa. `static` hỗ trợ gọi trực tiếp nhưng không nên kéo theo cache mutable toàn cục nếu phép biến đổi cần kết quả lặp lại.
+Ô giữa trong sơ đồ làm hai việc: gom các cụm khoảng trắng thành một dấu cách và bỏ dấu cách ở hai đầu. Ô cuối là chuỗi chuẩn hóa. Nếu đưa kết quả đó vào lại, chuỗi không đổi.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Chuẩn hóa bài này thay các cụm khoảng trắng bằng dấu cách thường, rồi bỏ hai đầu. Với tên hiển thị, giữ nguyên một số ký tự có thể quan trọng. Với nhập liệu tìm kiếm, chuẩn hóa dễ so hơn. Chọn rõ tập ký tự và thử cả khoảng trắng Unicode nếu hợp đồng nói hỗ trợ.
+Static và thuần là hai khái niệm khác nhau. Một phương thức static tăng bộ đếm toàn cục vẫn tạo tác dụng phụ. Hàm normalize() có thể gọi độc lập từ form hoặc từ kiểm thử vì không giữ trạng thái từ lần gọi trước.
+
+Nếu cần các chính sách khác nhau cho từng ngôn ngữ hoặc loại màn hình, có thể đưa bộ quy tắc thành giá trị truyền vào hoặc tạo đối tượng giữ cấu hình. Chọn rõ loại khoảng trắng cần xử lý, nhất là khi nhận văn bản Unicode.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Một hàm static có thay đổi biến static đếm lượt gọi còn là hàm thuần không?
+**Câu hỏi.** Áp dụng normalize hai lần cho cùng kết quả có tên gọi gì?
 
-**Đáp án.** Không. Nó gây hiệu ứng quan sát được dù chuỗi trả về có thể giữ nguyên.
+**Đáp án.** Đó là tính lũy đẳng. Áp dụng tiếp sau lần đầu không làm kết quả thay đổi nữa.
 
 ## Tình huống thực tế
 

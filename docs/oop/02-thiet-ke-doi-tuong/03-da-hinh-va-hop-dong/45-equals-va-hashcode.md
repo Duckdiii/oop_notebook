@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Hai đối tượng bằng nhau phải có cùng hash code. Tập hợp băm dùng cả hai để tìm giá trị.
+Kho đã lưu tồn theo SKU A. Một yêu cầu đến sau tạo một đối tượng khóa A mới.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Lưu một ProductKey có mã A và số lượng 3 trong map.
+2. **Xử lý.** Tạo khóa A khác. equals nhận ra cùng mã, còn hashCode đưa phép tra tới đúng vùng tìm.
+3. **Kết quả.** Map vẫn đọc được số lượng 3 dù hai khóa là hai đối tượng khác nhau.
+
+**Hiểu theo cách này.** equals nói khi nào hai khóa bằng nhau. hashCode hỗ trợ tìm nhanh và phải nhất quán với equals.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Hai ProductKey cùng SKU A"] --> B["Tra bằng equals và hashCode"]
+    B --> C["Tìm được tồn bằng 3"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Cài equals và hashCode từ cùng mã sản phẩm, rồi tra map bằng một
 
 ## Lý thuyết
 
-`equals` và `hashCode` cùng xác định cách đối tượng hoạt động trong tập hợp băm. `equals` cần phản xạ, đối xứng, bắc cầu và nhất quán khi dữ liệu dùng để so không đổi. Hai object bằng nhau phải có cùng hash code.
+### Hiểu thuật ngữ qua ví dụ
 
-Map dùng hash để tìm vùng chứa khóa rồi so `equals` với các ứng viên. Vì bản ghi tồn kho tra theo SKU, cả hai hàm của `ProductKey` cùng đọc SKU. Mã băm trùng của hai SKU khác nhau được giải quyết bằng phép so bằng nhau.
+Bạn lưu tồn bằng một ProductKey mã A. Sau đó một yêu cầu tạo khóa A khác để tra. **Equals** nói hai khóa có cùng ý nghĩa không. **Hash code** là con số giúp map khoanh vùng tìm trước khi so.
 
-Để trường tham gia hai hàm bất biến khi dùng làm khóa. Thử ghi bằng một instance và đọc bằng instance khác cùng SKU sẽ bắt lỗi mà test chỉ dùng lại đúng tham chiếu có thể bỏ sót.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Một triển khai equals cần phản xạ, đối xứng, bắc cầu, nhất quán theo dữ liệu ổn định và bằng false với null. Khi mã SKU là định danh cho khóa, dùng đúng một bộ thành phần trong cả equals và hashCode. Đối tượng bằng nhau luôn phải băm giống nhau.
+Sơ đồ cho hai khóa SKU A đi qua cả hai phép. `hashCode` giống nhau đưa phép tra về vùng tương ứng, `equals` xác nhận đúng mã. Kết quả tìm lại số lượng 3 dù khóa được dựng hai lần.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Bộ kiểm nên tạo nhiều instance: cùng mã, khác mã, null và kiểu khác. Thử lưu trong HashMap rồi tìm bằng một instance mới cùng mã. Tránh logic equals giữa cha và con khiến một phía thấy bằng còn phía kia từ chối. Kiểu khóa final giúp giới hạn dạng mở rộng cần xét.
+Quy tắc là object bằng nhau phải có hashCode giống nhau. Object không bằng vẫn có thể chung hash, và `equals` dùng để phân biệt. Kiểm phản xạ, đối xứng, bắc cầu và cách xử lý null khi viết phép so riêng.
+
+Dùng cùng trường bất biến cho cả hai hàm. Nếu còn cho đổi SKU sau lúc chèn, map có thể không tra được. Kiểm bằng một instance mới cùng mã thay vì chỉ dùng lại đúng biến đã chèn.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Nếu hai object bằng nhau nhưng hashCode khác, HashMap có bắt buộc tìm được không?
+**Câu hỏi.** Override equals nhưng quên hashCode có thể khiến map không tìm thấy không?
 
-**Đáp án.** Không. Cài đặt đã vi phạm hợp đồng và có thể tra vào vùng khác trước khi gọi equals.
+**Đáp án.** Có. Phép tra có thể đến vùng khác trước khi gọi equals, dù hai khóa hợp lý ra phải bằng nhau.
 
 Đọc thêm. [Hợp đồng Object trong Java 17](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html)
 

@@ -2,7 +2,28 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Enum giới hạn danh sách trạng thái. Hành động nghiệp vụ giới hạn đường chuyển giữa chúng.
+Đơn hàng đã bị hủy. Một yêu cầu xác nhận đến muộn.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Đơn ban đầu là nháp. Khách gọi hủy, đơn chuyển sang CANCELLED.
+2. **Xử lý.** Yêu cầu confirm() kiểm trạng thái hiện tại. Nó chỉ nhận đơn còn DRAFT.
+3. **Kết quả.** Xác nhận bị từ chối. Đơn tiếp tục ở trạng thái hủy.
+
+**Hiểu theo cách này.** Enum liệt kê các trạng thái có thể tồn tại. Quy tắc chuyển trạng thái cho biết lệnh nào được dùng tại mỗi trạng thái.
+
+## Sơ đồ minh họa
+
+```mermaid
+stateDiagram-v2
+    [*] --> DRAFT
+    DRAFT --> CONFIRMED : confirm()
+    DRAFT --> CANCELLED : cancel()
+    note right of CANCELLED
+        confirm() bị từ chối
+        Đơn vẫn đã hủy
+    end note
+```
 
 ## Mục tiêu học
 
@@ -10,19 +31,21 @@ Mô tả đường chuyển hợp lệ bằng enum và kiểm tra lệnh bị t�
 
 ## Lý thuyết
 
-Enum xác định các giá trị trạng thái hữu hạn. Máy trạng thái bổ sung một luật khác là lệnh nào được phép đưa đối tượng từ trạng thái nguồn sang trạng thái đích. Một đích hợp lệ chưa đủ để chuyển từ mọi nguồn.
+### Hiểu thuật ngữ qua ví dụ
 
-Bài khởi tạo đơn ở `DRAFT`. Các lệnh `confirm` và `cancel` yêu cầu bản nháp trước khi đổi thành `CONFIRMED` hay `CANCELLED`. Mỗi lệnh giữ nghĩa riêng và có chỗ để bổ sung kiểm tra nghiệp vụ.
+Một đơn có thể còn nháp, đã xác nhận hoặc đã hủy. **Enum** khai báo những tên trạng thái được dùng. **Chuyển trạng thái** là hành động đưa đơn từ một tên trạng thái sang tên khác, với điều kiện phù hợp.
 
-Từ `CANCELLED`, lệnh xác nhận bị từ chối và giá trị vẫn là `CANCELLED`. Với mô hình nhiều trạng thái hơn, bảng trạng thái × lệnh giúp rà các đường bị bỏ sót, rồi dùng test để kiểm đường được phép và đường bị chặn.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Có thể ghi bảng chuyển tối thiểu: nháp + xác nhận → đã xác nhận, nháp + hủy → đã hủy. Mọi kết hợp khác trong ví dụ bị chặn. Enum kiểm tập trạng thái, bảng chuyển kiểm tập đường hợp lệ nên hai lớp kiểm có mục đích riêng.
+Theo mũi tên trên hình, đơn mới bắt đầu ở DRAFT. Từ đó bạn có thể `confirm()` hoặc `cancel()`. Không có mũi tên xác nhận đi ra từ CANCELLED. Đó là lý do yêu cầu xác nhận đến sau khi hủy bị từ chối.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Một lệnh gọi lại sau khi mất phản hồi có thể được quy định là lỗi, hoặc trả kết quả cũ nếu yêu cầu idempotency. Không để quy tắc này phụ thuộc thứ tự enum. Nếu thêm hoàn tiền, cần nêu trạng thái nào được hoàn và các hiệu ứng nào được ghi cùng chuyển trạng thái.
+Điều kiện cần kiểm là trạng thái hiện tại, trước khi đổi. Nếu đưa cho caller một setter chọn bất kỳ trạng thái, caller vẫn có thể gán một giá trị enum hợp lệ nhưng đi sai quy trình.
+
+Để thử hành vi, kiểm cả đường hợp lệ và trường hợp bị chặn rồi đọc lại trạng thái. Với hệ thống nhận lệnh qua mạng, còn cần quy định nếu cùng lệnh xác nhận gửi lại thì báo lỗi hay trả lại kết quả đã có.
 
 | Trạng thái hiện tại | `confirm()` | `cancel()` |
 | --- | --- | --- |
@@ -32,9 +55,9 @@ Một lệnh gọi lại sau khi mất phản hồi có thể được quy đị
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Lưu chuỗi `CONFIRMED` hợp lệ có đủ chứng minh đường đi trước đó không?
+**Câu hỏi.** CANCELLED là một enum hợp lệ. Vậy có thể đổi nó sang CONFIRMED chỉ vì tên đích cũng hợp lệ không?
 
-**Đáp án.** Không. Hai mốc cuối giống nhau có thể đến từ đường hợp lệ hoặc ghi trực tiếp sai quy trình. Chuyển trạng thái phải đi qua hành động có kiểm tra.
+**Đáp án.** Không. Enum kiểm tên trạng thái. Quy tắc chuyển mới quyết định được phép đi từ đâu tới đâu.
 
 ## Tình huống thực tế
 

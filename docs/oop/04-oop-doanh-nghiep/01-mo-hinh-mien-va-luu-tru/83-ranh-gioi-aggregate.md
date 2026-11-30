@@ -2,39 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Chọn cụm vừa đủ để bảo vệ các quy tắc cần cập nhật nhất quán. Tham chiếu bằng mã có thể tránh kéo theo aggregate khác.
+Hai người cùng thử thêm một dòng giá 60 vào đơn có hạn mức 100.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Đặt bất biến hạn mức ở aggregate Order và kiểm hai yêu cầu cạnh tranh chỉ có một yêu cầu thành công.
+1. **Bắt đầu.** Đơn bắt đầu ở tổng 0 và hai luồng cùng tham gia.
+2. **Xử lý.** Mỗi lần thêm giữ khóa khi kiểm và cập nhật. Lần thắng ghi 60; lần sau thấy nếu thêm nữa sẽ thành 120.
+3. **Kết quả.** Chỉ một lần thành công, tổng cuối là 60.
 
-## Lý thuyết
-
-Aggregate là ranh giới nhất quán của một nhóm thay đổi. Với đơn có hạn mức tổng, việc kiểm tổng và thêm dòng phải quan sát cùng trạng thái. Hai yêu cầu cạnh tranh có thể cùng đọc số cũ nếu ranh giới chỉ bao quanh bước ghi.
-
-Bài đồng bộ trên mỗi instance `Order`, nên kiểm và tăng tổng kết thúc trong cùng một vùng khóa. Hai dòng 60 cùng vào một đơn giới hạn 100 chỉ chấp nhận một dòng. Hai đơn độc lập có hạn mức riêng nên không cần khóa chung.
-
-`synchronized` chỉ phối hợp các luồng dùng cùng instance trong một tiến trình. Nếu nhiều tiến trình dùng cùng database, cần transaction tương ứng hoặc ghi có điều kiện và kiểm lại bất biến khi phiên bản xung đột. Chọn ranh giới nhỏ nhất vẫn bảo vệ được quy tắc.
-
-### Cơ chế và hợp đồng
-
-Tìm ranh giới bằng một bất biến phải đúng ngay sau lệnh. Nếu muốn giữ hạn mức của tổng đơn, root cần đọc và đổi các dòng đang tham gia tổng như một thay đổi nhất quán. Hai đơn độc lập không cùng tiêu thụ một hạn mức trừ khi miền có thêm quy tắc chung.
-
-### Đối chiếu thiết kế
-
-Ví dụ khóa theo từng instance. Hai giao dịch đọc cùng tổng cũ ở database cần condition theo version hoặc khóa đọc–ghi tại kho. Hạn mức của nhiều đơn có thể thuộc aggregate hạn mức riêng hoặc cần cách phối hợp khác. Dùng sự kiện chỉ khi luật cho phép nhất quán về sau, kèm chính sách bù khi không giữ được.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Chia mỗi Line thành một aggregate độc lập thì root nào chịu trách nhiệm tổng đơn?
-
-**Đáp án.** Cần một nơi bảo vệ hạn mức qua thao tác ghi nhất quán. Nếu mỗi dòng sửa độc lập mà không có cơ chế đó, việc chia đã làm mất bất biến tổng.
-
-Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
-
-## Tình huống thực tế
-
-Phòng mua hàng cho hai nhân viên thêm dòng giá 60 vào cùng đơn có hạn mức 100. Các đơn riêng vẫn có thể nhận dòng độc lập.
+**Hiểu theo cách này.** Ranh giới aggregate gom phần dữ liệu cần kiểm và đổi cùng nhau để giữ một quy tắc, ở đây là hạn mức đơn.
 
 ## Sơ đồ minh họa
 
@@ -52,6 +28,40 @@ sequenceDiagram
     Note over O: Giữ khóa, tổng dự kiến 120 vượt 100
     O-->>B: false, tổng vẫn 60
 ```
+
+## Mục tiêu học
+
+Đặt bất biến hạn mức ở aggregate Order và kiểm hai yêu cầu cạnh tranh chỉ có một yêu cầu thành công.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Invariant, hay bất biến nghiệp vụ, là điều kiện phải đúng sau mọi thao tác được chấp nhận. Với một `Order`, tổng được giữ dưới hoặc bằng 100. Aggregate root là điểm thao tác chung, giúp kiểm tra và cập nhật tập dữ liệu cần bảo vệ trong một lần.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Sơ đồ tuần tự xét hai lần thêm 60 vào cùng đối tượng. Lần đầu đọc tổng 0 và chấp nhận. Lần sau đọc tổng 60, thấy 120 vượt giới hạn nên từ chối. Kết quả là `true` rồi `false` khi hai lần đi theo thứ tự đó.
+
+### Khi áp dụng
+
+Với một đối tượng Java, khóa như `synchronized` có thể giữ bước đọc, kiểm tra và cập nhật liền nhau cho cùng khóa. Nếu kiểm tra ngoài khóa, cả hai luồng có thể cùng đọc 0.
+
+Hai đối tượng Java nạp từ cùng dòng dữ liệu có thể dùng hai khóa riêng. Khi nhiều phiên ghi cùng đơn, cần cơ chế ở kho dữ liệu, ví dụ cập nhật có điều kiện theo phiên bản trong Bài 92.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Sao hai đối tượng Java khác nhau đều có thể chấp nhận thêm 60?
+
+**Đáp án.** Mỗi đối tượng có trạng thái và khóa riêng. Chúng chưa tạo ra một quyết định chung cho bản ghi trong kho.
+
+Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
+
+## Tình huống thực tế
+
+Phòng mua hàng cho hai nhân viên thêm dòng giá 60 vào cùng đơn có hạn mức 100. Các đơn riêng vẫn có thể nhận dòng độc lập.
 
 ## Thực hành
 

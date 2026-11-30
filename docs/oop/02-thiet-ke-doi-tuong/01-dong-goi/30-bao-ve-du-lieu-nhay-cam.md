@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Đóng gói cả cách hiển thị. toString và DTO phục vụ log cần chủ động bỏ giá trị nhạy cảm.
+Nhân viên hỗ trợ cần biết mã khóa nào gặp sự cố khi đọc log.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Một Credential có mã demo và một giá trị bí mật giả.
+2. **Xử lý.** toString() và đối tượng tóm tắt chỉ chọn trường id để hiển thị.
+3. **Kết quả.** Log hiện mã demo; giá trị giả không xuất hiện trong hai đầu ra được kiểm.
+
+**Hiểu theo cách này.** Đặt field private chặn truy cập trực tiếp. Để bảo vệ log, còn phải chọn rõ dữ liệu nào được phép in ra.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Credential có mã và bí mật"] --> B["Chọn trường id để ghi log"]
+    B --> C["Log chỉ hiện mã demo"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Thiết kế toString và dữ liệu ghi log chỉ chứa mã định danh, r�
 
 ## Lý thuyết
 
-Đóng gói dữ liệu nhạy cảm vừa liên quan tới quyền đọc, vừa liên quan tới dữ liệu được công bố ra ngoài. Trường private có thể vẫn lộ nếu `toString`, serialization hoặc cấu hình logger đọc nó rồi đưa ra bản ghi.
+### Hiểu thuật ngữ qua ví dụ
 
-Ví dụ định nghĩa `CredentialSummary` chỉ chứa mã và `toString` xây chuỗi từ trường được phép hiển thị. Chọn danh sách trường được phép giúp một trường nhạy cảm mới không tự động xuất hiện trong biểu diễn log.
+Nhóm hỗ trợ muốn biết khóa nào lỗi. Họ cần mã định danh, không cần nội dung bí mật. **Đóng gói** đặt giới hạn truy cập. **Biểu diễn để ghi log** quyết định dữ liệu nào thực sự được phát ra.
 
-Dùng giá trị giả để kiểm chuỗi log và DTO. Việc bỏ bí mật khỏi hai biểu diễn ở ví dụ chỉ bảo vệ hai đường đó. Khi áp dụng thực tế, kiểm thêm log có cấu trúc, thông báo lỗi và cơ chế serialization tại biên.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Quyền truy cập trường và quyền công bố thông tin là hai ranh giới. Một record sinh `toString` từ thành phần của nó, còn lớp thường kế thừa cách biểu diễn mặc định nếu không override. Framework log có thể gọi toString, introspect getter hoặc serialize dữ liệu theo cấu hình riêng.
+Sơ đồ lấy Credential có cả mã và bí mật, nhưng bước ghi log chỉ chọn id. Bài kiểm hai đường là `toString()` và đối tượng tóm tắt. Kết quả cả hai chỉ nhắc đến demo.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Tạo kiểu tóm tắt có danh sách trường cho phép, chẳng hạn mã khóa. Redaction phải áp dụng cả khi có lỗi và các đường log có cấu trúc. Kỹ thuật so chuỗi bí mật hoặc cách lưu khóa là bài toán riêng. Ví dụ này chỉ minh họa ngăn chính giá trị bí mật đi vào hai biểu diễn debug đã chọn.
+Đặt trường `private` chưa đủ nếu hàm in hoặc thư viện chuyển object sang dữ liệu tự đọc trường đó. Chọn danh sách trường được phép công bố. Ví dụ record có thể sinh `toString` chứa các thành phần, nên cần xem đúng kiểu trước khi log.
+
+Dùng giá trị giả trong kiểm thử. Trong ứng dụng thật, rà đúng đầu ra đang bật như log có cấu trúc, thông báo lỗi và DTO. Bài tập kiểm việc không in bí mật, còn lưu trữ và xác thực khóa là các bài toán khác.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Gắn `private` lên secret có đủ ngăn một serializer ghi nó không?
+**Câu hỏi.** Có nên gọi `logger.info(credential.toString())` khi chưa kiểm toString in gì?
 
-**Đáp án.** Không. Cấu hình và cơ chế của serializer quyết định nó đọc được gì. Test trên đúng biểu diễn mà hệ thống thực sự phát.
+**Đáp án.** Không. Dùng bản tóm tắt đã chọn trường an toàn hoặc kiểm rõ đầu ra trước.
 
 ## Tình huống thực tế
 

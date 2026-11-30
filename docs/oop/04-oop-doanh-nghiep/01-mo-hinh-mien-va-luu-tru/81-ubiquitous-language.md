@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Tên hành động, trạng thái và báo cáo phải mang cùng nghĩa giữa người dùng nghiệp vụ, mã nguồn và test. Số thứ tự enum không diễn tả quy tắc doanh thu.
+Báo cáo đang cộng tiền của một đơn đã hủy. Nhìn số thứ tự trạng thái không giúp biết có nên tính khoản đó không.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Có đơn đã thanh toán, đã giao và đã hủy.
+2. **Xử lý.** Dùng countsAsRevenue() để nêu đúng quy tắc báo cáo: chỉ cộng đơn thanh toán và đơn đã giao.
+3. **Kết quả.** Các đơn hợp lệ cộng thành 200. Một đơn hủy riêng đóng góp 0.
+
+**Hiểu theo cách này.** Ngôn ngữ chung là dùng cùng tên và cùng ý nghĩa trong trao đổi nghiệp vụ, mã và kiểm thử.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Các đơn có nhiều trạng thái"] --> B["Áp tiêu chí countsAsRevenue"]
+    B --> C["Chỉ cộng các đơn đủ điều kiện"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Diễn đạt tiêu chí doanh thu bằng tên trạng thái và kiểm tổng v
 
 ## Lý thuyết
 
-Ubiquitous Language là ngôn ngữ nghiệp vụ dùng nhất quán trong trao đổi, mô hình, mã nguồn và test bên trong một bounded context. Một thuật ngữ như doanh thu được xác định theo chính sách của báo cáo đang xét.
+### Hiểu thuật ngữ qua ví dụ
 
-Ví dụ `countsAsRevenue` diễn tả tiêu chí gồm đã thanh toán và đã giao. Thứ tự khai báo trạng thái không chứa ý nghĩa kế toán. Đặt tiêu chí thành tên giúp nghiệp vụ và kỹ thuật cùng rà đúng tập trạng thái được tính.
+Ubiquitous language là bộ từ người làm nghiệp vụ và lập trình viên dùng chung trong một phạm vi. Tên `countsAsRevenue()` nói thẳng quy tắc của báo cáo doanh thu. Ví dụ của bài tính đơn đã thanh toán và đã giao, còn đơn đã hủy không được cộng.
 
-Hai báo cáo có thể hợp lệ khi dùng hai định nghĩa khác nhau, ví dụ tiền đã thu và doanh thu ghi nhận theo kỳ. Khi đó đặt tên riêng cho mỗi phép tính, dùng các ví dụ có đơn hủy hoặc được hoàn tiền để xác nhận phạm vi.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Cùng một từ có thể hợp lệ theo nhiều quy tắc. Kế toán theo ngày ghi nhận và tổng đài theo tiền đã thu có thể nhìn cùng một đơn nhưng hỏi hai số khác nhau. Đặt tên theo câu hỏi, viết ví dụ có đơn hủy hoặc hoàn tiền và cho người nghiệp vụ xác nhận.
+Lần theo các trạng thái đến câu hỏi có được tính doanh thu hay không. Dữ liệu ví dụ có các đơn đủ điều kiện cho tổng 200. Nếu chỉ có đơn hủy, đường tính cho 0. Dùng hai đầu ra đó để kiểm tra cách hiểu của nhóm.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Tạo ma trận trạng thái → có cộng hay không, rồi ánh xạ thành hàm mang nghĩa. Mã lưu trữ hoặc ordinal chỉ hỗ trợ chuyển dữ liệu và có thể đổi khi thêm enum. Khi tên nghiệp vụ đổi, rà đồng thời thuật ngữ trong test, báo cáo và cổng tích hợp liên quan.
+Viết quy tắc bằng tên trạng thái hoặc phương thức nghiệp vụ. So sánh số thứ tự `ordinal()` có thể làm luật đổi theo thứ tự khai báo enum. Thêm trạng thái mới cần quyết định nó có được tính trước khi đưa vào báo cáo.
+
+Một từ có thể có nghĩa khác ở nhóm khác. Trong phạm vi kế toán, tên và điều kiện phải phản ánh cách nhóm định nghĩa doanh thu. Báo cáo vận hành có thể đặt một câu hỏi khác về cùng đơn.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Nếu chèn trạng thái REFUNDED ở cuối enum, một phép `status.ordinal() >= 2` có thể gây lỗi gì?
+**Câu hỏi.** Vì sao `countsAsRevenue()` dễ kiểm tra hơn so sánh thứ tự enum?
 
-**Đáp án.** Nó có thể cộng tiền đã hoàn. Dùng tiêu chí có tên dựa vào chính sách của báo cáo rồi test REFUNDED riêng.
+**Đáp án.** Tên nói rõ quy tắc đang được áp dụng và có thể đối chiếu từng trạng thái với cách nhóm tính doanh thu.
 
 Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
 

@@ -2,37 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Nhân viên có thể đổi phòng ban. Một thao tác quản lý quan hệ giúp hai phía nhất quán.
+Nhân viên A chuyển phòng. Cả quản lý cũ và quản lý mới đều mở danh sách.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Dùng một nơi sở hữu việc gán phòng để sau khi chuyển, nhân viên chỉ xuất hiện ở phòng mới.
+1. **Bắt đầu.** A đang ở Design.
+2. **Xử lý.** Directory đổi ánh xạ của A từ Design sang Engineering.
+3. **Kết quả.** Danh sách Design mất A. Engineering có A một lần.
 
-## Lý thuyết
-
-Association là quan hệ giữa các đối tượng hay định danh, ví dụ nhân viên thuộc phòng ban. Mô hình cần xác định nơi có quyền ghi nhận quan hệ. Bài dùng ánh xạ từ mã nhân viên tới phòng hiện tại.
-
-Đọc thành viên của một phòng qua lọc cùng ánh xạ giúp tránh hai bản quan hệ độc lập. Ghi một phòng mới cho cùng mã tự thay quan hệ cũ, nên hai truy vấn phòng quan sát cùng nguồn dữ liệu.
-
-Một ánh xạ đơn phù hợp khi mỗi nhân viên thuộc tối đa một phòng. Nếu cần nhiều phòng hoặc lịch sử điều chuyển, mô hình quan hệ cần lưu thêm vai trò, thời gian hiệu lực hoặc một bản ghi riêng cho mỗi lần gán.
-
-### Cơ chế và hợp đồng
-
-Association có thể được thể hiện bằng tham chiếu hoặc bằng mã. Nhân viên vẫn tồn tại sau khi phòng ban giải thể, nên vòng đời của hai thực thể độc lập. Một phòng có nhiều người, nhưng nếu một người chỉ được thuộc một phòng thì quan hệ hiện tại cần một nơi sở hữu cập nhật.
-
-### Đối chiếu thiết kế
-
-Map từ mã người đến phòng phù hợp với cập nhật một bước. Nếu dùng hai chiều `employee.department` và `department.members`, một service hoặc root phải đổi cả hai cùng lúc và xử lý lỗi giữa chừng. Trong SQL, khóa ngoại trên nhân viên có thể là nguồn thông tin đang thuộc phòng nào.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Nếu cần tra lịch sử từng lần chuyển phòng, map hiện tại đủ không?
-
-**Đáp án.** Không. Nó ghi đè phòng cũ. Dùng bản ghi điều chuyển có thời điểm hoặc khoảng hiệu lực.
-
-## Tình huống thực tế
-
-Bộ phận nhân sự chuyển nhân viên sang nhóm mới trong khi hai quản lý đang xem danh sách riêng của phòng mình.
+**Hiểu theo cách này.** Association là mối liên hệ giữa các đối tượng. Trong bài, mỗi nhân viên có tối đa một phòng hiện tại.
 
 ## Sơ đồ minh họa
 
@@ -48,6 +26,38 @@ classDiagram
     }
     Department "0..1" -- "0..*" Employee : phân công hiện tại
 ```
+
+## Mục tiêu học
+
+Dùng một nơi sở hữu việc gán phòng để sau khi chuyển, nhân viên chỉ xuất hiện ở phòng mới.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Nhân viên A chuyển sang phòng mới thì vẫn là nhân viên A. **Association** là quan hệ giữa hai kiểu, ở đây là “đang thuộc phòng nào”. Vòng đời nhân viên không gắn chặt với sự tồn tại của một phòng.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Sơ đồ ghi một nhân viên có thể thuộc 0 hoặc 1 phòng, còn một phòng có thể có nhiều người. Trong code, Directory lưu từ mã A tới phòng hiện tại. Đổi A từ Design sang Engineering là thay một giá trị trong map.
+
+### Khi áp dụng
+
+Cả hai danh sách phòng đọc từ cùng nguồn nên phòng cũ không còn A và phòng mới có A một lần. Nếu lưu cả trường phòng trên nhân viên và danh sách thành viên trên phòng, cần một thao tác đổi cả hai phía để tránh một bên quên cập nhật.
+
+Map hiện tại chỉ giữ phòng mới nhất. Khi nghiệp vụ cần xem lần chuyển trước, dùng bản ghi chuyển phòng có ngày hoặc khoảng hiệu lực. Nếu người có thể tham gia nhiều phòng cùng lúc, thay quan hệ và phép kiểm tương ứng.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Có thể biết ngày A rời Design bằng map hiện tại không?
+
+**Đáp án.** Không. Map đã thay giá trị cũ và không lưu thời điểm.
+
+## Tình huống thực tế
+
+Bộ phận nhân sự chuyển nhân viên sang nhóm mới trong khi hai quản lý đang xem danh sách riêng của phòng mình.
 
 ## Thực hành
 

@@ -2,37 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Kết quả cần giúp caller phân biệt lỗi tạm thời với dữ liệu sai. Gửi dự phòng chỉ khi chính sách cho phép.
+Dịch vụ gửi thông báo bị timeout. Trường hợp này khác với việc người dùng nhập sai địa chỉ.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Phân biệt timeout với địa chỉ sai và xác minh chỉ timeout mới gọi kênh dự phòng.
+1. **Bắt đầu.** Thử một lần kênh chính trả TIMEOUT và một lần trả BAD_ADDRESS.
+2. **Xử lý.** Chỉ với TIMEOUT, hàm send mới gọi kênh dự phòng.
+3. **Kết quả.** Bộ đếm kênh phụ tăng đúng một lần. Địa chỉ sai được trả về để sửa.
 
-## Lý thuyết
-
-Hợp đồng trả lỗi nên diễn tả kết quả mà caller dùng để quyết định. Trong bài, gửi thành công, timeout và địa chỉ sai là ba trạng thái. Logic dự phòng chỉ gọi kênh phụ khi kết quả nằm trong loại được cấu hình thử lại.
-
-Địa chỉ sai thường cần sửa dữ liệu thay vì gửi lặp. Timeout chỉ cho biết caller chưa nhận được phản hồi đúng hạn. Nhà cung cấp chính vẫn có thể đã gửi, nên hệ thật cần chính sách chống trùng theo mã thông báo.
-
-Dùng kênh giả đếm lời gọi để chứng minh lúc nào đường dự phòng chạy. Khi số nhà cung cấp tăng, giữ phân loại lỗi trong adapter và quyết định thử lại ở nơi điều phối theo hợp đồng chung.
-
-### Cơ chế và hợp đồng
-
-Thất bại nghiệp vụ vĩnh viễn và thất bại kỹ thuật tạm thời dẫn đến hành động khác. Sai địa chỉ yêu cầu sửa dữ liệu. Network timeout có thể là chưa có xác nhận. Lỗi tạm thời có thể được thử lại với giới hạn hoặc chuyển sang kênh dự phòng theo hợp đồng.
-
-### Đối chiếu thiết kế
-
-Nếu thông báo đã gửi nhưng phản hồi bị mất, fallback có thể gửi lần nữa. Xác định mã thông báo, cách nhận diện lần gửi lặp và cơ chế đối soát với nhà cung cấp. Chỉ thử lại khi tác dụng phụ chịu được việc lặp hoặc có cơ chế giảm trùng.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Khi nào fallback nên chạy trong ví dụ, và điều gì cần bổ sung cho production?
-
-**Đáp án.** Chỉ khi trạng thái trả về là TIMEOUT. Hệ thật còn cần chính sách xác định gửi trùng và cách xử lý nếu lần gửi chính thực ra đã hoàn tất.
-
-## Tình huống thực tế
-
-Dịch vụ nhắc lịch chuyển sang kênh phụ khi nhà cung cấp chính không phản hồi. Địa chỉ sai cần sửa dữ liệu khách hàng.
+**Hiểu theo cách này.** Hợp đồng lỗi cho bên gọi đủ thông tin để quyết định chờ, thử lại, chuyển kênh hay sửa dữ liệu.
 
 ## Sơ đồ minh họa
 
@@ -55,6 +33,38 @@ sequenceDiagram
     end
     S-->>C: Kết quả gửi
 ```
+
+## Mục tiêu học
+
+Phân biệt timeout với địa chỉ sai và xác minh chỉ timeout mới gọi kênh dự phòng.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Kênh chính có thể trả địa chỉ sai hoặc không phản hồi đúng hạn. **Timeout** nghĩa là chưa nhận phản hồi kịp. **Fallback** là đường dự phòng dùng khi kết quả thuộc loại cho phép thử phương án khác.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Theo sơ đồ trình tự, gửi chính trước. Khi nhận TIMEOUT, gọi kênh phụ. Với BAD_ADDRESS, trả lỗi địa chỉ để caller sửa dữ liệu. Kịch bản của bài chạy cả hai và đếm đúng một lượt gọi kênh phụ.
+
+### Khi áp dụng
+
+Timeout không chứng minh thông báo chưa gửi. Nhà cung cấp có thể hoàn tất nhưng phản hồi bị mất. Hệ thật cần cách xác định một thông báo qua mã hoặc đối soát, để chuyển kênh không vô tình gửi lại cùng tin.
+
+Hợp đồng nên phân loại thành công, lỗi cần sửa và lỗi có thể thử tiếp. Thử lại nên có giới hạn và có cách theo dõi tác dụng phụ. Phân loại trong adapter giúp phần điều phối áp luật thống nhất.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** BAD_ADDRESS có nên gọi kênh dự phòng chỉ vì gửi chính chưa thành công không?
+
+**Đáp án.** Không theo bài này. Cần thông tin đúng trước. Chỉ TIMEOUT được lắp đường dự phòng.
+
+## Tình huống thực tế
+
+Dịch vụ nhắc lịch chuyển sang kênh phụ khi nhà cung cấp chính không phản hồi. Địa chỉ sai cần sửa dữ liệu khách hàng.
 
 ## Thực hành
 

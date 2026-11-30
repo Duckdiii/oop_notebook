@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Một chính sách đóng gói quyết định có thể đổi theo ngữ cảnh. Đầu vào và đầu ra cần có đơn vị và quy tắc làm tròn.
+Cửa hàng mở thêm một khu vực và cần báo phí theo tỷ lệ đã thỏa thuận.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Vùng A có tỷ lệ 5%, vùng C được thêm với tỷ lệ 15%.
+2. **Xử lý.** Tính trên 30 đồng rồi làm tròn nửa lên tới một đồng.
+3. **Kết quả.** A vẫn có phí 2; vùng C được phí 5. Nếu bảng chưa có C, lệnh báo lỗi.
+
+**Hiểu theo cách này.** Policy là phần giữ quyết định hay thay đổi. Ở đây bảng vùng, tỷ lệ và cách làm tròn tạo thành quy tắc báo phí.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Tổng 30, vùng A hoặc C"] --> B["Tra tỷ lệ rồi làm tròn"]
+    B --> C["Phí 2 hoặc 5"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Tính phí theo vùng từ cấu hình, khai báo đơn vị và làm tròn rõ,
 
 ## Lý thuyết
 
-Policy object đóng gói một quyết định có thể thay đổi theo vùng, nhóm khách hoặc thời điểm. Hợp đồng nói rõ đầu vào, đơn vị và kết quả. Quy tắc chọn policy có thể nằm ở nơi lắp ghép hoặc thuộc use case tùy bài toán.
+### Hiểu thuật ngữ qua ví dụ
 
-Ví dụ map vùng sang tỷ lệ `BigDecimal`. Khi tính phí bằng VND, kết quả được làm tròn đến đồng theo `HALF_UP`. Bên gọi không cần biết từng tỷ lệ được lấy từ cấu hình hay được tính bằng thuật toán riêng.
+Một policy là quy tắc có thể chọn theo tình huống. `RegionalFee` tra tỷ lệ của từng vùng từ bảng. Với giá trị 30, vùng A dùng 5%, còn C dùng 15%. Tách bảng tỷ lệ khỏi phép tính làm thay đổi cấu hình dễ nhìn thấy.
 
-Nếu công thức chung chỉ khác các tỷ lệ, bảng cấu hình đủ đơn giản. Nếu mỗi vùng cần quy tắc khác, policy có thể có triển khai riêng. Nêu rõ làm tròn từng dòng hay làm tròn sau khi cộng vì hai cách có thể cho tổng khác.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Tách đầu vào chính sách, cách chọn và công thức. Tỷ lệ giống công thức nhưng khác vùng có thể nằm trong bảng. Điều kiện miễn phí hoặc phí tối thiểu phức tạp có thể cần policy riêng. Công bố thêm ngày hiệu lực nếu kết quả cũ cần tái tạo sau khi thay cấu hình.
+Đọc từ mã vùng đến bảng tỷ lệ rồi đi qua bước nhân và làm tròn. Ở A thu được 1,5 rồi làm tròn thành 2. Ở C thu được 4,5 rồi làm tròn thành 5. Mã vùng chưa biết đi vào đường từ chối.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Phân biệt vùng hợp lệ có phí 0 với mã không hỗ trợ. Nếu fallback 0 cho vùng lạ, caller có thể báo giá miễn phí sai. Làm tròn ở đúng bước. Với hai dòng cùng phí thô 1,5 đồng, làm tròn riêng cho tổng 4, còn cộng thô trước rồi làm tròn cho 3.
+`HALF_UP` chọn phía xa 0 khi giá trị ở đúng nửa bước làm tròn. Dùng `BigDecimal` và chỉ định số chữ số cùng cách làm tròn ở đúng điểm mà hợp đồng yêu cầu.
+
+Làm tròn mỗi dòng rồi cộng có thể cho kết quả khác cộng rồi mới làm tròn. Việc chọn điểm làm tròn, cách xử lý vùng lạ và thời hạn hiệu lực tỷ lệ thuộc về nghiệp vụ.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Nếu khách gửi mã vùng không có trong cấu hình, có nên luôn trả 0?
+**Câu hỏi.** Nếu bảng thiếu vùng được gửi lên, có mặc định phí 0 không?
 
-**Đáp án.** Không. 0 có thể là mức phí có chủ đích. Báo trạng thái không hỗ trợ hoặc dùng quy tắc fallback đã công bố.
+**Đáp án.** Bài từ chối mã chưa biết. Phí 0 chỉ có nghĩa khi bảng hoặc hợp đồng quy định rõ.
 
 Đọc thêm. [Tài liệu BigDecimal của Java 17](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html)
 

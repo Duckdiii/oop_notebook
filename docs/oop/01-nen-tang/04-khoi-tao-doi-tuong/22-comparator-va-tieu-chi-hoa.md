@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Thứ tự phụ giúp xếp hạng tất định khi điểm bằng nhau.
+Hai học viên cùng điểm. Bảng xếp hạng cần một cách xử lý điểm hòa rõ ràng.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Nhận ba học viên C, B và A theo thứ tự bất kỳ.
+2. **Xử lý.** So điểm từ cao xuống. Nếu hai điểm bằng nhau, so mã từ A đến Z.
+3. **Kết quả.** Bảng trả A, B, C theo bộ dữ liệu trong bài, kể cả khi đảo thứ tự đầu vào.
+
+**Hiểu theo cách này.** Comparator là quy tắc để quyết định phần tử nào đứng trước khi sắp xếp.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Đầu vào C, B, A"] --> B["So điểm rồi so mã"]
+    B --> C["Kết quả A, B, C"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Viết Comparator theo điểm giảm dần và mã tăng dần khi hòa, rồi 
 
 ## Lý thuyết
 
-Comparator xác định thứ tự cho một tập dữ liệu. Khi so theo nhiều tiêu chí, chỉ dùng tiêu chí thứ hai nếu tiêu chí đầu cho kết quả bằng nhau. `thenComparing` mô tả cách ghép này một cách rõ ràng.
+### Hiểu thuật ngữ qua ví dụ
 
-Trong bài, `comparingInt(...).reversed()` đổi chiều của tiêu chí điểm trước khi nối mã. Đặt `reversed()` sau khi ghép có thể đảo cả mã. So sánh bằng API tránh phép trừ gây tràn ở biên kiểu int.
+Ba học viên cần xếp hạng, và A với B có cùng điểm. **Comparator** là bộ quy tắc để trả lời ai đứng trước. Bài dùng quy tắc chính là điểm giảm dần, sau đó dùng mã tăng dần khi hòa.
 
-Với A và B cùng 10 điểm, A đứng trước B theo mã. C có 9 điểm nên đứng sau cả hai. Tiêu chí phụ cố định giúp cùng tập dữ liệu cho cùng thứ tự dù thứ tự đầu vào thay đổi.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Thứ tự tự nhiên nằm trên kiểu qua `Comparable`. Một bảng xếp hạng cụ thể có thể dùng `Comparator` riêng để hướng điểm và tiêu chí hòa khác với nơi khác. Chọn nơi đặt thứ tự dựa vào việc nó là thuộc tính ổn định của kiểu hay chính sách của màn hình.
+Sơ đồ nhận dữ liệu theo C, B, A rồi so điểm trước và so mã sau. Sau khi xếp, kết quả là A, B, C. Đảo dữ liệu đầu vào không thay thứ tự vì tiêu chí phụ đã quyết định điểm hòa.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Điểm giảm dần nhưng mã tăng dần cần đảo riêng bộ so điểm trước khi nối mã. Sắp n phần tử thường cần O(n log n) phép so. Nếu chỉ cần vài người đứng đầu trong dữ liệu rất lớn, có thể chọn cấu trúc top-k hoặc dùng truy vấn có tiêu chí cùng nghĩa.
+Đảo chiều phần điểm trước khi gọi `thenComparing` cho mã. Nếu đảo cả bộ so sau khi nối mã, mã cũng bị đảo. Dùng `comparingInt` hoặc `Integer.compare` thay phép trừ để tránh số tràn khi giá trị ở hai đầu kiểu int.
+
+Nếu kiểu luôn có một thứ tự mặc định, có thể khai báo bằng `Comparable`. Một bảng xếp hạng có thể cần một Comparator riêng để dùng đúng tiêu chí màn hình. Với tập rất lớn, chỉ lấy top-k có thể phù hợp hơn xếp cả tập.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Nếu đảo comparator sau khi đã nối mã, tiêu chí nào bị đảo?
+**Câu hỏi.** Điểm giảm dần, mã tăng dần. Đảo cả comparator ở cuối thì điều gì sai?
 
-**Đáp án.** Cả điểm lẫn mã. Muốn mã tăng thì đảo bộ so điểm trước khi thenComparing theo mã.
+**Đáp án.** Mã cũng thành giảm dần. Phải đảo phần so điểm trước rồi mới nối phần so mã.
 
 ## Tình huống thực tế
 

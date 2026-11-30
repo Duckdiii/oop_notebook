@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Tính diện tích theo bán kính giúp tránh lưu một trường có thể lệch khi bán kính thay đổi.
+Một hình tròn bán kính 2 cần diện tích. Ta đã biết bán kính nên không cần lưu thêm một con số diện tích riêng.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Tạo Circle có bán kính 2.
+2. **Xử lý.** Khi gọi area(), chương trình lấy số 2 đang lưu, bình phương rồi nhân π.
+3. **Kết quả.** Kết quả xấp xỉ 12,57. Giá trị này được tính lại khi cần đọc.
+
+**Hiểu theo cách này.** Giá trị dẫn xuất là kết quả tính từ dữ liệu đã có. Ở đây bán kính là dữ liệu gốc.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Bán kính 2"] --> B["Lấy π nhân 2 bình phương"]
+    B --> C["Diện tích khoảng 12,57"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Tính diện tích từ bán kính và so kết quả số thực trong một ng
 
 ## Lý thuyết
 
-Thuộc tính dẫn xuất là kết quả tính từ trạng thái khác. Với hình tròn, bán kính là dữ liệu gốc và diện tích bằng π nhân bình phương bán kính. Tính ngay trong `area()` làm mỗi lần đọc phản ánh cùng nguồn dữ liệu.
+### Hiểu thuật ngữ qua ví dụ
 
-Một giá trị `double` có thể chứa NaN và vô cực ngoài số hữu hạn. `radius <= 0` không loại được NaN, vì phép so thứ tự với NaN trả false. Kết hợp `Double.isFinite(radius)` với kiểm tra dương xác định đúng miền đầu vào.
+Cho một hình tròn bán kính 2. Chỉ từ con số đó, bạn tính được diện tích. Bán kính là **dữ liệu gốc**, còn diện tích là **giá trị dẫn xuất**, tức kết quả được tính từ dữ liệu gốc khi cần.
 
-Số thực nhị phân có sai số biểu diễn. Khi kiểm diện tích của hình bán kính 2, so độ lệch giữa kết quả và `4 * Math.PI` với một ngưỡng phù hợp. Với giá trị rất lớn, bán kính hữu hạn vẫn có thể làm kết quả bình phương tràn.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-`static final` phù hợp cho hằng số π dùng chung, còn `radius` thuộc từng hình. Java đã có `Math.PI`. Với trường tham chiếu, `final` chỉ cố định giá trị tham chiếu. Với bán kính kiểu nguyên thủy trong record, giá trị bán kính không đổi. Công thức chu vi `2 * Math.PI * radius` cũng dùng chung nhưng là thuộc tính dẫn xuất khác.
+Ba ô đi từ bán kính 2, qua phép nhân π × 2², đến diện tích khoảng 12,57. Đây là phép tính của `area()`. Nếu tạo hình khác bán kính 3, phương thức vẫn dùng cùng công thức nhưng thay số 2 bằng số 3.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Thử bán kính NaN, dương vô cực, −0.0 và bán kính cực lớn. Hai giá trị đầu không hữu hạn và −0.0 không thỏa điều kiện lớn hơn 0. Bán kính cực lớn có thể qua constructor rồi khiến diện tích vô cực. Nếu nghiệp vụ đòi kết quả hữu hạn, hợp đồng cần chặn miền bán kính hoặc kiểm kết quả tính.
+Pi là hằng số dùng chung, đã có dưới tên `Math.PI`. Bán kính thuộc từng hình. Nếu lưu thêm diện tích, một thiết kế cho phép sửa bán kính phải nhớ cập nhật cả hai. Tính diện tích khi gọi tránh được việc giữ hai giá trị dễ lệch nhau.
+
+`double` có thể mang NaN hoặc vô cực. Kiểm `Double.isFinite` và bán kính dương. Khi so kết quả số thực, dùng một sai số phù hợp. Bán kính rất lớn vẫn có thể cho diện tích vô cực dù đầu vào hữu hạn.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Tại sao `radius <= 0` không chặn NaN?
+**Câu hỏi.** Tại sao kiểm `radius <= 0` chưa đủ?
 
-**Đáp án.** Mọi phép so thứ tự với NaN đều trả false. Kiểm `Double.isFinite` trước rồi kiểm dương.
+**Đáp án.** NaN làm phép so này trả false. Cần kiểm đầu vào hữu hạn trước khi tính.
 
 ## Tình huống thực tế
 

@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Danh tính tùy câu hỏi nghiệp vụ. Một địa chỉ dùng để giao có thể là snapshot, còn điểm nhận hàng có định danh và vòng đời riêng.
+Một điểm nhận chuyển địa chỉ nhưng hệ thống vẫn phải biết đó là điểm cũ.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Tạo hai điểm A và B có cùng địa chỉ.
+2. **Xử lý.** So điểm nhận theo mã. Khi A chuyển từ Pine sang Oak, giữ mã A.
+3. **Kết quả.** A và B vẫn là hai điểm khác nhau. A sau khi chuyển vẫn là điểm A.
+
+**Hiểu theo cách này.** Định danh giúp theo dõi một thực thể qua thay đổi. Giá trị địa chỉ thì có thể so theo nội dung.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["A và B cùng địa chỉ"] --> B["So mã điểm nhận"]
+    B --> C["Hai điểm, dù địa chỉ giống"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Giải thích vì sao địa chỉ trên đơn được so theo giá trị, còn
 
 ## Lý thuyết
 
-Trong DDD, entity được nhận diện qua định danh và vòng đời. Value object được nhận diện theo giá trị phù hợp với ngữ cảnh. Định danh của một thực thể có thể giữ nguyên trong khi các thuộc tính thay đổi.
+### Hiểu thuật ngữ qua ví dụ
 
-`AddressLabel` ghi nơi giao hàng trên một bản chụp. `PickupSite` có mã riêng vì cần theo dõi cả lúc địa chỉ thay đổi. Hai điểm khác nhau có thể trùng địa chỉ mà vẫn có trạng thái vận hành độc lập.
+Entity, hay thực thể, có danh tính theo suốt vòng đời. `PickupSite` mang mã `A`, nên khi đổi địa chỉ, hệ thống vẫn theo dõi cùng điểm nhận. Value object, hay đối tượng giá trị, được nhận diện bằng nội dung, ví dụ hai địa chỉ có cùng các thành phần được quy định là bằng nhau.
 
-Chọn loại từ các câu hỏi nghiệp vụ như cần truy vết thay đổi của cái gì, có cần một mã qua nhiều lần sửa không, và khi nào hai giá trị thay thế cho nhau. `record` là kỹ thuật Java và có thể dùng để biểu diễn snapshot của cả hai loại.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Có hai phép thử khi chọn kiểu. Nếu cập nhật toàn bộ thuộc tính nhưng nghiệp vụ vẫn xem là cùng vật, cần identity bền. Nếu hai bản có giá trị giống nhau và thay thế được trong mọi thao tác đang xét, mô hình theo value phù hợp hơn. Kiểu Java record chỉ là phương tiện lưu dữ liệu.
+Theo sơ đồ, `A` và `B` có thể cùng đặt tại một địa chỉ mà vẫn là hai điểm nhận. Khi mũi tên cập nhật chuyển `A` sang địa chỉ mới, địa chỉ đổi và mã nhận diện `A` được giữ.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Địa chỉ in nhãn là snapshot. Điểm nhận có lịch mở, trạng thái hoạt động và mã qua nhiều lần chuyển địa chỉ. Giá trị snapshot có thể bằng nhau theo thành phần. Entity dùng định danh rõ, còn snapshot của entity có thể so toàn dữ liệu để phục vụ test hoặc đối soát.
+Chọn thành phần đem so sánh dựa trên câu hỏi nghiệp vụ. Với địa chỉ, định nghĩa cách chuẩn hóa trước khi so. Với điểm nhận, mã cần ổn định để lịch sử và các đơn liên quan vẫn tìm đúng điểm.
+
+Ưu tiên giá trị bất biến để có thể thay cả địa chỉ và giữ được bản cũ nếu cần. Thực thể có thể thay dữ liệu qua các thao tác hợp lệ nhưng giữ danh tính đã chọn.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Một địa chỉ giao có cần ID chỉ vì database cấp khóa cho bảng địa chỉ không?
+**Câu hỏi.** Hai điểm nhận cùng địa chỉ có trở thành cùng một entity không?
 
-**Đáp án.** Không nhất thiết. Khóa kỹ thuật của storage không quyết định vai trò miền. Xem nghiệp vụ có theo dõi vòng đời chính địa chỉ đó hay chỉ cần nội dung tại một thời điểm.
+**Đáp án.** Không. Các địa chỉ có thể bằng nhau theo giá trị, còn hai điểm mang định danh A và B.
 
 Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
 

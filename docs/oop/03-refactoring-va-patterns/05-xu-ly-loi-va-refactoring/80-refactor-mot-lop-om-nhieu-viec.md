@@ -2,39 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Chốt hành vi trước, tách từng nhóm công việc, rồi đo lại bằng cùng phép đo.
+Bạn muốn test công thức giá mà chưa cần mở kho lưu và dịch vụ thông báo.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-So đầu ra và thứ tự I/O trước, sau khi tách phép tính giá khỏi bước lưu và thông báo.
+1. **Bắt đầu.** Chạy checkout cũ cho tổng 100 và ghi nhận đầu ra lẫn thứ tự gọi.
+2. **Xử lý.** Tách price() để có thể chạy giá riêng. Checkout vẫn gọi lưu rồi thông báo.
+3. **Kết quả.** Giá riêng cho cùng kết quả mà không làm I/O. Checkout đầy đủ cho thứ tự hiệu ứng như cũ.
 
-## Lý thuyết
-
-Refactoring điều chỉnh cấu trúc trong khi giữ hành vi quan sát được. Characterization test chốt đầu ra và hiệu ứng hiện tại. Sau đó mới chuyển qua từng thay đổi nhỏ để có thể quy nguyên nhân nếu kết quả lệch.
-
-Ví dụ tách phép tính giá khỏi lưu và thông báo. Hàm `price()` dùng được riêng và không gọi I/O. Luồng checkout đầy đủ vẫn gọi lưu rồi thông báo cùng giá trị như bản trước.
-
-Đo khi muốn chứng minh lợi ích của việc tách. So số thao tác I/O cần để test phép tính, hoặc phạm vi cần sửa khi đổi công thức. Dùng thêm test lỗi nếu thứ tự lưu và thông báo quyết định tính nhất quán.
-
-### Cơ chế và hợp đồng
-
-Quy trình refactor an toàn gồm ghi lại hành vi hiện có, thiết lập chỗ thay cộng tác viên, di chuyển từng phần và đo lại. Có thể dùng test giữ output cũ, số lần và thứ tự ghi lưu. Nếu đồng thời sửa bug nghiệp vụ thì nên tách test và thay đổi để biết khác biệt có chủ đích.
-
-### Đối chiếu thiết kế
-
-Bài tách hàm giá thuần, còn checkout tiếp tục lưu trước khi thông báo. Đo riêng phép tính để thấy nó không gọi I/O. Với hệ thật còn quan sát nhánh lỗi như lưu thất bại phải chặn thông báo, và đo số nơi cần thay khi thêm policy mới.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Khi tách hàm giá, đổi thứ tự thông báo trước rồi mới lưu có còn là refactor giữ hành vi không?
-
-**Đáp án.** Không nếu thứ tự có thể quan sát hoặc ảnh hưởng lỗi. Giữ thứ tự qua test, rồi tách thay đổi nghiệp vụ nếu muốn đổi.
-
-Đọc thêm. [Refactoring của Martin Fowler](https://martinfowler.com/books/refactoring.html)
-
-## Tình huống thực tế
-
-Một dịch vụ checkout khó test giá vì mỗi lần tính đều cần kho lưu và hệ thống gửi tin. Tách phần tính giúp thử quy tắc giá riêng.
+**Hiểu theo cách này.** Refactoring là đổi cách tổ chức bên trong và chứng minh hành vi quan sát được vẫn giữ nguyên.
 
 ## Sơ đồ minh họa
 
@@ -53,6 +29,40 @@ flowchart TD
         T["Kiểm thử giá"] --> E
     end
 ```
+
+## Mục tiêu học
+
+So đầu ra và thứ tự I/O trước, sau khi tách phép tính giá khỏi bước lưu và thông báo.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Refactoring là đổi cách tổ chức mã trong khi giữ hành vi người dùng có thể quan sát. Tách cách tính giảm giá ra khỏi luồng lưu đơn giúp đọc công thức dễ hơn. Giá đầu vào 100 vẫn cho cùng giá sau giảm theo quy tắc hiện có.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+So hai đường trên sơ đồ. Luồng cũ tính giá rồi lưu và báo. Luồng mới gọi phần tính giá đã tách, sau đó vẫn lưu trước và báo sau. Cả kết quả giá và thứ tự tác động đều là thứ cần đối chiếu.
+
+### Khi áp dụng
+
+Kiểm thử đặc tả hành vi hiện tại dùng ví dụ đã biết để ghi nhận kết quả trước khi sửa. Kiểm tra cả thứ tự lưu rồi mới gửi, vì đổi thứ tự có thể làm phía ngoài nhận tin về đơn chưa được lưu.
+
+Hàm tính giá thuần chỉ dùng dữ liệu đầu vào và trả giá. Để thao tác lưu và gửi ở luồng điều phối giúp thử nhiều trường hợp giá mà không cần dựng kho hay bộ gửi.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Vì sao so giá sau giảm vẫn chưa đủ?
+
+**Đáp án.** Thứ tự lưu và thông báo cũng quan sát được. Bản mới cần giữ cả kết quả giá và thứ tự đó.
+
+Đọc thêm. [Refactoring của Martin Fowler](https://martinfowler.com/books/refactoring.html)
+
+## Tình huống thực tế
+
+Một dịch vụ checkout khó test giá vì mỗi lần tính đều cần kho lưu và hệ thống gửi tin. Tách phần tính giúp thử quy tắc giá riêng.
 
 ## Thực hành
 

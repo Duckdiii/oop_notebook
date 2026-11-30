@@ -2,7 +2,24 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Đơn vị tiền là một phần của giá trị. Dùng minor units hoặc BigDecimal với scale và rounding đã thống nhất.
+Cộng 55 cent với 5 cent được 60 cent. Cộng 55 cent với 5 đồng thì không có nghĩa khi chưa quy đổi.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Tạo số tiền 55 cent USD.
+2. **Xử lý.** Kiểm đơn vị trước khi cộng. Khi tính 10% của 55 cent, làm tròn 5,5 lên 6 cent theo quy tắc của bài.
+3. **Kết quả.** Cộng cùng USD được 60 cent; khoản khác loại tiền bị chặn.
+
+**Hiểu theo cách này.** Money giữ cả số lượng và loại tiền. Minor unit là đơn vị nhỏ nhất được dùng để lưu, như cent.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["55 cent USD"]
+    A -->|Cộng 5 cent USD| B["60 cent USD"]
+    A -->|Cộng 5 VND| C["Từ chối vì khác tiền tệ"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +27,27 @@ Cộng Money cùng tiền tệ, từ chối đơn vị khác và kiểm cách l�
 
 ## Lý thuyết
 
-Money kết hợp số lượng và loại tiền. Một con số thường được lưu theo đơn vị nhỏ nhất, ví dụ cent của USD, hoặc dùng số thập phân với scale rõ ràng. Phép cộng cùng loại tiền giữ nguyên đơn vị và cần kiểm tràn.
+### Hiểu thuật ngữ qua ví dụ
 
-Ví dụ `add` kiểm currency trước khi cộng. Tính 10% của 55 đơn vị nhỏ nhất cho 5,5 đơn vị, làm tròn `HALF_UP` thành 6. Nhờ công bố cách làm tròn, kết quả được tái tạo ở mọi tầng.
+Đối tượng giá trị `Money` giữ số tiền cùng đơn vị. Ví dụ 55 xu USD cộng 5 xu USD thành 60 xu USD. Một số tiền VND không thể cộng trực tiếp vào số tiền USD vì phép tính cần tỷ giá và quy tắc chuyển đổi riêng.
 
-Quy đổi tiền tệ cần tỷ giá, mốc tỷ giá và quy tắc làm tròn riêng. Với thuế, giảm giá hoặc chia tiền theo nhiều dòng, quyết định làm tròn ở bước nào và cách phân bổ phần dư để tổng các dòng khớp tổng hóa đơn.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Biểu diễn tiền buộc hợp đồng nêu currency, scale và lúc làm tròn. Số thực nhị phân không biểu diễn chính xác nhiều phân số thập phân như 0,1. Dùng `BigDecimal` từ chuỗi thập phân hoặc `long` theo đơn vị nhỏ nhất để kiểm chính xác. Kiểm overflow khi cộng số nguyên.
+Lần theo nhánh kiểm tra đơn vị trước khi cộng. Cùng USD đi vào phép cộng, còn khác đơn vị đi vào đường lỗi. Nhánh tính phần trăm cho thấy 10% của 55 xu là 5,5 xu và quy tắc của bài làm tròn thành 6 xu.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Một số tiền có nhu cầu so thứ tự và so giá trị khi scale khác. `BigDecimal.compareTo` so giá trị số học, `equals` còn xét scale. Chuẩn hóa scale theo currency hoặc nghĩa miền trước khi dùng làm khóa. Nếu phân bổ discount, giữ tổng được phân bổ đúng số tiền đã chốt và đặt quy tắc phần dư.
+Có thể lưu số tiền bằng số nguyên theo đơn vị nhỏ nhất hoặc dùng `BigDecimal` để tính thập phân. Kiểu dấu phẩy động nhị phân có thể xấp xỉ số thập phân, nên cần quy định kiểu và cách làm tròn.
+
+`BigDecimal.equals()` xét cả số chữ số thập phân, còn `compareTo()` có thể xem `1.0` và `1.00` bằng nhau về số. Nếu dùng kiểu này trong `Money`, chọn một quy tắc so sánh và băm nhất quán.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** 10% của 55 cent với HALF_UP cho bao nhiêu, và phép tính đó có đổi currency không?
+**Câu hỏi.** Vì sao cùng con số 5 nhưng USD và VND cho hai kết quả khác nhau khi cộng với USD?
 
-**Đáp án.** Cho 6 cent sau làm tròn. Currency vẫn là USD. Chuyển currency là một hành động khác cần tỷ giá.
+**Đáp án.** Đơn vị là một phần của giá trị. Phép cộng trực tiếp trong bài chỉ nhận số tiền cùng đơn vị.
 
 Đọc thêm. [Tài liệu BigDecimal của Java 17](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html)
 

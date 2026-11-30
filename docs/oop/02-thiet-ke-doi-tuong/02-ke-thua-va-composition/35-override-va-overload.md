@@ -2,7 +2,25 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Override thay triển khai của cùng chữ ký. Overload thêm chữ ký và Java chọn theo kiểu tĩnh của đối số.
+Cùng chữ x nhưng Java có thể chọn khác tùy kiểu biến bạn khai báo.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** DetailedFormatter có describe(Object) và describe(String).
+2. **Xử lý.** Gọi qua biến kiểu cha, Java chỉ thấy describe(Object). Sau đó Java chạy bản ghi đè Object của lớp con.
+3. **Kết quả.** Gọi qua biến kiểu con với String thì chọn describe(String). Hai kết quả là object:x và string:x.
+
+**Hiểu theo cách này.** Nạp chồng chọn chữ ký khi biên dịch. Ghi đè chọn bản cài của đúng chữ ký trên đối tượng thực tế.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Biến kiểu Formatter, đối số là chuỗi x"]
+    A --> B["Biên dịch: chọn chữ ký describe Object"]
+    B --> C["Lúc chạy: DetailedFormatter ghi đè chữ ký đó"]
+    C --> D["Nhận object:x"]
+```
 
 ## Mục tiêu học
 
@@ -10,19 +28,21 @@ Dự đoán overload được chọn từ kiểu tĩnh và override được g�
 
 ## Lý thuyết
 
-Overload là nhiều phương thức cùng tên nhưng khác danh sách tham số. Trình biên dịch chọn chữ ký dựa trên kiểu tĩnh của receiver và đối số. Override thay triển khai instance của một chữ ký tương thích đã có.
+### Hiểu thuật ngữ qua ví dụ
 
-Nếu biến có kiểu `Formatter` và lớp này chỉ khai báo `describe(Object)`, Java chọn chữ ký đó cho chuỗi x. Khi instance thực tế là `DetailedFormatter`, bản override `describe(Object)` chạy. Overload `describe(String)` chỉ được xét tại chỗ gọi có kiểu phù hợp.
+**Nạp chồng** là nhiều phương thức cùng tên với các kiểu tham số khác nhau. **Ghi đè** là lớp con cung cấp cách làm mới cho cùng chữ ký đã có. Với `describe`, Java phải trả lời hai câu hỏi này ở hai thời điểm.
 
-Dùng `@Override` để trình biên dịch bắt chữ ký gõ sai. Việc thêm một overload về sau có thể đổi cách chọn chữ ký khi biên dịch lại caller. Kiểm đặc biệt các lời gọi qua kiểu cha, kiểu con và giá trị null nếu API chấp nhận.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Quy trình gồm hai lần chọn khác nhau. Biên dịch tìm tập ứng viên nhìn thấy từ kiểu tĩnh rồi chọn chữ ký thích hợp với kiểu tham số. Lúc chạy mới tìm triển khai override của chữ ký đã chọn trên instance. Kiểu trả về đơn thuần không đủ tạo overload.
+Đi theo bốn ô. Biến kiểu Formatter chỉ thấy `describe(Object)` nên compiler chọn chữ ký đó dù đối số là String. Khi chạy, đối tượng DetailedFormatter có bản ghi đè chữ ký Object, nên trả `object:x`.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Nếu biến kiểu cha khai `describe(Object)` thì truyền một String vẫn chọn Object ở bước biên dịch. Biến kiểu con thấy thêm `describe(String)`. Ép đối số về Object trong biến kiểu con chuyển lựa chọn trở lại chữ ký Object. Phương thức static bị che tên theo kiểu, không dispatch như instance.
+Nếu gọi qua biến kiểu DetailedFormatter, `describe(String)` xuất hiện trong tập có thể chọn và cho `string:x`. Ép đối số về Object đổi chữ ký được chọn. Chỉ đổi kiểu trả về không đủ nạp chồng.
+
+Dùng `@Override` để Java bắt lỗi chữ ký không khớp. Phương thức static có cách chọn theo kiểu nhìn thấy ở chỗ gọi, nên đừng suy ngang cơ chế ghi đè của phương thức instance.
 
 | Lời gọi trên cùng một `DetailedFormatter` | Chữ ký được chọn | Kết quả cho giá trị `x` |
 | --- | --- | --- |
@@ -32,9 +52,9 @@ Nếu biến kiểu cha khai `describe(Object)` thì truyền một String vẫn
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** `boolean equals(Product other)` có thay `equals(Object)` mà HashSet dùng không?
+**Câu hỏi.** `equals(Product other)` có thay được `equals(Object)` mà collection Java gọi không?
 
-**Đáp án.** Không. Nó là overload. Viết đúng equals(Object) và dùng @Override để compiler kiểm.
+**Đáp án.** Không. Nó là chữ ký khác. Viết `equals(Object)` và dùng `@Override` để kiểm.
 
 Đọc thêm. [Đặc tả Java 17 về lời gọi phương thức](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.12)
 

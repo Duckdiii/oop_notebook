@@ -2,37 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Kết hợp bất biến, đa hình, cổng lưu trữ và Clock trong một luồng có thể chạy bằng bộ nhớ.
+Một đơn có hai dòng, tổng 300, và được áp dụng giảm 10%.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Ghép đơn nháp, policy giá, repository và Clock thành luồng xác nhận rồi kiểm tra đơn rỗng và sửa sau xác nhận.
+1. **Bắt đầu.** Checkout nhận danh sách giá, chính sách giảm, đồng hồ và kho lưu.
+2. **Xử lý.** Đơn nháp nhận các dòng. Khi xác nhận, chính sách tính số phải trả từ tổng 300.
+3. **Kết quả.** Đơn được lưu với giá 270. Đơn rỗng bị chặn, đơn đã xác nhận không thêm dòng được.
 
-## Lý thuyết
-
-Một ứng dụng đặt hàng nhỏ có thể ghép giá trị bất biến, hành động miền, một policy và cổng lưu. Đơn nháp giữ dữ liệu đủ để kiểm số tiền. Khi xác nhận, đơn tính tổng và kiểm giá sau giảm trước khi tạo snapshot đã chốt.
-
-Ứng dụng phối hợp việc tạo nháp, thêm dòng, xác nhận và lưu. `Clock` cung cấp thời điểm và policy cho phép đổi cách tính mà không đưa I/O vào phép định giá. Kho bộ nhớ quan sát snapshot đã được xác nhận.
-
-Thử đơn rỗng, dòng không hợp lệ và thêm sau xác nhận để kiểm các bất biến độc lập. Commit ra database, idempotency và xử lý cạnh tranh là các bước mở rộng. Dự án tổng hợp đặt các yêu cầu đó ở một ranh giới khác với logic tại lớp.
-
-### Cơ chế và hợp đồng
-
-Luồng đi qua các vai trò rõ: dòng hàng giữ giá trị, đơn giữ bất biến và trạng thái, policy cung cấp cách tính, application service điều phối và repository lưu. `Clock` đặt thời gian ở thời điểm đã xác định. Một lỗi ở validation phải xảy ra trước thao tác lưu đã xác nhận.
-
-### Đối chiếu thiết kế
-
-Chạy ví dụ theo đường số cụ thể. Tổng 200 + 100 là 300, giảm 10% còn 270. Sau xác nhận, không thể thêm dòng qua API của snapshot. Nếu policy trả tiền âm hoặc hơn tổng, service phải từ chối thay vì lưu một đơn có giá sai.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Khi thêm policy giảm theo ngưỡng, nên kiểm biên nào ngoài một đơn đạt ngưỡng?
-
-**Đáp án.** Kiểm ngay dưới và đúng ngưỡng, khoản giảm vượt tổng, đơn rỗng và trạng thái sau lỗi. Như vậy biết luật giá và bất biến đơn đều được giữ.
-
-## Tình huống thực tế
-
-Một cửa hàng áp dụng giảm giá khi chốt đơn, sau đó giữ bản đã xác nhận để đối soát số tiền và thời điểm.
+**Hiểu theo cách này.** Luồng đặt hàng phối hợp nhiều vai trò. Đơn giữ luật, chính sách tính giá, checkout điều phối và repository lưu.
 
 ## Sơ đồ minh họa
 
@@ -68,6 +46,38 @@ sequenceDiagram
         end
     end
 ```
+
+## Mục tiêu học
+
+Ghép đơn nháp, policy giá, repository và Clock thành luồng xác nhận rồi kiểm tra đơn rỗng và sửa sau xác nhận.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Một lượt đặt đơn cần giá, kiểm hợp lệ và lưu. **Đơn hàng** giữ luật về dòng và trạng thái. **Policy giá** giữ cách tính. **Checkout** phối hợp cả lượt gọi. **Repository** nhận đơn hợp lệ để lưu.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Trong hình trình tự, checkout tạo đơn nháp, thêm từng dòng rồi yêu cầu Order xác nhận. Nếu đơn rỗng thì dừng trước policy. Nếu có dòng, policy tính trên tổng 300 và cho 270. Chỉ khi kết quả hợp lệ mới gọi save.
+
+### Khi áp dụng
+
+Đặt Clock ở bên ngoài rồi truyền vào để test được thời điểm. Tách phép tính giá khỏi I/O để có thể thử các ngưỡng khác nhau. Sau xác nhận, snapshot được lưu không cho thêm dòng qua lệnh của đơn.
+
+Kiểm cả đường đúng và đường lỗi: đơn rỗng chưa được lưu, khoản giảm ngoài miền không làm xuất hiện đơn nửa vời. Bài dùng kho bộ nhớ. Khi ghi vào database hoặc xử lý cùng khóa nhiều lần, cần thêm cơ chế riêng.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Khi đổi cách giảm giá, có cần sửa Repository không?
+
+**Đáp án.** Không nếu dữ liệu và hợp đồng lưu vẫn giống. Thay policy rồi kiểm lại biên của phép tính.
+
+## Tình huống thực tế
+
+Một cửa hàng áp dụng giảm giá khi chốt đơn, sau đó giữ bản đã xác nhận để đối soát số tiền và thời điểm.
 
 ## Thực hành
 

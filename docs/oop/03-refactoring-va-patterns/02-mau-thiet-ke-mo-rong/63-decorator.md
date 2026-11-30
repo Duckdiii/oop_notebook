@@ -2,37 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Decorator chuyển tiếp hợp đồng rồi bổ sung hành vi. Thứ tự ghép có thể đổi kết quả vì hai lớp thực hiện việc khác nhau.
+Bạn tra cùng một mã hai lần. Lần thứ hai đã có kết quả trong cache.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Lắp decorator đo lượt gọi và cache theo hai thứ tự, rồi giải thích vì sao số đo lần lượt là 2 và 1.
+1. **Bắt đầu.** Đặt bộ đếm ở ngoài cache trong cấu hình A.
+2. **Xử lý.** Đặt bộ đếm ở trong cache trong cấu hình B. Lần thứ hai cache trả kết quả sẵn nên không gọi vào trong.
+3. **Kết quả.** A đếm 2 lượt người dùng hỏi. B đếm 1 lượt phải hỏi nguồn.
 
-## Lý thuyết
-
-Decorator thực hiện cùng hợp đồng với đối tượng được bọc. Nó chuyển tiếp thao tác và bổ sung hành vi trước, sau hoặc xung quanh lời gọi. Có thể bọc nhiều lớp mà caller vẫn dùng cùng kiểu `Lookup`.
-
-`measured(cached(source))` đếm mọi lời gọi đi vào cache. `cached(measured(source))` chỉ đếm khi cache phải hỏi nguồn. Vì hai lớp can thiệp ở vị trí khác nhau, phép đổi thứ tự thay nghĩa của số đo.
-
-Cache trong ví dụ dùng dữ liệu bộ nhớ của một lần chạy. Cache thật cần chọn vòng đời, hành vi khi nguồn trả lỗi hoặc dữ liệu thay đổi, và cách xử lý nhiều luồng. Định nghĩa đại lượng cần đo trước khi lắp thứ tự.
-
-### Cơ chế và hợp đồng
-
-Decorator bảo toàn hợp đồng bề mặt của component. Nó có thể thêm log, đo, retry hoặc cache trước/sau lời gọi. Thứ tự bọc ảnh hưởng đến hành vi có thể quan sát được. Test riêng cả cách bọc và logic của nguồn để biết lỗi ở đâu.
-
-### Đối chiếu thiết kế
-
-Cache ngoài bộ đo thành phần sẽ che các cache hit khỏi bộ đo đó. Bộ đo ngoài cache đo mọi lời gọi, kể cả hit. Nếu decorator giữ tác dụng phụ, xem thêm các đường lỗi. Ví dụ cache có nên giữ lỗi từ nguồn hay thử gọi lại ở request sau phải được công bố.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Ba lần truy cập cùng khóa và cache giữ kết quả thành công lần đầu. Bộ đo nằm bên trong cache đếm bao nhiêu?
-
-**Đáp án.** Một lần. Hai lần sau được phục vụ từ cache mà không gọi lớp bên trong.
-
-## Tình huống thực tế
-
-Nhóm vận hành muốn phân biệt số lượt truy cập tổng với số lượt thật sự xuống kho dữ liệu để xem cache giúp được bao nhiêu.
+**Hiểu theo cách này.** Decorator là lớp bọc thêm hành vi như đếm lượt. Thứ tự bọc cho biết ta đang đo việc gì.
 
 ## Sơ đồ minh họa
 
@@ -48,6 +26,38 @@ flowchart TD
     E -->|Chỉ khi cache miss| F["measured đếm 1"]
     F --> G["source"]
 ```
+
+## Mục tiêu học
+
+Lắp decorator đo lượt gọi và cache theo hai thứ tự, rồi giải thích vì sao số đo lần lượt là 2 và 1.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Decorator là đối tượng bọc một đối tượng khác có cùng hợp đồng để thêm hành vi. Bộ nhớ đệm giữ lần đọc trước, còn bộ đếm đo số lần đối tượng bên trong được gọi. Đổi thứ tự lớp bọc làm thay đổi ý nghĩa của số đo.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Sơ đồ có hai đường đi. Khi bộ đo ở ngoài cache, hai lời gọi đều qua bộ đo nên số đếm là 2. Khi cache ở ngoài, lần thứ hai được trả ngay từ cache nên bộ đo bên trong chỉ đếm 1 lần.
+
+### Khi áp dụng
+
+Đọc đường gọi từ lớp ngoài vào trong, rồi đọc kết quả đi ngược ra ngoài. Trên đường có cache, chỉ lần chưa có dữ liệu mới đi đến nguồn. Nhờ giữ cùng hợp đồng, có thể lắp hoặc gỡ lớp bọc mà phía gọi vẫn dùng một cách đọc.
+
+Ngay khi đặt tên chỉ số, xác định muốn đo số yêu cầu đến hay số lần thật sự đọc nguồn. Dùng cùng hai yêu cầu để kiểm tra thứ tự lắp khi thay cấu hình.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Muốn đo số lần phải đọc nguồn, đặt bộ đo ở đâu?
+
+**Đáp án.** Đặt bên trong cache và trước nguồn để lần cache trả sẵn không qua bộ đo.
+
+## Tình huống thực tế
+
+Nhóm vận hành muốn phân biệt số lượt truy cập tổng với số lượt thật sự xuống kho dữ liệu để xem cache giúp được bao nhiêu.
 
 ## Thực hành
 

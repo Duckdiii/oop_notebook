@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Dùng bảng phương thức và trường để phát hiện cụm công việc. Cụm dùng chung dữ liệu có thể cần ở cùng nhau vì cùng bảo vệ bất biến.
+Một lớp vừa tính tiền vừa gửi thông báo. Nhìn trường mà mỗi phương thức dùng có thể thấy hai nhóm việc.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Một nhóm phương thức dùng giá và thuế. Nhóm khác dùng người nhận và kênh gửi.
+2. **Xử lý.** Nối các phương thức có dữ liệu dùng chung. Phương thức dùng hai trường có thể nối tiếp các phương thức khác.
+3. **Kết quả.** Ví dụ thu được hai nhóm. Ta có thể đọc từng nhóm để xem nên tách trách nhiệm thế nào.
+
+**Hiểu theo cách này.** Gắn kết mô tả mức các phần trong một lớp phục vụ cùng mục đích. Số nhóm là dấu hiệu để xem xét.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Phương thức dùng các trường"] --> B["Nối nơi dùng chung dữ liệu"]
+    B --> C["Nhìn thấy hai nhóm"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Lập bảng phương thức–trường và dùng kết nối bắc cầu để
 
 ## Lý thuyết
 
-Cohesion đo mức các phần của một lớp cùng phục vụ một mục đích. Một cách khảo sát là lập quan hệ giữa phương thức và những trường nó sử dụng. Hai phương thức có trường chung tạo cạnh trong đồ thị.
+### Hiểu thuật ngữ qua ví dụ
 
-Tìm các thành phần liên thông, kể cả đường nối bắc cầu. Nếu A dùng chung trường với B và B dùng chung trường với C, cả ba thuộc cùng cụm dù A và C không có trường chung. Ví dụ dùng duyệt đồ thị để đếm cụm.
+Cohesion là mức độ các phần bên trong một lớp cùng phục vụ một nhiệm vụ. Hình dung lớp vừa tính tiền từ tổng phụ, thuế và vùng, vừa gửi thông báo qua người nhận và kênh. Hai nhóm dữ liệu này cho thấy hai lý do thay đổi khác nhau.
 
-Đồ thị là dấu hiệu để xem xét, không tự quyết định ranh giới. Logger dùng bởi mọi phương thức có thể nối những trách nhiệm vốn rời nhau. Ngược lại, một quy tắc nghiệp vụ có thể liên kết hai nhóm dù chúng đọc các field khác nhau.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Đồ thị phương thức–trường giúp nhìn ra các phần không chia sẻ trạng thái. Mô hình chiếu mỗi phương thức thành nút và nối nếu có trường chung. Tìm thành phần liên thông bao gồm các đường bắc cầu. Với cách kiểm mọi cặp như ví dụ, số cặp tăng theo bình phương số phương thức.
+Đọc sơ đồ như một bản đồ kết nối các phương thức qua dữ liệu chúng dùng. Hai phương thức dùng chung một trường có liên hệ. Nếu A nối B và B nối C thì ba phương thức thuộc cùng một cụm dù A và C chưa dùng chung trường trực tiếp.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Cần ghi cách khảo sát. Nếu tính trường logger hay tên cấu hình chung, chúng có thể làm mọi nút liên thông giả. Nếu không tính trường được truy cập qua helper, có thể tách giả các phần vốn cùng trách nhiệm. Dùng số cụm để chọn nơi đọc sâu, rồi kiểm bằng lý do thay đổi và bất biến.
+Cụm tính tiền có thể giữ tổng phụ, thuế và vùng. Cụm gửi thông báo có thể giữ người nhận và kênh. Sau khi tách, nhìn tên lớp và các trường là có thể đoán nơi cần sửa khi đổi quy tắc thuế.
+
+Bộ ghi log dùng chung có thể nối hai nhóm trên giấy dù nhiệm vụ của chúng khác nhau. Dùng kết nối giữa các trường làm gợi ý rồi đối chiếu với những thay đổi thường xảy ra trong nghiệp vụ.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** A dùng giá, B dùng giá và thuế, C dùng thuế. Có bao nhiêu cụm?
+**Câu hỏi.** A dùng cùng trường với B, B dùng cùng trường với C. Có mấy cụm?
 
-**Đáp án.** Một cụm. A nối C qua B dù A và C không có trường chung.
+**Đáp án.** Có một cụm vì có đường đi từ A tới C qua B.
 
 ## Tình huống thực tế
 

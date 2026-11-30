@@ -2,37 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Quy tắc nghiệp vụ định nghĩa cổng theo nhu cầu của nó. Adapter bên ngoài triển khai cổng đó.
+Bạn muốn thay nhà cung cấp thông báo mà không kéo thư viện của họ vào lớp đặt đơn.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Cho nghiệp vụ phụ thuộc cổng thông báo do nó định nghĩa và kiểm phép tính bằng mã không gọi adapter.
+1. **Bắt đầu.** Ứng dụng định nghĩa NotificationPort để báo đơn đã xác nhận.
+2. **Xử lý.** OrderService gọi cổng đó. MemoryAdapter triển khai cổng để ghi mã đơn vào bộ nhớ.
+3. **Kết quả.** Xác nhận A tạo một mục A. Tính phí riêng vẫn chạy mà không gửi thông báo.
 
-## Lý thuyết
-
-Dependency Inversion nói về hướng phụ thuộc giữa chính sách và chi tiết. Logic nghiệp vụ khai báo cổng theo điều nó cần, rồi chi tiết hạ tầng triển khai cổng. Khi đó core không cần nhập kiểu của SDK hoặc database.
-
-`OrderService` gọi `NotificationPort.orderConfirmed(id)`. Adapter bộ nhớ chuyển hành vi thành danh sách đã gửi, adapter thật có thể dịch lời gọi thành request khác. Lắp ghép dependency nằm ngoài core.
-
-Dependency injection là cách đưa triển khai vào, còn Dependency Inversion quyết định hợp đồng thuộc về đâu và mang ngôn ngữ nào. Chỉ thêm interface mang nguyên kiểu dữ liệu của SDK vẫn giữ phụ thuộc từ core vào chi tiết.
-
-### Cơ chế và hợp đồng
-
-DIP là hướng mũi tên phụ thuộc trong mã nguồn. Tầng quy tắc định nghĩa `NotificationPort` bằng kiểu dữ liệu nghiệp vụ. Adapter import cổng và chuyển sang SDK. Trong thời gian chạy core gọi adapter qua interface, dù trong mã adapter mới phụ thuộc kiểu của core.
-
-### Đối chiếu thiết kế
-
-Đặt interface lớn chứa `query(sql)` vẫn khiến core biết SQL. Cổng nên đặt theo câu hỏi ứng dụng như tìm đơn hoặc báo đã xác nhận. Tiêm triển khai là kỹ thuật lắp ghép. Đảo hướng phụ thuộc là quyết định về ai sở hữu hợp đồng và loại dữ liệu nào đi qua.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Một lớp core nhận interface qua constructor, nhưng tham số interface là đối tượng từ SDK. Đã đạt DIP đầy đủ chưa?
-
-**Đáp án.** Chưa. Core vẫn cần kiểu SDK. Ánh xạ sang dữ liệu của core ở adapter.
-
-## Tình huống thực tế
-
-Hệ thống thêm nhà cung cấp gửi thông báo mới, trong khi cách tính phí và lúc xác nhận đơn vẫn thuộc ứng dụng.
+**Hiểu theo cách này.** Đảo ngược phụ thuộc là đặt hợp đồng ở phía nghiệp vụ cần dùng. Adapter bên ngoài tuân theo hợp đồng ấy.
 
 ## Sơ đồ minh họa
 
@@ -54,6 +32,38 @@ classDiagram
     OrderService --> "1" NotificationPort : gọi qua cổng
     NotificationPort <|.. MemoryAdapter
 ```
+
+## Mục tiêu học
+
+Cho nghiệp vụ phụ thuộc cổng thông báo do nó định nghĩa và kiểm phép tính bằng mã không gọi adapter.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+DIP, nguyên tắc đảo chiều phụ thuộc, giữ logic quan trọng dựa vào một hợp đồng mà nó cần. `OrderService` cần gửi xác nhận nhưng có thể nói qua `NotificationPort`. Lớp gửi cụ thể, chẳng hạn bộ ghi vào bộ nhớ, nhận nhiệm vụ triển khai hợp đồng đó.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Theo sơ đồ, `OrderService` gọi cổng. `MemoryAdapter` triển khai cổng và có thể được truyền vào dịch vụ. Tính phí cho 200 cho kết quả 20 mà chưa gửi thông báo. Khi xác nhận `A`, bộ nhớ mới ghi `A`.
+
+### Khi áp dụng
+
+Dependency injection, tức truyền phụ thuộc từ bên ngoài, là một cách lắp đối tượng triển khai vào dịch vụ. DIP là quyết định xem mã nghiệp vụ biết đến kiểu nào. Vẫn có thể dùng constructor để truyền một lớp cụ thể và giữ phụ thuộc vào lớp đó.
+
+Đặt ở cổng những gì nghiệp vụ cần, ví dụ gửi xác nhận đơn. Mã chọn gửi qua email hay lưu bộ nhớ nằm ở nơi cấu hình chương trình.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Nếu đổi bộ gửi từ bộ nhớ sang email, đoạn tính phí phải sửa ở đâu?
+
+**Đáp án.** Công thức giữ nguyên. Thay đối tượng triển khai `NotificationPort` ở chỗ lắp ghép.
+
+## Tình huống thực tế
+
+Hệ thống thêm nhà cung cấp gửi thông báo mới, trong khi cách tính phí và lúc xác nhận đơn vẫn thuộc ứng dụng.
 
 ## Thực hành
 

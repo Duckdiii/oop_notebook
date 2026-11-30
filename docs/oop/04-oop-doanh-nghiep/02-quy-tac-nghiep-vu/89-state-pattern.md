@@ -2,37 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Mỗi trạng thái có thể sở hữu nhóm hành vi riêng khi máy trạng thái phức tạp. Enum cùng bảng chuyển hợp lệ đủ dùng cho hành vi nhỏ.
+Đơn nháp chưa thể giao. Chỉ sau khi xác nhận, hành động giao mới có nghĩa.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Cài mỗi trạng thái với hành động cho phép, rồi kiểm cả đường nháp–xác nhận–giao lẫn lệnh bị cấm ở mỗi mốc.
+1. **Bắt đầu.** Bắt đầu với một Draft.
+2. **Xử lý.** Draft từ chối ship nhưng cho confirm, tạo Confirmed. Confirmed mới cho ship và tạo Shipped.
+3. **Kết quả.** Sau khi giao, gọi ship lần nữa bị từ chối.
 
-## Lý thuyết
-
-State Pattern chuyển hành vi phụ thuộc trạng thái sang các kiểu trạng thái. Một state xử lý thao tác nó cho phép và có thể trả state mới. Các lệnh không được hỗ trợ đi qua hợp đồng mặc định hoặc quy tắc được chỉ định.
-
-Trong bài, `Draft` biết cách xác nhận, `Confirmed` biết cách giao và `Shipped` là đích cuối. Các phương thức mặc định ném lỗi khi caller gọi hành động ngoài bảng chuyển. Caller cần giữ state mới nếu mô hình dùng giá trị bất biến.
-
-Khi ít trạng thái và mỗi lệnh chỉ chuyển đơn giản, enum với bảng chuyển có thể dễ đọc hơn. State Pattern hữu ích khi nhiều trạng thái có nhóm hành vi riêng cần phát triển độc lập. Vẫn nên kiểm mọi ô có ý nghĩa của bảng chuyển.
-
-### Cơ chế và hợp đồng
-
-Vẽ ma trận trạng thái và hành động trước khi chọn kiểu. Bảng nhỏ minh họa Draft cho confirm, Confirmed cho ship, Shipped từ chối hai lệnh đó. State Pattern đặt hành vi và chuyển tiếp gần state. Enum với switch hoặc bảng pháp lý có thể giản dị hơn khi quy tắc còn ngắn.
-
-### Đối chiếu thiết kế
-
-Tách giá trị trạng thái đang lưu khỏi object triển khai xử lý. Khi rehydrate từ database, ánh xạ mã công bố sang đúng state và phát hiện giá trị không hỗ trợ. Nếu chạy nhiều luồng, phiên bản của aggregate vẫn cần kiểm lúc ghi. State pattern chỉ sắp xếp hành vi, không tự xử lý cạnh tranh.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Thêm lệnh cancel vào API có tự động làm mọi state hỗ trợ hủy không?
-
-**Đáp án.** Không. Cần quyết định ô nào được phép, đích nào và hiệu ứng gì, rồi kiểm cả trường hợp được phép lẫn bị chặn.
-
-## Tình huống thực tế
-
-Quy trình kho cho phép giao chỉ sau xác nhận. Các công việc như in nhãn hoặc hủy có thể được phân theo giai đoạn khi quy trình lớn dần.
+**Hiểu theo cách này.** Với State Pattern, mỗi trạng thái giữ hành động nó cho phép. Khi đổi trạng thái, cũng đổi nhóm hành động hợp lệ.
 
 ## Sơ đồ minh họa
 
@@ -58,6 +36,38 @@ classDiagram
     Draft ..> Confirmed : tạo sau confirm
     Confirmed ..> Shipped : tạo sau ship
 ```
+
+## Mục tiêu học
+
+Cài mỗi trạng thái với hành động cho phép, rồi kiểm cả đường nháp–xác nhận–giao lẫn lệnh bị cấm ở mỗi mốc.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+State Pattern chuyển hành vi theo trạng thái sang các lớp cùng một hợp đồng. Đơn ở `Draft` có thể xác nhận. Đơn ở `Confirmed` có thể giao. Sau khi `Shipped`, việc giao lại bị từ chối theo quy tắc hiện tại.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Trong sơ đồ lớp, ba kiểu cụ thể triển khai `State`. Các mũi tên nét đứt có đầu tam giác đi từ từng lớp về hợp đồng. Hai mũi tên có nhãn cho thấy trạng thái kế tiếp được tạo sau thao tác hợp lệ. `Draft` cung cấp hành vi `confirm()`, `Confirmed` cung cấp `ship()`, còn thao tác sai ở `Shipped` dùng đường từ chối mặc định.
+
+### Khi áp dụng
+
+Thử cả chuyển trạng thái hợp lệ lẫn thao tác sai. Nếu việc xác nhận thành công, các lời gọi sau phải được kiểm tra theo trạng thái mới. Đối tượng chủ nên giữ quyền đổi trạng thái từ kết quả hợp lệ.
+
+Enum kèm bảng chuyển trạng thái có thể đủ nếu mỗi bước chỉ có điều kiện đơn giản. Các lớp trạng thái có ích khi mỗi trạng thái có nhiều hành vi riêng và việc đọc một khối điều kiện lớn trở nên khó.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Vì sao `ship()` hợp lệ sau xác nhận nhưng bị từ chối khi còn nháp?
+
+**Đáp án.** Cùng thao tác được xử lý bởi trạng thái hiện tại. Quy tắc giao nằm ở `Confirmed`.
+
+## Tình huống thực tế
+
+Quy trình kho cho phép giao chỉ sau xác nhận. Các công việc như in nhãn hoặc hủy có thể được phân theo giai đoạn khi quy trình lớn dần.
 
 ## Thực hành
 

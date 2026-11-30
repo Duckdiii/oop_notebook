@@ -2,39 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-super truyền dữ liệu chung cho nơi sở hữu bất biến. Tránh gọi hook có thể override trong constructor.
+Hai loại nhân viên nhập từ hai nguồn nhưng cùng phải có mã hợp lệ.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Gọi super để dùng chung quy tắc mã nhân viên và kiểm tra cả hai subtype từ chối mã rỗng.
+1. **Bắt đầu.** Tạo Staff với mã S1 và Contractor với mã C1.
+2. **Xử lý.** Constructor của hai lớp con gọi super(id). Lớp Employee kiểm mã chung.
+3. **Kết quả.** Cả hai loại hợp lệ được tạo. Mã trống bị loại ở cùng một chỗ.
 
-## Lý thuyết
-
-Constructor lớp cha thiết lập trạng thái dùng chung trước phần thân constructor con. Lời gọi `super(id)` chuyển tham số sang nơi kiểm bất biến chung. Khi cha từ chối mã, đối tượng con cũng không được trả ra.
-
-Hai subtype cùng giữ `id` hợp lệ mà không sao chép quy tắc xác thực. Mỗi subtype vẫn có thể kiểm trường riêng sau khi gọi constructor cha. Java không kế thừa constructor như kế thừa phương thức.
-
-Tránh gọi hook có thể override trong constructor cha. Java có thể điều phối xuống lớp con trước khi phần trạng thái của lớp con hoàn tất. Dùng thao tác riêng hoặc final cho logic khởi tạo dùng chung.
-
-### Cơ chế và hợp đồng
-
-Trong Java 17, lời gọi constructor cha tường minh phải là lời gọi đầu tiên trong constructor con. Nếu không viết, Java có thể chèn super() không tham số. Khi lớp cha chỉ có constructor nhận mã, lớp con phải chủ động gọi overload phù hợp.
-
-### Đối chiếu thiết kế
-
-Sau khi tạo đối tượng, `super.someMethod()` là cách gọi trực tiếp cài đặt cha để bổ sung hành vi, như tính phần lương cơ sở rồi thêm phụ cấp. Điều đó khác với gọi constructor. Cân nhắc nếu việc cha thay đổi công thức làm lớp con cộng lặp phần đã có.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Lớp con có tự thừa hưởng constructor `Employee(String id)` không?
-
-**Đáp án.** Không. Nó khai constructor của mình và gọi super(id) để thiết lập phần trạng thái cha.
-
-Đọc thêm. [Đặc tả Java 17 về lớp](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html)
-
-## Tình huống thực tế
-
-Hệ thống nhân sự nhập nhân viên chính thức và nhà thầu từ hai nguồn. Hai loại đều phải có mã trước khi xuất báo cáo.
+**Hiểu theo cách này.** Kế thừa cho lớp con dùng phần chung của lớp cha. super gọi constructor cha để thiết lập phần dữ liệu đó.
 
 ## Sơ đồ minh họa
 
@@ -57,6 +33,40 @@ classDiagram
     Employee <|-- Contractor
     note for Employee "Constructor kiểm mã nhân viên"
 ```
+
+## Mục tiêu học
+
+Gọi super để dùng chung quy tắc mã nhân viên và kiểm tra cả hai subtype từ chối mã rỗng.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Staff và Contractor đều là nhân viên phải có mã. **Lớp cha** giữ phần chung. **Constructor cha** là đoạn khởi tạo phần đó. Lớp con dùng `super(id)` để đưa mã vào cùng nơi kiểm.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Hai mũi tên trên sơ đồ hướng về Employee. Cả hai constructor con chuyển mã tới Employee. Mã S1 và C1 được nhận, còn mã trắng bị chặn trước khi Staff hoặc Contractor dùng được.
+
+### Khi áp dụng
+
+Trong Java 17, gọi constructor cha tường minh phải ở đầu constructor con. Khi lớp cha chỉ có constructor nhận mã, lớp con cần gọi đúng chữ ký. Constructor không tự được thừa hưởng theo cách phương thức được kế thừa.
+
+`super.someMethod()` gọi phần cài của cha sau khi đã tạo đối tượng, khác với `super(...)`. Tránh gọi phương thức có thể ghi đè trong constructor cha vì phần dữ liệu riêng của lớp con có thể chưa sẵn sàng.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Staff muốn có cách tạo nhận id. Nó có tự được dùng `Employee(id)` không?
+
+**Đáp án.** Không. Staff khai constructor của mình và gọi `super(id)` để khởi tạo phần Employee.
+
+Đọc thêm. [Đặc tả Java 17 về lớp](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html)
+
+## Tình huống thực tế
+
+Hệ thống nhân sự nhập nhân viên chính thức và nhà thầu từ hai nguồn. Hai loại đều phải có mã trước khi xuất báo cáo.
 
 ## Thực hành
 

@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Comparable đặt thứ tự mặc định. Comparator diễn tả thứ tự theo từng màn hình hay use case.
+Danh sách nhân sự muốn xếp theo mã, bảng điểm lại muốn xếp theo điểm.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Dùng cùng danh sách entry cho hai màn hình.
+2. **Xử lý.** Sắp xếp mặc định dùng Comparable. Bảng điểm truyền Comparator ưu tiên điểm.
+3. **Kết quả.** Cùng dữ liệu có hai thứ tự hợp lệ, vì hai màn hình trả lời hai câu hỏi khác nhau.
+
+**Hiểu theo cách này.** Comparable ghi thứ tự tự nhiên của kiểu. Comparator là quy tắc sắp xếp được chọn ở chỗ sử dụng.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Cùng một danh sách"] --> B["Chọn thứ tự mặc định hoặc theo điểm"]
+    B --> C["Hai thứ tự khác nhau"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Phân biệt sắp xếp mặc định với sắp xếp theo điểm và kiểm
 
 ## Lý thuyết
 
-`Comparable` công bố thứ tự tự nhiên của kiểu. `Comparator` công bố một thứ tự dùng cho use case cụ thể. Bài so mặc định theo mã rồi điểm, còn bảng điểm dùng điểm trước rồi mã làm tiêu chí phụ.
+### Hiểu thuật ngữ qua ví dụ
 
-Các phương thức so trả dấu âm, 0 hoặc dấu dương. Dùng `Integer.compare` hoặc `comparingInt` tránh tràn số khi so hai biên cực trị. Phép so nên bắc cầu, và tiêu chí phụ giúp kết quả ổn định khi hòa.
+Danh bạ muốn xếp theo mã. Bảng điểm muốn xếp theo điểm. **Comparable** đặt thứ tự mặc định vào kiểu dữ liệu. **Comparator** cho nơi sử dụng đưa ra một thứ tự phục vụ câu hỏi riêng.
 
-Khi dùng `TreeSet` hay `TreeMap`, kết quả so 0 có thể khiến hai giá trị được xem là cùng khóa dù `equals` khác nhau. Công bố quan hệ giữa thứ tự tự nhiên và equals, đặc biệt khi kiểu dùng trong tập sắp xếp.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Định nghĩa tự nhiên và theo từng ngữ cảnh riêng. Kiểu Entry có thể sắp tự nhiên theo mã rồi điểm. Bảng điểm lại chọn điểm trước rồi mã khi hòa. Sắp xếp có thể khác nhau mà dữ liệu đầu vào và phép equals vẫn giữ nguyên.
+Hình cho cùng danh sách đi qua hai quy tắc. Thứ tự tự nhiên theo mã, rồi điểm nếu cần. Màn hình bảng điểm ưu tiên điểm, rồi dùng mã để xử lý hòa. Vì thế hai đầu ra có thể khác nhau mà cả hai vẫn đúng.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Hàm so nên đưa thứ tự bắc cầu. `a - b` có thể tràn ở hai đầu của int. `Comparator.comparingInt` bảo toàn dấu kết quả. Khi dùng collection sắp xếp, compare trả 0 thường được xem là cùng khóa, nên cần tiêu chí phụ nếu hai bản ghi không được gộp.
+Một hàm so trả âm, 0 hoặc dương để nêu thứ tự. Dùng `Integer.compare` hoặc `comparingInt` thay cho lấy a − b, vì hiệu hai đầu mút int có thể tràn.
+
+Với TreeSet, phép so bằng 0 có thể làm hai phần tử được coi là trùng về thứ tự. Nếu cần giữ cả hai học viên cùng điểm, thêm tiêu chí phụ thích hợp. Ghi rõ nếu thứ tự tự nhiên không nhất quán với equals.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Nếu comparator của TreeSet chỉ so điểm, hai học viên cùng điểm có thể xảy ra gì?
+**Câu hỏi.** Comparator chỉ so điểm được dùng trong TreeSet. Hai người cùng điểm luôn được giữ cả hai không?
 
-**Đáp án.** Tập xem chúng là tương đương về thứ tự, nên lần thêm thứ hai có thể không tạo phần tử mới.
+**Đáp án.** Không. Bộ so xem hai phần tử tương đương. Cần tiêu chí phụ nếu không muốn gộp chúng.
 
 ## Tình huống thực tế
 

@@ -2,39 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Mỗi ngữ cảnh có thuật ngữ và mô hình riêng. Đặt hàng và tồn kho có thể dùng chung SKU nhưng sở hữu các quy tắc khác nhau.
+Bên đặt hàng biết giá bán. Kho chỉ cần biết sản phẩm nào và cần giữ bao nhiêu.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Vẽ ranh giới đặt hàng và tồn kho, rồi trao đổi yêu cầu giữ hàng bằng mã đơn, SKU và số lượng.
+1. **Bắt đầu.** Ordering tạo yêu cầu với mã đơn, SKU A và số lượng.
+2. **Xử lý.** Inventory đọc yêu cầu giữ hàng, rồi tự kiểm tồn. Giá bán vẫn ở phía đặt hàng.
+3. **Kết quả.** Kho có 4 món nên yêu cầu 5 bị chặn, còn yêu cầu 4 có thể được nhận.
 
-## Lý thuyết
-
-Bounded Context xác định phạm vi trong đó một mô hình và ngôn ngữ có nghĩa nhất quán. Các ngữ cảnh trao đổi qua một hợp đồng rõ. Chúng có thể ở cùng tiến trình hoặc triển khai riêng tùy yêu cầu vận hành.
-
-Trong ví dụ, đặt hàng biết giá bán và số lượng muốn giữ. Tồn kho biết tồn khả dụng và thực hiện giữ theo SKU. Thông điệp mang mã đơn, SKU và số lượng, là đủ cho hợp đồng giữ chỗ trong bài.
-
-Dùng chung một mô hình lớn có thể khiến thay đổi giá kéo theo thay đổi bên kho. Khi thiết kế ranh giới, xác định ai sở hữu dữ liệu, ai công bố hợp đồng và cách phát hiện khi thuật ngữ hai bên đã đổi nghĩa.
-
-### Cơ chế và hợp đồng
-
-Vẽ context map theo mục đích và quyền sở hữu dữ liệu. Đặt hàng biết giá, tồn kho biết lượng khả dụng, giao vận biết mã theo dõi. SKU có thể dùng chung như định danh tích hợp nhưng mỗi bên giữ thuộc tính phục vụ luật của riêng mình.
-
-### Đối chiếu thiết kế
-
-Bounded context có thể là module trong cùng một ứng dụng. Việc chọn triển khai riêng đòi hỏi lý do như triển khai độc lập hoặc tải khác nhau. Giữa context, dùng contract rõ như `ReservationRequested` và xác định trạng thái khi tồn kho từ chối hoặc trả chậm.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Một microservice có bắt buộc đúng một lớp Product chung với tất cả service khác không?
-
-**Đáp án.** Không. Kiểu Product có thể mang nghĩa khác ở từng context. Chia sẻ hợp đồng tích hợp tối thiểu thay vì ép chung mọi thuộc tính.
-
-Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
-
-## Tình huống thực tế
-
-Đặt hàng quản lý giá bán, còn tồn kho quản lý số lượng khả dụng. Hai bên phối hợp giữ hàng mà bên tồn kho không cần biết giá.
+**Hiểu theo cách này.** Bounded Context là phạm vi mà một mô hình có cùng nghĩa. Hai phạm vi trao đổi ít dữ liệu đủ để làm việc chung.
 
 ## Sơ đồ minh họa
 
@@ -51,6 +27,40 @@ flowchart LR
     A --> M["ReservationRequested chứa mã đơn, SKU, số lượng"]
     M --> B
 ```
+
+## Mục tiêu học
+
+Vẽ ranh giới đặt hàng và tồn kho, rồi trao đổi yêu cầu giữ hàng bằng mã đơn, SKU và số lượng.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Bounded context là phạm vi mà một nhóm dùng mô hình với ý nghĩa nhất quán. Ordering cần biết giá ở dòng hàng. Inventory cần mã hàng và số lượng để giữ tồn. Hai nhóm có thể nói về cùng đơn bằng dữ liệu khác nhau.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Theo sơ đồ, Ordering phát `ReservationRequested` với mã đơn, mã hàng và số lượng. Inventory nhận thông điệp rồi áp dụng quy tắc của mình. Với tồn kho 4, yêu cầu 5 bị từ chối và yêu cầu 4 có thể được nhận khi kho còn nguyên.
+
+### Khi áp dụng
+
+Thỏa thuận dữ liệu trao đổi ở điểm qua ranh giới. Trong ví dụ, giá vẫn là thông tin của Ordering và Inventory không cần biết. Chọn tên sự kiện theo việc xảy ra hoặc được yêu cầu để bên nhận hiểu đúng trách nhiệm.
+
+Ranh giới này có thể là hai mô-đun trong cùng ứng dụng hoặc hai dịch vụ. Tách cách hiểu và quyền sở hữu dữ liệu trước khi chọn cách triển khai.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Inventory có cần giá trong `Ordering.Line` để giữ 4 sản phẩm không?
+
+**Đáp án.** Inventory chỉ cần mã đơn, mã hàng và số lượng theo hợp đồng minh họa.
+
+Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
+
+## Tình huống thực tế
+
+Đặt hàng quản lý giá bán, còn tồn kho quản lý số lượng khả dụng. Hai bên phối hợp giữ hàng mà bên tồn kho không cần biết giá.
 
 ## Thực hành
 

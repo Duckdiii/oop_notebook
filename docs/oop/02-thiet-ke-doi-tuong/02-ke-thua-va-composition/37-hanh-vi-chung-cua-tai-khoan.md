@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Một thao tác chung có thể gọi chính sách phí. Hạn mức phải xét cả số rút và phí.
+Số dư là 100 và mỗi lần rút tốn thêm 5 phí. Rút 98 có được không?
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Gọi withdraw(98) trên tài khoản có phí.
+2. **Xử lý.** Tài khoản tính tổng phải trừ là 103. Tổng vượt 100 nên dừng trước khi sửa số dư.
+3. **Kết quả.** Rút 98 thất bại. Rút 95 thì tổng đúng 100 và để lại số dư 0.
+
+**Hiểu theo cách này.** Phí là quy tắc có thể thay đổi. Tài khoản vẫn chịu trách nhiệm kiểm cả tiền rút lẫn phí trước khi ghi.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Số dư 100, phí 5"] --> B["Cộng số tiền rút với phí"]
+    B --> C["Rút 95 vừa đủ"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Tính tổng số tiền rút và phí trước khi đối chiếu với số d�
 
 ## Lý thuyết
 
-Tiền rút và phí cùng tiêu thụ số dư. Hành động rút cần so số dư với tổng khoản trừ. Việc đưa phí vào policy cho phép cùng một tài khoản áp dụng nhiều cách tính mà giữ chung thứ tự kiểm và cập nhật.
+### Hiểu thuật ngữ qua ví dụ
 
-Ví dụ kiểm tiền dương, phí không âm rồi dùng `Math.addExact` tính tổng. Chỉ trừ nếu tổng không vượt số dư. Nếu không đủ hoặc tràn số, trạng thái tài khoản giữ nguyên.
+Tài khoản có 100 và mỗi lần rút mất thêm phí 5. **Chính sách phí** là cách tính khoản phụ. **Quy tắc số dư** là tài khoản phải đủ cho cả tiền rút lẫn phí. Hai điều này có thể thay đổi khác nhau.
 
-Số dư 100 với phí 5 không đủ để rút 98 nhưng vừa đủ để rút 95. Khi đổi biểu phí theo loại tài khoản, chỉ thay policy. Khi nghiệp vụ chấp nhận nhiều tiền tệ, khoản phí cũng cần cùng loại tiền trước khi cộng.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Tài khoản có bất biến số dư, còn phí là quy tắc thay đổi theo loại. Bài nguồn chia sẻ quy trình rút ở lớp cha và dùng hook cho phí. Notebook nhận hàm phí qua composition. Cả hai phải bảo vệ cùng chuỗi tính phí → kiểm tổng → ghi một lần.
+Sơ đồ đưa tiền rút qua phép cộng phí trước lúc so số dư. Rút 98 cần 103 nên dừng. Rút 95 cần đúng 100 nên thành công và còn 0.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Với gói miễn phí, policy trả 0. Với gói thu phí, kiểm phí không âm và cộng có kiểm tràn. Nếu nghiệp vụ có giới hạn theo ngày, tính tổng cần đối chiếu cả số dư lẫn hạn mức ngày. Chọn kế thừa khi subtype giữ hợp đồng, policy riêng khi chỉ thuật toán phí thay đổi.
+Notebook truyền quy tắc phí như một hàm. Bài nguồn có thể cho lớp con cung cấp phí trong một quy trình chung. Hai thiết kế đều phải kiểm tiền rút dương, phí hợp lệ, tổng không tràn rồi mới ghi.
+
+Nếu cách tính phí thường thay theo chương trình hoặc loại giao dịch, policy riêng có thể dễ đổi. Nếu loại tài khoản là một kiểu con có thêm hành vi riêng và giữ hợp đồng cha, kế thừa cũng là lựa chọn. Cả hai cần kiểm trường hợp vừa đủ tiền.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Tài khoản có 100, rút 95 và phí 5. Điều kiện đủ nên dùng `<` hay `<=`?
+**Câu hỏi.** Tại sao kiểm `amount <= balance` chưa đủ?
 
-**Đáp án.** Tổng phải nhỏ hơn hoặc bằng số dư nếu cho phép rút hết. Sau lệnh hợp lệ còn 0.
+**Đáp án.** Vì còn phí. Điều phải so là tổng amount và phí.
 
 ## Tình huống thực tế
 

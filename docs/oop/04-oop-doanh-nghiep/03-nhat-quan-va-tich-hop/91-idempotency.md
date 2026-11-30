@@ -2,39 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Một khóa đại diện cho một ý định trong phạm vi đã xác định. Khóa trùng cùng payload trả kết quả cũ, khác payload báo xung đột.
+Khách vừa đặt hàng nhưng mạng mất phản hồi. Ứng dụng gửi lại yêu cầu để lấy kết quả.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Chứng minh lặp cùng khóa và payload trả kết quả đầu, khác payload báo xung đột, và khóa của khách khác được xử lý riêng.
+1. **Bắt đầu.** Lần đầu gửi khóa K và số lượng 2 cho cùng một khách.
+2. **Xử lý.** Lần gửi lại dùng K và số lượng 2. Hệ thống tìm được kết quả đầu tiên thay vì tạo mới.
+3. **Kết quả.** Cả hai lần nhận cùng biên nhận. Đổi số lượng thành 3 với cùng khóa gây xung đột.
 
-## Lý thuyết
-
-Lũy đẳng của một lệnh nghĩa là gửi lại cùng ý định không tạo thêm tác dụng nghiệp vụ. Khóa có phạm vi theo danh tính hoặc loại thao tác giúp phân biệt các ý định. Cùng khóa nhưng khác payload nên được nhận diện là xung đột theo hợp đồng của bài.
-
-Ví dụ map lưu phản hồi ban đầu dưới khóa khách hàng và khóa yêu cầu, đồng thời giữ số lượng để so khi gửi lại. Kết quả được tìm lại thay vì cấp mã đơn mới. Hai khách dùng cùng chuỗi khóa vẫn có hai phạm vi riêng.
-
-Kho bền vững cần ràng buộc duy nhất, dấu vết payload và phản hồi để xử lý retry sau khi tiến trình dừng. Chọn thời hạn giữ khóa theo khoảng retry được hỗ trợ. Cần tính cả tình huống hai yêu cầu cùng đến trước khi bản ghi đầu tiên hoàn tất.
-
-### Cơ chế và hợp đồng
-
-Lỗi `check rồi mới thực hiện` xuất hiện khi hai request cùng đọc chưa có khóa, rồi cả hai tạo hiệu ứng. Một synchronized trong JVM hoặc một unique constraint bền vững chỉ giúp nếu việc giành quyền và ghi hiệu ứng cùng giữ hợp đồng đã chọn. Với kho thật, có thể dùng bản ghi đang xử lý hoặc cùng giao dịch với tạo đơn.
-
-### Đối chiếu thiết kế
-
-Khóa có phạm vi tenant, thao tác và thời hạn. Payload cần chuẩn hóa theo hợp đồng trước khi tạo dấu vết nếu thứ tự trường hoặc khoảng trắng không mang nghĩa. Xác định xử lý lại khi đang chạy, khi đã thành công và khi tác dụng bên ngoài chưa chắc hoàn thành. Phản hồi có thể được lưu để trả lần sau.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Hai yêu cầu cùng khóa nhưng chạy trên hai tiến trình có được bảo vệ chỉ bởi synchronized trên từng service không?
-
-**Đáp án.** Không. Chúng không chia sẻ ổ khóa. Dùng cơ chế phối hợp bền vững ở kho chung hoặc giao thức phù hợp.
-
-Đọc thêm. [Ví dụ API idempotency của Stripe](https://docs.stripe.com/api/idempotent_requests)
-
-## Tình huống thực tế
-
-Ứng dụng đặt hàng gửi lại sau khi chờ phản hồi quá lâu. Cửa hàng cần trả lại mã đơn cũ nếu lần đầu thực ra đã được xử lý.
+**Hiểu theo cách này.** Idempotency bảo đảm gửi lại cùng ý định không tạo thêm tác dụng nghiệp vụ. Khóa giúp nhận ra lần gửi lại.
 
 ## Sơ đồ minh họa
 
@@ -48,6 +24,40 @@ flowchart TD
     P -->|Có| R["Trả biên nhận đã lưu"]
     P -->|Không| E["Báo xung đột khóa"]
 ```
+
+## Mục tiêu học
+
+Chứng minh lặp cùng khóa và payload trả kết quả đầu, khác payload báo xung đột, và khóa của khách khác được xử lý riêng.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Idempotency trong API đặt đơn nghĩa là gửi lại một yêu cầu hợp lệ với cùng khóa sẽ nhận lại kết quả của lần đầu. Điều này hữu ích khi máy khách không biết lần đầu đã trả về hay chưa vì kết nối bị ngắt.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Theo sơ đồ, tra bản ghi bằng cặp khách hàng và khóa. Chưa có bản ghi thì tạo đơn. Có bản ghi với cùng dữ liệu thì trả kết quả đã lưu. Nếu số lượng thay đổi với cùng khóa thì báo xung đột. Khách khác có phạm vi khóa riêng.
+
+### Khi áp dụng
+
+So sánh phần dữ liệu mang nghĩa nghiệp vụ sau khi chuẩn hóa. Hai yêu cầu cùng khách, cùng khóa và cùng số lượng được xem là cùng thao tác trong ví dụ. Nếu muốn đặt đơn mới, khách cần dùng khóa mới.
+
+Hệ thống thật cần lưu bản ghi đủ bền và xử lý hai lần đầu đến đồng thời. Có thể dùng ràng buộc duy nhất và lưu kết quả cùng giao dịch tạo đơn để chỉ có một lần thực hiện thành công.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Cùng khách và cùng khóa nhưng lần hai đổi số lượng thì sao?
+
+**Đáp án.** Đó là yêu cầu khác dùng lại khóa đã cấp. Trả xung đột và giữ đơn ban đầu.
+
+Đọc thêm. [Ví dụ API idempotency của Stripe](https://docs.stripe.com/api/idempotent_requests)
+
+## Tình huống thực tế
+
+Ứng dụng đặt hàng gửi lại sau khi chờ phản hồi quá lâu. Cửa hàng cần trả lại mã đơn cũ nếu lần đầu thực ra đã được xử lý.
 
 ## Thực hành
 

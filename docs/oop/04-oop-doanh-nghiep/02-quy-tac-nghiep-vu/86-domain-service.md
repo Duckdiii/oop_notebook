@@ -2,39 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Quy tắc liên quan nhiều đối tượng, không thuộc tự nhiên về một entity, có thể là dịch vụ miền. Application service điều phối lưu trữ và giao tiếp.
+Cửa hàng muốn thử giá một giỏ hàng trước khi cần lưu đơn.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Tách phép định giá thuần thành domain service và kiểm tầng ứng dụng chuyển kết quả sang cổng lưu.
+1. **Bắt đầu.** Gửi danh sách dòng và chính sách giảm cho Pricing.
+2. **Xử lý.** Pricing tính 90 mà không mở kho. Checkout nhận kết quả đó rồi gọi cổng lưu.
+3. **Kết quả.** Có thể kiểm riêng giá, hoặc kiểm cả luồng lưu đúng 90.
 
-## Lý thuyết
-
-Domain service là nơi đặt một hành vi nghiệp vụ có ý nghĩa nhưng không thuộc tự nhiên về riêng một entity hay value object. Application service bắt đầu use case, lấy dữ liệu và điều phối cộng tác viên. Hai loại service có lý do thay đổi khác nhau.
-
-`Pricing.quote` nhận dòng hàng và policy, tự tính bằng dữ liệu đã có. `Checkout.place` điều phối phép tính và gọi cổng lưu. Test giá chỉ cần dữ liệu đầu vào và chính sách, còn test checkout cần quan sát tương tác lưu.
-
-Tránh chuyển mọi quy tắc ra service chỉ vì entity có nhiều phương thức. Nếu quy tắc bảo vệ trạng thái của một đơn, đặt vào đơn có thể phù hợp hơn. Service miền hữu ích khi phép định giá phối hợp nhiều giá trị độc lập hoặc chính sách riêng.
-
-### Cơ chế và hợp đồng
-
-Đặt hành vi ở entity nếu nó sở hữu trạng thái và bất biến cần sửa, ví dụ `Account.withdraw` bảo vệ số dư. Domain service phù hợp khi một quy tắc thuần phối hợp nhiều giá trị mà không thuộc một thực thể riêng, như định giá cả giỏ theo chính sách áp dụng.
-
-### Đối chiếu thiết kế
-
-Application service lấy dữ liệu và gọi quy tắc theo trình tự của use case. Để domain service nhận dữ liệu đã có và trả kết quả giúp kiểm định giá không cần database. Nếu service liên tục chỉnh field riêng của entity qua setter, xem lại nơi bảo vệ bất biến. Nếu domain service cần tra dữ liệu, chọn cổng rõ theo nhu cầu miền hoặc truyền snapshot đã đọc.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Có nên đưa tất cả phương thức của Order vào OrderService vì dễ lắp qua framework không?
-
-**Đáp án.** Không. Giữ chuyển trạng thái và bất biến với Order nếu Order sở hữu chúng. Service phối hợp việc đọc, gọi hành động và lưu.
-
-Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
-
-## Tình huống thực tế
-
-Bộ phận kinh doanh cần tính báo giá theo nhiều dòng và một chính sách giảm. Hai lối vào web và đặt tại quầy phải dùng cùng quy tắc.
+**Hiểu theo cách này.** Domain service xử lý quy tắc nghiệp vụ không thuộc riêng một đối tượng. Application service điều phối các bước của yêu cầu.
 
 ## Sơ đồ minh họa
 
@@ -48,6 +24,40 @@ flowchart LR
     P -->|Kết quả định giá| C
     C --> S["Cổng lưu LongConsumer"]
 ```
+
+## Mục tiêu học
+
+Tách phép định giá thuần thành domain service và kiểm tầng ứng dụng chuyển kết quả sang cổng lưu.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Domain service chứa một quy tắc nghiệp vụ khó gắn tự nhiên vào một thực thể. Bộ định giá lấy các điều kiện để cho báo giá 90. Application service, hay dịch vụ điều phối ca sử dụng, gọi bộ định giá rồi tổ chức bước lưu kết quả khi khách đặt.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Quan sát hai đường trên sơ đồ. Đường xin báo giá dừng sau khi tính được 90. Đường checkout dùng bộ định giá rồi chuyển kết quả đến nơi lưu. Như vậy cùng phép tính có thể được dùng với hai mục đích.
+
+### Khi áp dụng
+
+Một thực thể vẫn nên giữ quy tắc gắn với trạng thái của chính nó, chẳng hạn đơn chỉ được xác nhận khi hợp lệ. Tách dịch vụ nghiệp vụ khi quy tắc cần phối hợp nhiều thông tin và tên của nó thuộc ngôn ngữ nghiệp vụ.
+
+Dịch vụ điều phối thiết lập thứ tự đọc, gọi quy tắc và ghi. Đặt công thức ở một nơi để thay cách lưu hoặc cách gọi báo giá mà không nhân bản cách tính.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Vì sao chạy báo giá có thể cho 90 mà kho chưa có bản ghi mới?
+
+**Đáp án.** Báo giá gọi quy tắc tính. Luồng checkout mới chịu trách nhiệm tổ chức việc lưu.
+
+Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
+
+## Tình huống thực tế
+
+Bộ phận kinh doanh cần tính báo giá theo nhiều dòng và một chính sách giảm. Hai lối vào web và đặt tại quầy phải dùng cùng quy tắc.
 
 ## Thực hành
 

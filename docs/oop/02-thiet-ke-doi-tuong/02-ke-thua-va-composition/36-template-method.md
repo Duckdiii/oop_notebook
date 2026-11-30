@@ -2,37 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Lớp cha giữ thứ tự các bước cố định. Lớp con cung cấp phần phụ thuộc định dạng.
+Hai kiểu tệp cần đọc khác nhau, nhưng hệ thống luôn phải kiểm trước khi lưu.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Dùng Template Method để hai importer chung thứ tự đọc, kiểm tra và lưu, rồi thử dòng không hợp lệ.
+1. **Bắt đầu.** Gửi dòng hợp lệ cho importer văn bản và importer khóa=giá trị.
+2. **Xử lý.** Mỗi lớp con đọc theo định dạng riêng. Phần import chung kiểm kết quả và chỉ lưu sau khi hợp lệ.
+3. **Kết quả.** Cả hai bản hợp lệ lưu Alpha. Dòng xấu bị loại trước khi ghi.
 
-## Lý thuyết
-
-Template Method để lớp cha giữ trình tự thuật toán, còn lớp con điền bước biến thiên. Ở bài này `importRow` luôn đọc, kiểm tra rồi lưu. Hook `read` xử lý sự khác nhau giữa hai định dạng.
-
-Đánh dấu phương thức điều phối `final` ngăn lớp con đổi thứ tự hoặc bỏ qua xác thực. Chỉ các hook cần linh hoạt mới là điểm mở rộng. Trạng thái lưu có thể nằm riêng trong lớp cha để các bản cài giữ cùng luật.
-
-Nếu importer cần dùng nhiều bộ đọc thay đổi lúc chạy, composition với một reader được tiêm có thể phù hợp hơn một phân cấp lớp. Template Method phù hợp khi quy trình chung ổn định và các biến thể là phần nhỏ của quy trình.
-
-### Cơ chế và hợp đồng
-
-Ghi quy trình thành các bước có quyền rõ: bước bắt buộc như validate nằm trong template, bước khác theo định dạng như read là hook. Phương thức final có thể giữ thứ tự đọc → kiểm → lưu. Nếu read thất bại, hậu điều kiện là không có dòng mới.
-
-### Đối chiếu thiết kế
-
-Hook nên nhận và trả dữ liệu cần thiết, hạn chế quyền sửa trạng thái lưu trữ. Nếu nhiều thuật toán phải phối hợp theo cấu hình runtime, tiêm reader qua composition giúp đổi biến thể mà không tăng cây lớp. Cả hai cần test đường lỗi để xác nhận bước sau không chạy.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Nếu để subclass override toàn bộ phương thức importRow, tính chất nào có thể mất?
-
-**Đáp án.** Trình tự chung không còn được bảo đảm. Một subclass có thể lưu trước khi xác thực.
-
-## Tình huống thực tế
-
-Hệ thống nhận danh mục từ dòng văn bản và dạng khóa=giá trị. Cả hai phải bỏ qua bước lưu nếu không lấy được giá trị hợp lệ.
+**Hiểu theo cách này.** Template Method để lớp cha giữ trình tự chung và giao đúng một bước khác nhau cho lớp con.
 
 ## Sơ đồ minh họa
 
@@ -53,6 +31,38 @@ sequenceDiagram
         I-->>C: Hoàn tất import
     end
 ```
+
+## Mục tiêu học
+
+Dùng Template Method để hai importer chung thứ tự đọc, kiểm tra và lưu, rồi thử dòng không hợp lệ.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Hai bộ nhập file khác cách đọc, nhưng đều cần đọc rồi kiểm rồi lưu. **Template Method** là cách đặt thứ tự chung ở lớp cha và để lớp con cung cấp một bước cần thay. Bước thay được thường gọi là **hook**.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Đọc sơ đồ trình tự từ trên xuống. Importer nhận `importRow`, gọi `read` của lớp con rồi kiểm dữ liệu. Nhánh dòng rỗng quay về lỗi trước bước thêm vào danh sách. Nhánh hợp lệ lưu dòng.
+
+### Khi áp dụng
+
+Đặt phương thức điều phối `final` nếu mọi lớp con phải giữ đúng trình tự. Chỉ mở hook đọc ở phần cần thay. Hook nên trả dữ liệu đã đọc và tránh tự lưu, vì quyền quyết định lưu nằm ở phần chung.
+
+Khi bộ đọc cần được thay lúc chạy hay dùng chung ngoài cây kế thừa, có thể truyền nó vào dưới dạng một đối tượng. Dù dùng cách nào, test một input sai để xác nhận bước lưu không chạy.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Vì sao không cho lớp con override luôn importRow?
+
+**Đáp án.** Nó có thể đảo thứ tự hoặc bỏ bước kiểm. Khi thứ tự là quy tắc chung, chỉ mở bước đọc cần thay.
+
+## Tình huống thực tế
+
+Hệ thống nhận danh mục từ dòng văn bản và dạng khóa=giá trị. Cả hai phải bỏ qua bước lưu nếu không lấy được giá trị hợp lệ.
 
 ## Thực hành
 

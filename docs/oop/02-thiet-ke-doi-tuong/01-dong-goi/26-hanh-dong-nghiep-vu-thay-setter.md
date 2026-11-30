@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Kho bảo vệ số lượng qua các hành động nhập và xuất. Một setter số lượng bỏ qua lý do nghiệp vụ của thay đổi.
+Kho còn 5 món, nhưng nhân viên vừa nhận một yêu cầu xuất 6 món.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Nhập 8 món rồi xuất 3, tồn còn 5.
+2. **Xử lý.** dispatch(6) kiểm số lượng và tồn hiện có trước khi trừ.
+3. **Kết quả.** Lệnh bị từ chối, tồn vẫn là 5.
+
+**Hiểu theo cách này.** Đóng gói tốt là cho gọi “nhập” và “xuất” để đối tượng giữ luật, thay vì cho gán thẳng số tồn.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Tồn 5, yêu cầu xuất 6"] --> B["So lượng xuất với tồn"]
+    B --> C["Từ chối, tồn vẫn 5"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Kiểm thử thao tác nhập và xuất kho, bao gồm việc xuất quá tồn
 
 ## Lý thuyết
 
-Một setter gán trạng thái mới trực tiếp. Một hành động nghiệp vụ mô tả lý do thay đổi cùng tiền điều kiện, ví dụ xuất kho yêu cầu số lượng dương và tồn đủ. Hai đường thay đổi có thể chia sẻ bất biến mà vẫn có quy tắc riêng.
+### Hiểu thuật ngữ qua ví dụ
 
-`receive` cộng lượng nhập sau khi xác thực. `dispatch` kiểm đủ hàng trước khi trừ. Đưa logic vào đối tượng sở hữu tồn kho giúp mọi caller gặp cùng quy tắc, kể cả caller không đi qua giao diện nhập liệu.
+Kho còn 5 món và bạn muốn xuất 6. **Đóng gói** ở đây là cho gọi `receive` để nhập và `dispatch` để xuất. Đối tượng kho tự kiểm mỗi yêu cầu. Caller không cần tính số tồn mới rồi gán trực tiếp.
 
-Giá trị tồn 5 và lệnh xuất 6 cho thấy trường hợp lỗi giữ nguyên trạng thái. Trong kho thật nhiều luồng, đối tượng trong Java chỉ bảo vệ được phạm vi nó kiểm soát. Cần thêm cơ chế ghi có điều kiện hoặc khóa tại kho dùng chung.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Mô tả nhập và xuất như lệnh miền giúp phân biệt cùng một số lượng với hai ý định trái chiều. Nhập đặt hậu điều kiện `tồn mới = tồn cũ + lượng nhập`. Xuất yêu cầu lượng dương và không vượt tồn, rồi mới thay số. Setter có thể chặn số âm nhưng không diễn tả lý do, người thực hiện hay hiệu ứng cần ghi.
+Trong sơ đồ, 6 đi qua phép so với 5 trước khi trừ. Vì không đủ, lệnh báo lỗi và tồn giữ 5. Nhập và xuất đều đòi số lượng dương, nhưng chỉ xuất phải kiểm tồn đủ.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Nếu cần điều chỉnh do kiểm kê, thêm hành động riêng thay vì lách qua setter. Một bảng lịch sử nhập–xuất có thể ghi mã thao tác và mức thay đổi cùng lần cập nhật tồn. Với nhiều người cùng xuất, khóa tại cơ sở dữ liệu hoặc phép cập nhật có điều kiện mới bảo vệ được số dư dùng chung.
+Một setter chỉ kiểm số cuối không âm có thể ngăn vài giá trị sai, nhưng vẫn không biết đây là nhập, xuất hay chỉnh do kiểm kê. Nếu cần kiểm kê, đặt tên riêng cho thao tác và nêu ai được dùng.
+
+Với kho dùng chung, phải kiểm và ghi trong cùng ranh giới. Nếu hai đơn cùng nhìn thấy 5 rồi cùng lấy 4, kiểm trên hai bản đọc riêng sẽ không tránh được bán quá tồn.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Một setter kiểm `stock >= 0` thay hoàn toàn lệnh xuất được không?
+**Câu hỏi.** Vì sao sau xuất thất bại cần đọc lại tồn?
 
-**Đáp án.** Nó giữ một điều kiện của giá trị cuối nhưng bỏ nghĩa của lệnh và đường tính từ tồn cũ. Caller còn có thể quyết định sai khi dựa trên số tồn đã cũ.
+**Đáp án.** Để kiểm cả hợp đồng lỗi: thao tác thông báo bị từ chối và dữ liệu cũ vẫn nguyên.
 
 ## Tình huống thực tế
 

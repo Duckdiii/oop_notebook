@@ -2,37 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Checkout nhận hợp đồng thanh toán. Triển khai cụ thể ánh xạ kết quả của từng nhà cung cấp về kết quả thống nhất.
+Cửa hàng muốn đổi bên xử lý thanh toán mà không viết lại màn hình checkout.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Gọi thanh toán qua PaymentGateway và kiểm cả trạng thái chấp nhận lẫn từ chối với hai cài đặt.
+1. **Bắt đầu.** Checkout nhận một PaymentGateway đã chọn.
+2. **Xử lý.** Checkout chuyển số tiền sang gateway. Gateway trả kết quả theo cùng hợp đồng.
+3. **Kết quả.** Gateway thử nghiệm có thể nhận 100 và từ chối 200. Thay gateway thì đổi kết quả mà checkout vẫn gọi cùng phương thức.
 
-## Lý thuyết
-
-Interface thanh toán mô tả những gì checkout cần biết, chẳng hạn số tiền và kết quả nghiệp vụ. Checkout dùng cổng còn adapter chịu trách nhiệm biến đổi dữ liệu từ nhà cung cấp. Nơi lắp ghép quyết định cài đặt thật hay giả.
-
-Trong ví dụ, gateway trả `ACCEPTED` hoặc `DECLINED` và caller không cần đọc mã SDK. Khi mở rộng hệ thật, phân biệt từ chối nghiệp vụ với timeout hoặc kết quả chưa rõ, vì cách phản hồi và thử lại khác nhau.
-
-Có thể test cùng checkout với gateway luôn từ chối hoặc cổng chấp nhận một số tiền. Kiểm thử adapter thật cần kiểm việc ánh xạ và tương thích nhà cung cấp riêng, ngoài test hợp đồng ở lõi.
-
-### Cơ chế và hợp đồng
-
-Tách quyết định chọn nhà cung cấp khỏi luồng thanh toán. Checkout cần kiểu kết quả đã chuẩn hóa và tiền điều kiện số tiền. Một bảng tra hoặc cấu hình ánh xạ phương thức thanh toán tới gateway giữ việc chọn triển khai ở một nơi, thay vì kiểm chuỗi nhà cung cấp ở mỗi bước.
-
-### Đối chiếu thiết kế
-
-Phí thanh toán và tác dụng thu tiền có thể là hai hợp đồng. Phép tính phí thường thuần, còn charge có I/O. Bài nguồn minh họa đa hình cho phí, notebook minh họa cổng trả kết quả. Khi gặp timeout lúc charge, chưa biết thất bại và có thể cần đối soát hoặc retry có khóa.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Nếu thiết kế chỉ có `ACCEPTED` và `DECLINED`, timeout nên tự động ánh xạ thành DECLINED không?
-
-**Đáp án.** Không nếu ý nghĩa là chưa biết giao dịch đã thực hiện chưa. Mở rộng hợp đồng để caller phân biệt kết quả chưa xác định.
-
-## Tình huống thực tế
-
-Cửa hàng đổi nhà cung cấp thanh toán cho một thị trường, nhưng màn hình checkout vẫn xử lý cùng hai kết quả nghiệp vụ.
+**Hiểu theo cách này.** Interface là thỏa thuận về cách gọi và kết quả cần hiểu. Mỗi nhà cung cấp có cách làm riêng phía sau.
 
 ## Sơ đồ minh họa
 
@@ -55,6 +33,38 @@ classDiagram
     Checkout --> "1" PaymentGateway : cổng được tiêm
     PaymentGateway ..> Payment : trả kết quả
 ```
+
+## Mục tiêu học
+
+Gọi thanh toán qua PaymentGateway và kiểm cả trạng thái chấp nhận lẫn từ chối với hai cài đặt.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Checkout cần gửi một số tiền đi thanh toán và hiểu kết quả. **Interface** như PaymentGateway là hợp đồng về cách gọi và cách đọc kết quả, để bên xử lý thanh toán cụ thể có thể thay đổi.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Mũi tên trong sơ đồ đi từ Checkout tới PaymentGateway. Cổng trả kiểu Payment gồm ACCEPTED hoặc DECLINED trong ví dụ. Chọn gateway khác lúc lắp có thể đổi quyết định mà không đổi cách gọi `pay`.
+
+### Khi áp dụng
+
+Tách chọn nhà cung cấp khỏi logic đặt đơn. Một adapter có thể chuyển mã lỗi hay dữ liệu riêng của SDK về kiểu chung. Phép tính phí thuần và hành động thu tiền có I/O có thể thuộc hai hợp đồng riêng.
+
+Trong hệ thật, timeout có thể là chưa biết tiền đã bị trừ hay chưa. Gộp mọi kết quả chưa rõ vào DECLINED có thể làm retry sai. Định nghĩa kết quả đó riêng và chọn cách đối soát hoặc gửi lại an toàn.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Khi thay bên thanh toán, checkout có cần biết mã lỗi riêng của họ không?
+
+**Đáp án.** Không nếu adapter ánh xạ đúng vào các kết quả đã thỏa thuận và không làm mất thông tin cần quyết định.
+
+## Tình huống thực tế
+
+Cửa hàng đổi nhà cung cấp thanh toán cho một thị trường, nhưng màn hình checkout vẫn xử lý cùng hai kết quả nghiệp vụ.
 
 ## Thực hành
 

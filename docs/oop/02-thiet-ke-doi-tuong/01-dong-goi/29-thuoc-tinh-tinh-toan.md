@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Giá trị tính được từ bản ghi nguồn có thể tính khi đọc để tránh đồng bộ hai bộ dữ liệu.
+Bảng công có ca sáng 90 phút và ca chiều 60 phút. Ca sáng bị nhập nhầm.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Ban đầu tổng là 150 phút.
+2. **Xử lý.** Sửa số phút của ca sáng từ 90 thành 30. Khi đọc tổng, chương trình cộng lại các ca đang có.
+3. **Kết quả.** Tổng mới là 30 + 60 = 90 phút.
+
+**Hiểu theo cách này.** Thuộc tính tính toán lấy kết quả từ dữ liệu gốc. Ở đây ta cập nhật ca làm, không cập nhật một ô tổng riêng.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Hai ca 90 và 60 phút"] --> B["Sửa ca sáng còn 30"]
+    B --> C["Tổng đọc lại là 90"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Tính tổng phút từ dữ liệu ca và kiểm tra tổng tự phản ánh vi
 
 ## Lý thuyết
 
-Computed property lấy giá trị từ các trường nguồn khi caller đọc. Bảng công có từng ca và số phút của ca, do đó tổng được xác định bởi các bản ghi hiện có. Dùng khóa ca cho phép cập nhật đúng một ca.
+### Hiểu thuật ngữ qua ví dụ
 
-Map lưu một giá trị cho mỗi mã ca. Khi sửa 90 phút thành 30, phép tính tổng duyệt giá trị mới ngay lần đọc tiếp theo. Tổng trả về `long` dù số phút từng ca là `int` để có phạm vi lớn hơn.
+Bảng công có hai ca 90 và 60 phút, nên tổng 150 là kết quả tính từ hai ca. **Thuộc tính tính toán** là giá trị được suy ra từ dữ liệu gốc. Ở đây ca làm là dữ liệu gốc.
 
-Tính mỗi lần đọc có chi phí theo số ca. Nếu tổng cần được đọc rất thường xuyên, cache hoặc lưu tổng có thể hợp lý, nhưng phải xác định cách cập nhật và kiểm nhất quán khi thêm, sửa hoặc xóa dữ liệu nguồn.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Một giá trị dẫn xuất có thể được tính khi đọc, cache trong đối tượng, hoặc materialize ở kho dữ liệu. Mỗi lựa chọn đổi chi phí. Tính theo n ca tốn O(n) mỗi lần đọc nhưng không có cache cần làm mới. Tổng lưu sẵn đọc nhanh nhưng phải sửa đúng ở mọi đường ghi.
+Sơ đồ sửa ca 90 thành 30 rồi đọc tổng mới. `totalMinutes()` cộng lại 30 và 60, cho 90. Không có một trường tổng riêng cần nhớ sửa thủ công.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Nếu chấm công đọc tổng rất thường xuyên, có thể lưu tổng theo tháng và cập nhật cùng transaction với thêm, sửa, xóa ca. Khi cho phép thay một ca, cập nhật tổng phải trừ bản cũ rồi cộng bản mới. Thuộc tính có ràng buộc làm tròn nên tính theo đơn vị đã thống nhất.
+Nếu tính khi đọc, mỗi lần cần đi qua n ca. Nếu đọc rất thường xuyên và tính tốn chi phí, có thể lưu tổng cập nhật sẵn. Khi đó thêm, sửa và xóa ca đều phải cập nhật tổng theo cùng quy tắc.
+
+Khi thay 90 bằng 30, tổng lưu sẵn phải lấy 150 − 90 + 30, không cộng thêm 30 như thêm ca mới. Nếu dùng database, lưu ca và tổng trong cùng giao dịch nếu cả hai phải cùng đúng ngay lập tức.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Ca sáng 90 và chiều 60, sửa sáng thành 30. Tổng lưu sẵn nên cập nhật thế nào?
+**Câu hỏi.** Có nên lưu tổng sẵn chỉ vì phép cộng dùng vòng lặp không?
 
-**Đáp án.** Tổng mới là 150 − 90 + 30 = 90. Cộng 30 trực tiếp sẽ tính ca sáng hai lần.
+**Đáp án.** Chưa chắc. Cân nhắc tần suất đọc và chi phí thật, rồi tính cả công sức giữ tổng đồng bộ với dữ liệu gốc.
 
 ## Tình huống thực tế
 

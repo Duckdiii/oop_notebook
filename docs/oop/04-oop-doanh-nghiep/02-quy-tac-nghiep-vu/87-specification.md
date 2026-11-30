@@ -2,39 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Dùng điều kiện có tên để kết hợp và giải thích kết quả. Nếu có phiên bản truy vấn, cần kiểm tra nhất quán với quy tắc miền.
+Nhân viên hỏi vì sao một đơn không được ưu đãi: thiếu tiền, sai vùng hay cả hai?
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Đặt tên từng điều kiện đủ ưu đãi, trả được lý do trượt và kiểm hai cách lọc cho cùng nhóm khách hợp lệ.
+1. **Bắt đầu.** Đưa hồ sơ chưa đủ mức tiền và sai vùng vào Eligibility.
+2. **Xử lý.** Chạy hai điều kiện có tên. Mỗi điều kiện không đạt góp một mã vào danh sách.
+3. **Kết quả.** Nhận MINIMUM và REGION. Lối lọc đủ điều kiện dùng chung các quy tắc đó.
 
-## Lý thuyết
-
-Specification biểu diễn một tiêu chí có thể kiểm trên ứng viên, ví dụ mức tiền tối thiểu. Đặt tên hoặc mã cho điều kiện giúp tái sử dụng và giải thích kết quả. Có thể kết hợp các điều kiện bằng AND, OR hoặc NOT khi ngữ nghĩa rõ ràng.
-
-Ví dụ `Eligibility` gom nhiều predicate. Một đường kiểm có đạt tất cả điều kiện không, đường kia trả mã của điều kiện không đạt. Hai câu hỏi dựa trên cùng bộ rule, giảm khả năng bộ lọc và lời giải thích nói khác nhau.
-
-Nếu đẩy truy vấn xuống SQL, predicate Java thường cần một biểu diễn hoặc mapper khác. Dùng fixture với null, biên số tiền và tổ hợp điều kiện để kiểm hai triển khai cùng nghĩa. Đo hiệu năng trước khi lọc toàn bộ bản ghi ở bộ nhớ.
-
-### Cơ chế và hợp đồng
-
-Specification có thể biểu diễn quy tắc có tên, kết hợp bằng phép logic và giải thích vì sao ứng viên trượt. Kiểm `đủ mức AND đúng vùng` khác với `đủ mức OR đúng vùng`. Nếu trả lỗi đầy đủ, bản giải thích phải theo đúng cách kết hợp, nhất là nhánh OR chỉ cần một điều kiện đạt.
-
-### Đối chiếu thiết kế
-
-Khi dùng cùng luật ở màn hình, job và truy vấn, giữ một mô hình biểu diễn hoặc đối chiếu các bản cài đặt. SQL dùng logic ba giá trị với null, còn predicate Java thường chỉ trả boolean. Dùng fixture ở đúng mốc và với dữ liệu thiếu để xác nhận hai bên chọn cùng tập.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Mức tối thiểu là 100 và rule dùng `>=`. Fixture nào phân biệt việc một nơi viết nhầm `>`?
-
-**Đáp án.** Bản ghi đúng 100 và thỏa các điều kiện còn lại. Nó phải được chọn ở mọi lối lọc.
-
-Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
-
-## Tình huống thực tế
-
-Nhóm bán hàng lọc đơn đủ ưu đãi theo mức tiền và vùng giao. Tổng đài cũng cần biết điều kiện nào khiến một đơn bị loại.
+**Hiểu theo cách này.** Specification gom điều kiện nghiệp vụ thành phép kiểm có thể đặt tên, kết hợp và giải thích.
 
 ## Sơ đồ minh họa
 
@@ -47,6 +23,40 @@ flowchart TD
     E -->|isSatisfiedBy| B["Mọi rule đều đạt?"]
     E -->|violations| V["Lấy mã của các rule không đạt"]
 ```
+
+## Mục tiêu học
+
+Đặt tên từng điều kiện đủ ưu đãi, trả được lý do trượt và kiểm hai cách lọc cho cùng nhóm khách hợp lệ.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Specification là một điều kiện nghiệp vụ có tên và có thể tái sử dụng. Quy tắc `MINIMUM` kiểm tra ngưỡng tối thiểu. `REGION` kiểm tra khu vực. Chúng trả lời một ứng viên có thỏa từng tiêu chí hay không.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Theo sơ đồ, cùng điều kiện đi vào luồng lọc và đường giải thích lý do. Với hai quy tắc ghép bằng AND, ứng viên thiếu điều kiện khu vực bị loại và nhận lý do `REGION`. Tên lý do chỉ tới đúng phép kiểm tra đã thất bại.
+
+### Khi áp dụng
+
+AND yêu cầu mọi điều kiện đúng. OR yêu cầu ít nhất một điều kiện đúng. Khi giải thích kết quả của OR, chỉ báo lý do từ chối khi cả nhóm thất bại, dù một nhánh đơn lẻ có thể sai trong lần đạt.
+
+Nếu chuyển điều kiện từ Java sang SQL, đối chiếu các trường hợp rỗng, biên và quy tắc so chữ. SQL có trạng thái chưa biết khi so với `NULL`, nên hai bộ lọc cần được thử cùng dữ liệu.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Lọc và giải thích lý do dùng cùng specification có ích gì?
+
+**Đáp án.** Cả hai đánh giá cùng quy tắc. Khi đổi ngưỡng hay vùng, kết quả và lý do được cập nhật cùng nhau.
+
+Đọc thêm. [DDD Reference của Eric Evans](https://www.domainlanguage.com/ddd/reference/)
+
+## Tình huống thực tế
+
+Nhóm bán hàng lọc đơn đủ ưu đãi theo mức tiền và vùng giao. Tổng đài cũng cần biết điều kiện nào khiến một đơn bị loại.
 
 ## Thực hành
 

@@ -2,37 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Xác định ai yêu cầu thay đổi và dữ liệu nào đổi cùng nhau. Thuế, định dạng và gửi hóa đơn thường có lịch thay đổi riêng.
+Kế toán muốn đổi cách tính tiền. Nhóm giao diện chỉ muốn đổi tên nhãn hiển thị.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Chạy cùng kiểm thử tổng tiền trước và sau khi tách định dạng hóa đơn, rồi đổi nhãn mà không ảnh hưởng phép tính.
+1. **Bắt đầu.** Hóa đơn có các dòng tổng cộng 70.
+2. **Xử lý.** Để Invoice tính tổng, còn render chọn nhãn Amount để in cùng số đó.
+3. **Kết quả.** Văn bản đổi thành Amount: 70. Tổng tiền vẫn là 70.
 
-## Lý thuyết
-
-Single Responsibility Principle xét lý do thay đổi, thường xuất phát từ nhóm nghiệp vụ khác nhau. Tổng tiền thay đổi khi cách định giá hoặc thuế đổi. Cách trình bày thay đổi theo nhu cầu giao diện hoặc định dạng xuất.
-
-Đặt phép tính trong `Invoice` và chuyển việc tạo chuỗi sang hàm render. Phần trình bày lấy tổng qua API của hóa đơn. Nhờ vậy, đổi nhãn không ảnh hưởng công thức, còn sửa công thức có thể được kiểm với dữ liệu dòng hàng.
-
-Dùng test cũ làm tiêu chuẩn trước khi tách. Tránh đếm số phương thức để quyết định trách nhiệm, vì nhiều phương thức có thể cùng bảo vệ một bất biến. Tách khi hai nhóm thay đổi có thể tiến hóa độc lập.
-
-### Cơ chế và hợp đồng
-
-Khi xét trách nhiệm, hỏi ai yêu cầu thay đổi và một thay đổi kéo theo những gì. Thuế do quy định tài chính, bố cục do nhóm hiển thị. Một application service có thể điều phối cả hai mà vẫn có một mục đích nếu chi tiết phép tính và trình bày thuộc cộng tác viên riêng.
-
-### Đối chiếu thiết kế
-
-Kiểm bằng hai thay đổi thử. Đổi nhãn Total thành Amount không đổi số tính. Đổi chính sách tiền không đổi cách trình bày. Khi hai thao tác luôn cùng bảo vệ một bất biến, giữ chúng gần nhau. Việc tách lớp chỉ vì thấy nhiều dòng có thể làm quy tắc phải nhảy qua nhiều lớp khó đọc.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Một hàm phát hành hóa đơn gọi tính tiền và render có tự động vi phạm SRP không?
-
-**Đáp án.** Không. Nếu hàm chỉ điều phối use case, trách nhiệm quyết định thuế và định dạng có thể nằm riêng và thay đổi độc lập.
-
-## Tình huống thực tế
-
-Bộ phận kế toán đổi quy tắc thuế, còn nhóm giao diện đổi câu hiển thị trên hóa đơn. Hai thay đổi cần được triển khai độc lập.
+**Hiểu theo cách này.** Single Responsibility là gom phần việc có cùng lý do thay đổi. Tính tiền và trình bày có thể đổi độc lập.
 
 ## Sơ đồ minh họa
 
@@ -45,6 +23,38 @@ flowchart LR
     N["Nhãn hiển thị"] --> R
     R --> T["Văn bản hóa đơn"]
 ```
+
+## Mục tiêu học
+
+Chạy cùng kiểm thử tổng tiền trước và sau khi tách định dạng hóa đơn, rồi đổi nhãn mà không ảnh hưởng phép tính.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Hóa đơn có hai việc dễ lẫn vào nhau. Tính tổng 70 là áp dụng quy tắc tiền. In chữ `Amount` là chọn cách trình bày. SRP, nguyên tắc một trách nhiệm, yêu cầu đặt những phần có cùng lý do thay đổi gần nhau. Người sửa mẫu in và người sửa cách tính thuế có thể làm việc độc lập.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Theo hai nhánh của sơ đồ, đọc phần tính tổng trước rồi nhìn nơi kết quả được chuyển sang bộ trình bày. Đổi nhãn hiển thị thì luồng tính vẫn cho 70. Nếu sửa trình bày mà tổng đổi theo, hãy tìm chỗ hai việc đang dùng chung một đoạn xử lý.
+
+### Khi áp dụng
+
+Với `Invoice`, giữ phép cộng và quy tắc về tiền ở mô hình tính toán. Bộ trình bày lấy kết quả đã tính để tạo chuỗi, nên có thể thử riêng hai đầu ra: số và văn bản.
+
+Xác định trách nhiệm bằng yêu cầu thay đổi. Một lớp có nhiều phương thức vẫn có thể cùng chịu trách nhiệm về cách tính hóa đơn. Tách theo từng phương thức sẽ khiến một quy tắc bị rải ở nhiều nơi.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Khi đổi chữ hiển thị thành `Amount`, kiểm tra gì?
+
+**Đáp án.** Tổng vẫn là 70 và chuỗi mới có nhãn mong muốn.
+
+## Tình huống thực tế
+
+Bộ phận kế toán đổi quy tắc thuế, còn nhóm giao diện đổi câu hiển thị trên hóa đơn. Hai thay đổi cần được triển khai độc lập.
 
 ## Thực hành
 

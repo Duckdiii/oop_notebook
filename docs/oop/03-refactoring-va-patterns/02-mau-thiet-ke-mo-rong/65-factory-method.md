@@ -2,37 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Trong mẫu GoF, lớp cha giao việc chọn kiểu sản phẩm cho hook mà subtype có thể cài đặt. Static factory có tên là một kỹ thuật khởi tạo riêng.
+Ứng dụng nhập cả file văn bản lẫn CSV. Mỗi loại cần một cách đọc riêng.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Đặt bước dùng reader trong lớp cơ sở và dùng factory method override để thay reader theo loại importer.
+1. **Bắt đầu.** Gọi importDocument() trên CsvImporter hoặc TextImporter.
+2. **Xử lý.** Phần xử lý chung gọi createReader(). Lớp cụ thể chọn bộ đọc rồi phần chung xử lý kết quả.
+3. **Kết quả.** Cả hai ví dụ lấy được first, nhưng dùng reader khác nhau.
 
-## Lý thuyết
-
-Trong mẫu Factory Method, lớp cơ sở giữ quy trình cần một sản phẩm trừu tượng và giao việc chọn cài đặt cho một phương thức lớp con có thể override. `Importer` gọi `createReader()`, rồi chỉ biết sản phẩm qua `DocumentReader`.
-
-CSV và văn bản đều đi qua `importDocument`. Subclass chọn reader, còn thứ tự đọc và chuẩn hóa nằm ở lớp cơ sở. [Bài 13](../../01-nen-tang/03-quan-he-va-tap-hop/13-static-factory-co-ten.md) dùng static factory, một phương thức tạo có tên. Factory Method ở đây dựa vào dispatch của instance.
-
-Nếu cần đổi reader lúc chạy hoặc kiểu importer không có quan hệ kế thừa tự nhiên, có thể nhận reader qua constructor. Ví dụ CSV đơn giản chỉ tách trường không có dấu quote. Dữ liệu CSV đầy đủ cần bộ phân tích đúng chuẩn.
-
-### Cơ chế và hợp đồng
-
-Phân biệt ba cách tạo. Static factory gọi bằng tên kiểu và có thể kiểm, đặt tên hoặc trả phiên bản có sẵn. Simple factory chọn kiểu từ input hay cấu hình. Factory Method theo GoF để creator lớp cơ sở gọi hook có thể override để lấy một sản phẩm qua interface.
-
-### Đối chiếu thiết kế
-
-Notebook minh họa GoF với Importer và Reader. Bài nguồn mở rộng lý do gom logic tạo theo mã thanh toán, phù hợp với factory có tên hoặc simple factory tùy cài đặt. Nếu có đối số gây lỗi, validate ở ranh giới tạo. Nếu các biến thể chỉ đổi parser, tiêm parser qua constructor là một lựa chọn ít lớp hơn.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Một `static createReader(format)` có tự động là mẫu Factory Method của GoF không?
-
-**Đáp án.** Không. Nó là một phương thức tạo static, có thể là simple factory. Mẫu GoF ở bài có creator gọi hook mà subtype override.
-
-## Tình huống thực tế
-
-Hệ thống nhập danh mục cần giữ cùng bước xử lý phần dữ liệu đầu tiên cho tệp văn bản và CSV đơn giản.
+**Hiểu theo cách này.** Factory Method giao việc tạo một thành phần cho lớp con. Lớp cha giữ cách dùng thành phần đó.
 
 ## Sơ đồ minh họa
 
@@ -59,6 +37,40 @@ classDiagram
     Importer <|-- TextImporter
     Importer ..> DocumentReader : dùng sản phẩm qua interface
 ```
+
+## Mục tiêu học
+
+Đặt bước dùng reader trong lớp cơ sở và dùng factory method override để thay reader theo loại importer.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Factory Method là một điểm tạo đối tượng trong quy trình mà lớp con có thể cung cấp. `Importer` biết các bước nhập dữ liệu. `CsvImporter` và `TextImporter` quyết định cần bộ đọc nào thông qua `createReader()`.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Đọc từ quy trình ở `Importer` đến lời gọi `createReader()`, rồi nhìn hai nhánh override. Mỗi nhánh tạo bộ đọc phù hợp với định dạng. Luồng nhập sau đó dùng bộ đọc qua hợp đồng chung, và cả hai ví dụ đều đọc được mục đầu tiên.
+
+### Khi áp dụng
+
+Phương thức tạo là điểm thay thế duy nhất mà luồng nhập cần. Khi thêm định dạng, lớp con cung cấp bộ đọc, còn mã duyệt và xử lý dữ liệu dùng chung ở lớp cha.
+
+Một phương thức tĩnh như `of(...)` cũng là cách tạo đối tượng. Điểm riêng của Factory Method trong bài là luồng có sẵn gọi một phương thức được lớp con cài đặt. Nếu ứng dụng chỉ cần chọn một bộ đọc từ cấu hình, một bảng tra hoặc đối tượng factory có thể đủ.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** CSV và văn bản khác nhau ở đâu trong luồng?
+
+**Đáp án.** Chúng chọn bộ đọc khác nhau qua `createReader()` rồi đi tiếp qua quy trình nhập chung.
+
+Xem liên hệ. [Bài 13](../../01-nen-tang/03-quan-he-va-tap-hop/13-static-factory-co-ten.md).
+
+## Tình huống thực tế
+
+Hệ thống nhập danh mục cần giữ cùng bước xử lý phần dữ liệu đầu tiên cho tệp văn bản và CSV đơn giản.
 
 ## Thực hành
 

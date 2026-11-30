@@ -2,7 +2,24 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Clock cung cấp thời điểm theo lịch. Đo khoảng chạy cần một nguồn thời gian đơn điệu như System.nanoTime.
+Bạn cần kiểm vé hết hạn và đo mất bao lâu để xử lý. Đó là hai câu hỏi về thời gian khác nhau.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Cố định đồng hồ lúc trước hạn một giây hoặc đúng hạn.
+2. **Xử lý.** Dùng Clock để so giờ vé. Dùng nguồn số đếm đơn điệu riêng để đo khoảng thời gian.
+3. **Kết quả.** Trước hạn vé hợp lệ, đúng hạn thì hết hạn. Bộ đếm tăng 25 cho kết quả đo 25.
+
+**Hiểu theo cách này.** Đồng hồ lịch nói “lúc nào?”. Nguồn đơn điệu giúp trả lời “đã qua bao lâu?”.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Cần dùng thời gian để làm gì?"]
+    A -->|Kiểm lúc hết hạn| B["Clock: mốc trước hoặc đúng hạn"]
+    A -->|Đo đã qua bao lâu| C["Nguồn đơn điệu: lấy hiệu hai lần đọc"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +27,27 @@ Chọn Clock cho thời điểm lịch và nguồn tick đơn điệu cho thời
 
 ## Lý thuyết
 
-Wall clock biểu diễn thời điểm theo lịch và có thể bị chỉnh khi đồng bộ giờ. Nguồn đơn điệu dùng để đo số thời gian đã trôi qua trong một tiến trình. Hai loại giải quyết hai câu hỏi khác nhau.
+### Hiểu thuật ngữ qua ví dụ
 
-Vé so instant hiện tại với hạn qua `Clock`. Đo thời lượng dùng hiệu của hai giá trị `System.nanoTime()` đọc từ cùng nguồn. Giá trị thô của `nanoTime` không biểu diễn ngày giờ và không nên lưu như timestamp.
+Đồng hồ thời điểm trả lời câu hỏi bây giờ là lúc nào, ví dụ vé đã đến hạn chưa. Đồng hồ đơn điệu trả lời từ lúc bắt đầu đã trôi qua bao lâu. Hai câu hỏi khác nhau vì đồng hồ hệ thống có thể được chỉnh trong lúc đang đo.
 
-Test hạn dùng `Clock.fixed` để chọn mốc sát ranh giới. Test thời lượng truyền nguồn tick giả để mô phỏng công việc tăng 25 đơn vị. Cách này tránh chờ thật và cho kết quả tất định.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Wall clock trả lời thời điểm đặt trên lịch, còn nguồn elapsed time trả lời bao lâu đã qua. `Instant` so hạn trên trục chung. `LocalDate` phụ thuộc zone. `System.nanoTime` chỉ có nghĩa khi lấy chênh trong cùng JVM, không thể biến thành ngày giờ.
+Lần theo hai nhánh của sơ đồ. Nhánh thời điểm so thời gian hiện tại với hạn. Trước hạn còn hiệu lực, ngay tại hạn hết hiệu lực theo quy tắc bài. Nhánh đo độ trễ lấy tick sau trừ tick trước, thu được 25 đơn vị tick.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Dùng `Clock.fixed` kiểm trước hạn, đúng hạn, sau hạn. Với timer giả, cho tick tăng đúng 25 để không phải ngủ. Thay đổi giờ hệ thống hoặc daylight saving có thể đổi phép tính theo calendar. Nếu quy tắc là trong 24 giờ thì phải phân biệt với hết ngày hôm sau tại một zone.
+Truyền `Clock` vào mã cần biết thời điểm giúp bài kiểm tra đứng tại một thời khắc cố định và thử chính xác mốc hết hạn. Giữ rõ đơn vị cho phép đo thời lượng.
+
+Dùng nguồn tick đơn điệu như `System.nanoTime()` để tính độ chênh trong cùng tiến trình. Giá trị tuyệt đối của tick không phải dấu thời gian để hiển thị hoặc lưu thành ngày giờ.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Điều kiện dùng 30 giây timeout nên dựa trực tiếp vào ngày giờ của hệ thống không?
+**Câu hỏi.** Muốn thử đúng khoảnh khắc vé hết hạn, dùng nguồn nào?
 
-**Đáp án.** Dùng chênh lệch từ nguồn đơn điệu để đo khoảng thời gian. Dùng Clock để xác định hạn theo lịch nếu đó là yêu cầu nghiệp vụ.
+**Đáp án.** Dùng `Clock` được cố định ở thời điểm bằng hạn. Tick dùng để đo khoảng thời gian.
 
 Đọc thêm. [Tài liệu Clock của Java 17](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html) · [Tài liệu System.nanoTime của Java 17](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/System.html#nanoTime%28%29)
 

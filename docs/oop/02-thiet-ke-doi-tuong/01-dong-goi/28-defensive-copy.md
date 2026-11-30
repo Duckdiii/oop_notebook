@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-List.copyOf tạo snapshot cấu trúc. Phần tử mutable vẫn có thể phải sao chép riêng.
+Giám thị đã nhận danh sách có An, nhưng điều phối viên đổi danh sách nguồn thành Binh.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Tạo Roster từ danh sách có An.
+2. **Xử lý.** Roster dùng List.copyOf để giữ bản chụp cấu trúc. Member ở bài cũng là giá trị bất biến.
+3. **Kết quả.** Sửa danh sách nguồn vẫn không đổi roster. Thử xóa trực tiếp qua danh sách trả về cũng bị chặn.
+
+**Hiểu theo cách này.** Defensive copy là sao tại ranh giới để người khác không sửa dữ liệu nội bộ qua tham chiếu cũ.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Danh sách nguồn có An"] --> B["Tạo roster rồi đổi nguồn"]
+    B --> C["Roster vẫn có An"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Sao chép danh sách khi tạo roster và kiểm tra việc thay phần tử tro
 
 ## Lý thuyết
 
-Defensive copy tách dữ liệu người gọi đang sở hữu khỏi trạng thái lớp cần bảo vệ. Sao ở đầu vào chặn các thay đổi tiếp theo trên danh sách gốc. Trả bản chỉ đọc hoặc bản sao ở đầu ra chặn caller ghi trực tiếp.
+### Hiểu thuật ngữ qua ví dụ
 
-`List.copyOf` chỉ sao cấu trúc. Ví dụ dùng `Member` dạng record chứa `String`, nên cả phần tử cũng bất biến. Nếu mỗi phần tử có trường sửa được, hai danh sách vẫn có thể nhìn thấy cùng thay đổi qua cùng tham chiếu.
+Bạn đưa danh sách chứa An cho giám thị, rồi sửa file nguồn thành Binh. **Defensive copy** là sao dữ liệu tại ranh giới để việc sửa bản nguồn không tự động sửa dữ liệu đã giao cho bên khác.
 
-Với roster cần giữ đúng danh sách khi chốt, hãy kiểm cả thao tác thay phần tử ở nguồn và sửa danh sách trả ra. Nếu số lượng phần tử lớn, cân nhắc chụp ở đúng ranh giới thay vì sao lại mỗi lần đọc.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Quyền sửa có thể lọt qua alias dù field riêng và final. Có hai cửa: danh sách được caller truyền vào và danh sách lớp trả ra. Cắt alias tại đầu vào nếu cần snapshot, rồi chỉ công bố cấu trúc không sửa được hoặc truy vấn theo mục đích tại đầu ra.
+Sơ đồ đi từ danh sách An qua lúc tạo Roster, rồi cho thấy roster vẫn có An sau khi nguồn đổi. `List.copyOf` chụp cấu trúc danh sách và chặn caller sửa qua bản trả về.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Một shallow copy sao các vị trí nhưng giữ tham chiếu phần tử. Nếu roster giữ `Member` mutable và caller sửa tên qua một tham chiếu cũ, một `List.copyOf` vẫn thấy tên mới. Deep copy không phải luôn cần, nhưng lựa chọn phần tử bất biến phải khớp cam kết chụp dữ liệu.
+Một trường `private final List` vẫn có thể giữ danh sách mutable. `final` chặn gán sang danh sách khác nhưng không chặn xóa phần tử. Cần nghĩ cả phía dữ liệu đi vào và phía kết quả đi ra.
+
+Sao danh sách vẫn giữ cùng tham chiếu tới từng Member. Trong bài, Member chứa String và không sửa được nên phù hợp. Nếu Member có tên sửa được, phải sao riêng giá trị cần chụp hoặc dùng snapshot không thay đổi.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Một danh sách immutable chứa `StringBuilder` có được xem là snapshot bất biến hoàn toàn không?
+**Câu hỏi.** Có nên sao toàn bộ dữ liệu con trong mọi lần gọi không?
 
-**Đáp án.** Không. Danh sách không thay vị trí được, nhưng nội dung từng builder có thể bị sửa qua alias.
+**Đáp án.** Chỉ sao đủ để giữ hợp đồng. Nếu dữ liệu con đã bất biến, chia sẻ nó không làm bản chụp bị đổi.
 
 Đọc thêm. [Tài liệu List.copyOf của Java 17](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html#copyOf%28java.util.Collection%29)
 

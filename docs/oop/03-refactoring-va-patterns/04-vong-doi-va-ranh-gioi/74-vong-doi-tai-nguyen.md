@@ -2,39 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Đóng tài nguyên cả khi thao tác chính ném lỗi. try-with-resources gắn trách nhiệm đóng với phạm vi sử dụng.
+Job đang đọc tệp thì gặp lỗi. Tệp vẫn phải được đóng.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Dùng try-with-resources và chứng minh close được gọi đúng một lần khi xử lý ném lỗi.
+1. **Bắt đầu.** Tạo tài nguyên thử nghiệm rồi đưa vào try-with-resources.
+2. **Xử lý.** consume() ném lỗi. Java gọi close() khi rời phạm vi dùng tài nguyên.
+3. **Kết quả.** Bên gọi vẫn nhận lỗi đọc và bộ đếm đóng bằng 1.
 
-## Lý thuyết
-
-Tài nguyên như tệp, socket hoặc kết nối cần được giải phóng khi phạm vi sử dụng kết thúc. Java cho `AutoCloseable` đi cùng try-with-resources. `close()` cũng chạy khi phần thân ném ngoại lệ.
-
-Nếu có nhiều tài nguyên, Java đóng theo thứ tự ngược với lúc mở. Nếu thân try và close cùng ném lỗi, lỗi từ thân try là lỗi chính và lỗi đóng được đính kèm dưới dạng suppressed exception.
-
-Bài dùng tài nguyên giả đếm close để kiểm nhánh lỗi mà không cần tệp thật. Khi hàm nhận tài nguyên từ caller, xác định rõ bên nào sở hữu việc đóng. Tránh đóng một tài nguyên mà bên gọi còn cần sử dụng.
-
-### Cơ chế và hợp đồng
-
-Quyền sở hữu quyết định nơi đóng tài nguyên. Biến khai báo trong try-with-resources sẽ được đóng sau phần thân, theo thứ tự ngược nếu có nhiều tài nguyên. Nếu mở tài nguyên thứ hai lỗi, tài nguyên đầu đã mở vẫn được đóng. Cách này giữ vòng đời ngay cạnh nơi sử dụng.
-
-### Đối chiếu thiết kế
-
-Khi lỗi đọc và lỗi đóng xảy ra cùng lúc, Java giữ lỗi đọc làm chính và lỗi đóng nằm trong danh sách suppressed. Test với fake có thể đo số lần đóng, thứ tự và lỗi bị báo. Với tài nguyên được caller quản lý, chỉ đóng nếu API nói đã chuyển giao quyền sở hữu.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Nếu thân try ném lỗi, close có bị bỏ qua không?
-
-**Đáp án.** Không với tài nguyên đã khởi tạo trong try-with-resources. Java vẫn chạy close và giữ lỗi chính theo quy tắc suppressed.
-
-Đọc thêm. [Đặc tả Java 17 về try-with-resources](https://docs.oracle.com/javase/specs/jls/se17/html/jls-14.html#jls-14.20.3)
-
-## Tình huống thực tế
-
-Job nhập tệp gặp bản ghi lỗi ở giữa. Tệp cần được đóng để lần chạy sau và tiến trình khác vẫn mở được nó.
+**Hiểu theo cách này.** Vòng đời tài nguyên gồm mở, sử dụng và giải phóng. Try-with-resources gắn việc đóng với phạm vi sử dụng.
 
 ## Sơ đồ minh họa
 
@@ -52,6 +28,40 @@ sequenceDiagram
     R-->>U: Đã đóng một lần
     U-->>C: Truyền lỗi consume ban đầu
 ```
+
+## Mục tiêu học
+
+Dùng try-with-resources và chứng minh close được gọi đúng một lần khi xử lý ném lỗi.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Một tài nguyên như tệp hoặc kết nối thường cần được đóng. Trong Java, `try-with-resources` gọi `close()` cho mỗi tài nguyên `AutoCloseable` đã mở thành công khi thoát khối, kể cả khi việc xử lý ném lỗi.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Theo sơ đồ, nhánh thành công và nhánh ném lỗi đều đi qua bước đóng. Ví dụ vẫn ghi nhận một lần đóng dù bên trong khối bị lỗi. Thử quan sát cả lỗi trả ra lẫn số lần tài nguyên được đóng.
+
+### Khi áp dụng
+
+Khai báo nhiều tài nguyên thì Java đóng theo thứ tự ngược với lúc khai báo. Nếu thân khối ném lỗi rồi `close()` cũng lỗi, lỗi thân khối được ném chính và lỗi đóng nằm trong `getSuppressed()`.
+
+Giữ phạm vi khối vừa đủ cho thao tác cần tài nguyên. Nếu một phương thức nhận tài nguyên đã mở từ chỗ khác, cần xác định ai là bên chịu trách nhiệm đóng để tránh đóng quá sớm.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Thân khối ném lỗi thì `close()` có chạy không?
+
+**Đáp án.** Có, nếu tài nguyên đó đã được tạo thành công và được quản lý bởi `try-with-resources`.
+
+Đọc thêm. [Đặc tả Java 17 về try-with-resources](https://docs.oracle.com/javase/specs/jls/se17/html/jls-14.html#jls-14.20.3)
+
+## Tình huống thực tế
+
+Job nhập tệp gặp bản ghi lỗi ở giữa. Tệp cần được đóng để lần chạy sau và tiến trình khác vẫn mở được nó.
 
 ## Thực hành
 

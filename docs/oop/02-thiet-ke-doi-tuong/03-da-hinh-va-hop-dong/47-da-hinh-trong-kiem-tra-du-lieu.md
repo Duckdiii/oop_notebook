@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Mỗi quy tắc có thể trả lỗi có mã, rồi lớp điều phối kết hợp các kết quả theo thứ tự công bố.
+Một đơn vừa rỗng vừa có dữ liệu dòng hỏng. Nhân viên muốn thấy cả hai lỗi một lượt.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Tạo dữ liệu OrderInput có danh sách dòng trống và có dòng hỏng.
+2. **Xử lý.** Chạy từng Rule. Mỗi rule kiểm một điều rồi trả vi phạm nếu có.
+3. **Kết quả.** Bộ kiểm gom các mã lỗi theo thứ tự. Đơn hợp lệ trả danh sách lỗi rỗng.
+
+**Hiểu theo cách này.** Chia luật thành các đối tượng nhỏ giúp dùng lại cùng cách gọi, dù mỗi luật kiểm nội dung khác nhau.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Đơn rỗng và dòng hỏng"] --> B["Chạy từng rule"]
+    B --> C["Gom đủ các mã lỗi"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Viết nhiều Rule độc lập và xác nhận kết quả lỗi giữ thứ t
 
 ## Lý thuyết
 
-Đa hình có thể tổ chức kiểm tra dữ liệu theo từng `Rule`. Mỗi rule chấp nhận cùng kiểu đầu vào và trả một vi phạm có thể vắng mặt. Bộ điều phối duyệt các rule thay vì nhúng tất cả điều kiện vào một phương thức.
+### Hiểu thuật ngữ qua ví dụ
 
-Bài dùng danh sách có thứ tự và gom các vi phạm. Chế độ gom hết giúp caller sửa nhiều lỗi trong một lượt. Chế độ dừng ở lỗi đầu có thể phù hợp khi rule sau phụ thuộc dữ liệu đã qua bước kiểm trước.
+Đơn vừa rỗng vừa có một dòng nhập hỏng. Ta muốn trả cả hai lý do. **Rule** là một phép kiểm riêng. **Bộ gom lỗi** gọi các rule, lấy mã vi phạm và quyết định trả hết hay dừng ở lỗi đầu.
 
-Giữ rule thuần để chạy riêng và tránh việc thứ tự vô tình thay đổi dữ liệu. Quy tắc có phụ thuộc cần ghi rõ tiền điều kiện hoặc gom thành một bước. Mã lỗi ổn định giúp caller ánh xạ sang thông báo theo ngôn ngữ.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Một danh sách rule nhỏ tạo chỗ mở rộng khi điều kiện độc lập, có thể lắp theo use case. Mỗi rule phát hiện một vi phạm và trả mã thay vì in ra hoặc tự ghi dữ liệu. Bộ điều phối quyết định trình tự và chiến lược gom lỗi.
+Sơ đồ đưa OrderInput qua từng rule rồi gom mã. Rule thứ nhất thấy danh sách rỗng. Rule thứ hai thấy dòng hỏng. Với đầu vào tốt, cả hai không trả vi phạm và kết quả là danh sách rỗng.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Nếu rule kiểm tổng chỉ hợp lệ sau khi mọi giá được parse, không nên chạy nó trên số liệu lỗi. Chia bước xác thực cấu trúc và bước luật miền. Với vài điều kiện bắt buộc và ổn định, những if trực tiếp có thể rõ hơn registry nhiều lớp.
+Đa hình cho phép những rule khác nhau chạy qua cùng hàm. Giữ rule chỉ đọc dữ liệu và trả kết quả. Nếu rule tính tổng cần dữ liệu số đã đọc hợp lệ, tách kiểm cấu trúc để nó không chạy trên dữ liệu lỗi.
+
+Một vài điều kiện ổn định có thể viết bằng if trực tiếp. Chia nhỏ thành các Rule có ích khi cần lắp theo use case, đổi từng quy tắc hoặc giải thích lỗi rõ. Giữ mã lỗi ổn định để giao diện ánh xạ thông báo.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Thêm một rule mới có cần cập nhật mọi màn hình không?
+**Câu hỏi.** Gom hết lỗi có luôn tốt hơn dừng ở lỗi đầu không?
 
-**Đáp án.** Không nếu các màn hình đã dùng tập rule phù hợp và cùng hiểu mã lỗi. Nếu màn hình hiển thị thông báo theo mã, cần bổ sung ánh xạ cho lỗi mới.
+**Đáp án.** Không. Nếu bước sau cần dữ liệu đã qua bước trước, dừng hoặc chia giai đoạn để tránh lỗi dư và kết quả sai.
 
 ## Tình huống thực tế
 

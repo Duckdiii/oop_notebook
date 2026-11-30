@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-public dành cho hợp đồng công khai. protected tạo điểm phụ thuộc cho lớp con. private giữ phần cài đặt có thể đổi.
+Tài khoản ưu đãi muốn biết có đủ số dư nhận thưởng mà vẫn dùng cách rút tiền chung.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Tài khoản bắt đầu với số dư 100.
+2. **Xử lý.** Lớp con dùng canCover() để đánh giá điều kiện. Khi rút, nó đi qua withdraw() của lớp cha.
+3. **Kết quả.** Sau rút 30, số dư không còn đạt ngưỡng ưu đãi. Lớp con không gán thẳng balance.
+
+**Hiểu theo cách này.** Private giữ trường số dư trong lớp. Protected mở một thao tác có chủ đích cho lớp con sử dụng.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["RewardsAccount hỏi đủ tiền"] --> B["canCover kiểm số dư"]
+    B --> C["Đọc được điều kiện, không tự sửa"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Chọn private, protected và public cho trạng thái, hành vi hỗ trợ lớ
 
 ## Lý thuyết
 
-Mức truy cập xác định ai được phụ thuộc vào từng chi tiết. `private` dành cho trạng thái và trợ giúp nội bộ, `public` là hợp đồng công bố. Trong Java có cả quyền mặc định theo package và `protected` cho cùng package cùng quyền truy cập kế thừa theo quy tắc của Java.
+### Hiểu thuật ngữ qua ví dụ
 
-Lớp cha giữ balance riêng, cung cấp `canCover` cho subclass và để `withdraw` là thao tác cập nhật duy nhất. Subclass có thể hỏi xem còn đủ mức dự phòng mà không đổi trực tiếp số dư.
+Tài khoản ưu đãi cần hỏi “còn đủ số dư để nhận thưởng không?”. Nó không cần quyền gán số dư mới. **Phạm vi truy cập** cho biết ai được nhìn thấy từng trường hay phương thức trong lớp.
 
-Mỗi phương thức protected trở thành một phần mà subclass có thể phụ thuộc. Chỉ công bố khả năng cần dùng. Nếu hành vi cần chia sẻ cho nhiều loại không thuộc cùng phân cấp, thử tách qua một đối tượng chính sách.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Bốn lựa chọn thông dụng của Java là private, package-private, protected và public. Package-private không viết từ khóa. Protected cho truy cập trong package, và với subclass khác package truy cập thành viên instance qua tham chiếu bị giới hạn theo kiểu subclass theo quy tắc Java.
+Sơ đồ cho RewardsAccount gọi `canCover` để hỏi. Số dư vẫn ở trong Account. Khi cần rút, đi qua `withdraw` đã có để giữ phép kiểm chung.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Giữ trường riêng bảo vệ mọi đường cập nhật. Đưa thao tác mức cao cho subclass như `canCover` thay cho đưa nguyên dữ liệu để chỉnh. Khi API public được dùng ngoài module, đổi quyền hoặc chữ ký có thể phá caller. Protected cũng là hợp đồng với subclass, cần xem khi refactor.
+`private` dành cho phần nội bộ. `public` dành cho giao diện công bố. Không ghi từ khóa cho phép trong cùng package. `protected` có thể dùng trong cùng package và được lớp con ngoài package truy cập theo quy tắc của Java.
+
+Mở `protected` cho một thao tác rõ như canCover giúp lớp con đọc điều nó cần. Mở thẳng trường balance sẽ cho nhiều cách sửa ngoài luật. Mỗi phương thức protected cũng trở thành phần mà lớp con có thể dựa vào khi refactor.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Protected có nghĩa chỉ subclass đọc được không?
+**Câu hỏi.** Protected có nghĩa chỉ lớp con sử dụng được không?
 
-**Đáp án.** Không. Thành viên protected cũng truy cập được từ cùng package. Ngoài package, áp dụng quy tắc truy cập của Java đối với subclass.
+**Đáp án.** Không. Mã cùng package cũng có thể dùng. Ngoài package, lớp con còn chịu quy tắc về cách truy cập thành viên.
 
 ## Tình huống thực tế
 

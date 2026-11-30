@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Builder phù hợp khi nhiều tùy chọn làm lời gọi constructor khó đọc. Phải kiểm tra các tổ hợp ở điểm tạo cuối.
+Bạn có thể bật lời nhắc gia hạn, nhưng nhắc sau ngày kết thúc là vô nghĩa.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Tạo Builder cho gói có ngày kết thúc đã biết.
+2. **Xử lý.** Thử build với ngày nhắc đúng hạn và thử ngày sau hạn.
+3. **Kết quả.** Ngày đúng hạn hợp lệ. Ngày sau hạn bị từ chối khi tạo Plan.
+
+**Hiểu theo cách này.** Builder gom dữ liệu đang nhập. Đối tượng được tạo cần kiểm các trường khi đặt cạnh nhau.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Ngày nhắc và ngày kết thúc"] --> B["Build kiểm cả hai ngày"]
+    B --> C["Chặn nhắc sau hạn"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Dựng gói có tùy chọn ngày nhắc và kiểm trường hợp ngày đúng
 
 ## Lý thuyết
 
-Builder phù hợp khi đối tượng có cấu hình tùy chọn và các quy tắc kết hợp. Nó giữ các lựa chọn trong quá trình lắp ghép, sau đó tạo một giá trị hoàn chỉnh. Tham số bắt buộc có thể được đưa vào constructor của builder.
+### Hiểu thuật ngữ qua ví dụ
 
-Ngày nhắc là tùy chọn nhưng nếu có thì phải không muộn hơn ngày kết thúc. `Plan` kiểm cả hai mốc cùng lúc khi tạo. Điều kiện này cũng áp dụng nếu có đường tạo không qua builder.
+Builder là đối tượng thu thập các lựa chọn trước khi tạo kết quả. Với `Plan`, người gọi cung cấp ngày kết thúc và có thể đặt nhắc lịch. Quy tắc chỉ kiểm tra được trọn vẹn khi biết cả ngày nhắc lẫn ngày kết thúc.
 
-Kiểm trường hợp bỏ qua ngày nhắc, ngày trùng mốc và ngày sau mốc. Có thể dùng record hoặc factory có tên cho ít tham số. Builder hữu ích khi chuỗi thiết lập giúp caller hiểu các lựa chọn đang phối hợp ra sao.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Builder cải thiện khả năng đọc khi nhiều tham số có cùng kiểu hoặc nhiều tùy chọn. Đặt dữ liệu luôn bắt buộc ngay khi dựng builder để giảm đường thiếu. Khi build, kiểm cả tổ hợp. Nếu một thuộc tính có mặc định, tài liệu và test phải cho biết nó được áp dụng khi nào.
+Theo sơ đồ, builder nhận từng giá trị rồi `build()` đưa chúng đến nơi kiểm tra. Không đặt nhắc lịch vẫn hợp lệ. Nhắc đúng ngày kết thúc hợp lệ. Nhắc sau ngày kết thúc đi vào nhánh từ chối.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Mẫu ngày nhắc cho thấy hai ngày riêng lẻ đều parse được nhưng tổ hợp sau hạn không dùng được. Builder có thể cho sửa lựa chọn nhiều lần trước build. Sản phẩm đã build giữ riêng dữ liệu. Với ít tham số hoặc ngôn ngữ có tùy chọn tên rõ, factory có thể đủ.
+Giữ kiểm tra chéo ở chỗ tạo `Plan` để mọi đường tạo đều áp dụng cùng luật. Các phương thức builder có thể kiểm tra sớm từng giá trị đơn lẻ nếu phản hồi đó hữu ích.
+
+Builder giúp đọc tên từng lựa chọn khi có nhiều tùy chọn. Với ít tham số có nghĩa rõ, constructor hoặc factory có tên phù hợp có thể dễ theo dõi hơn.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Validator chỉ đặt ở reminder(value) có đủ để giữ quy tắc giữa reminder và end không?
+**Câu hỏi.** Đặt ngày nhắc trước khi đặt ngày kết thúc có nhất thiết là lỗi không?
 
-**Đáp án.** Không nếu end có thể đổi sau đó hoặc có đường tạo khác. Kiểm toàn bộ cặp khi tạo sản phẩm.
+**Đáp án.** Có thể thu thập theo thứ tự đó. Khi tạo `Plan` mới đối chiếu hai giá trị với quy tắc hạn.
 
 ## Tình huống thực tế
 

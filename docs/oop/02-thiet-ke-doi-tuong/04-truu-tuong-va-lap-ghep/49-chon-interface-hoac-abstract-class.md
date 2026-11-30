@@ -2,7 +2,35 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Interface diễn tả vai trò có thể xuất hiện ở nhiều phân cấp. Abstract class phù hợp với cài đặt chung đã biết.
+Trang web muốn bọc tài liệu và ảnh trong cùng khung HTML.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Doc và ảnh đều có thể xuất HTML.
+2. **Xử lý.** Interface Exportable cho caller gọi html(). Lớp HtmlAsset giữ phần thẻ bọc chung.
+3. **Kết quả.** Tài liệu xuất nội dung document, ảnh xuất image trong cùng khuôn article.
+
+**Hiểu theo cách này.** Interface mô tả khả năng mà caller cần. Lớp trừu tượng có thể giữ một phần cài đặt để các lớp con dùng chung.
+
+## Sơ đồ minh họa
+
+```mermaid
+classDiagram
+    class Exportable {
+        <<interface>>
+        +html()
+    }
+    class HtmlAsset {
+        <<abstract>>
+        +html()
+        kind()
+    }
+    class Document
+    class Image
+    Exportable <|.. HtmlAsset
+    HtmlAsset <|-- Document
+    HtmlAsset <|-- Image
+```
 
 ## Mục tiêu học
 
@@ -10,25 +38,27 @@ Dùng interface cho vai trò xuất HTML và đặt phần bọc chung trong l�
 
 ## Lý thuyết
 
-Interface diễn tả một vai trò mà các đối tượng có thể thực hiện. Abstract class có thể chia sẻ constructor, trạng thái và hành vi cài sẵn. Java cho một lớp triển khai nhiều interface nhưng chỉ kế thừa trực tiếp một lớp.
+### Hiểu thuật ngữ qua ví dụ
 
-`Exportable` giúp caller gọi `html()` mà không cần biết loại tài sản. `HtmlAsset` giữ khuôn bao HTML chung, còn tài liệu và ảnh cung cấp phần nội dung khác nhau. Hai cơ chế bổ sung nhau khi cả vai trò và cài đặt chung đều có nghĩa.
+Trang web muốn ảnh và tài liệu xuất HTML. **Interface** nói “kiểu này làm được việc này”. **Lớp trừu tượng** có thể giữ mã dùng chung khi nhiều kiểu thực hiện cùng cách.
 
-Việc dùng chung cài đặt có thể đặt trong một collaborator thay cho lớp cha. Cân nhắc khi nhiều đối tượng đã cần những lớp cha khác nhau hoặc khi cách xuất HTML thay đổi độc lập với kiểu tài sản.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Chọn theo câu hỏi. Interface hữu ích khi caller cần một khả năng, như xuất HTML. Abstract class hữu ích khi các triển khai có phần cài đặt và bất biến dùng chung. Interface cũng có thể có default method, nhưng không giữ trạng thái instance theo cách lớp cơ sở làm được.
+Sơ đồ nối HtmlAsset tới Exportable bằng nét đứt, rồi để Document và Image kế thừa HtmlAsset. Hai loại dùng chung thẻ article, mỗi loại cung cấp nội dung khác nhau qua `kind()`.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Một hình ảnh có thể vừa Exportable vừa Storable. Có thể để lớp cha làm việc riêng của tài sản, còn bộ RenderHtml được truyền như collaborator nếu phần bọc thay đổi độc lập. Kết hợp interface với abstract class chỉ khi cả vai trò và hành vi chung đều xuất hiện thật.
+Java cho một lớp thực hiện nhiều interface nhưng chỉ có một lớp cha trực tiếp. Interface có thể chứa phương thức mặc định, nhưng không giữ trạng thái instance như một lớp cơ sở. Vì vậy trước tiên hỏi cần vai trò hay cần chia sẻ cài đặt.
+
+Nếu ảnh và tài liệu đã có hai lớp cha khác, vẫn có thể dùng Exportable và truyền vào một bộ dựng HTML dùng chung. Dùng abstract class khi cả cấu trúc lẫn cách làm chung thực sự thuộc về cùng nhóm.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Hai lớp cùng phải xuất HTML có bắt buộc cùng kế thừa một lớp cha không?
+**Câu hỏi.** Ai gọi Exportable có phải biết object là Document hay Image không?
 
-**Đáp án.** Không. Chúng có thể cùng cài interface và dùng collaborator chung hoặc cài độc lập tùy cấu trúc.
+**Đáp án.** Không, nếu việc họ cần chỉ là gọi html() và đọc chuỗi trả về.
 
 ## Tình huống thực tế
 

@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Constructor nhận Clock, repository hoặc bộ sinh mã. Composition root kết nối phiên bản thật.
+Cùng một thời điểm có thể thuộc hai ngày lịch khác nhau tùy múi giờ.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Cố định đồng hồ ở 20:00 UTC ngày 1/1.
+2. **Xử lý.** Đưa Clock UTC hoặc Clock UTC+7 vào OrderCreator. Mỗi đồng hồ cho phép tính ngày theo múi giờ của nó.
+3. **Kết quả.** Đơn theo UTC được ghi ngày 1/1. Đơn theo UTC+7 được ghi ngày 2/1.
+
+**Hiểu theo cách này.** Tiêm phụ thuộc là đưa thứ đối tượng cần từ bên ngoài vào. Ta có thể chọn đồng hồ khác mà không sửa cách tạo đơn.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Cùng mốc 20:00 UTC"] --> B["Đọc theo UTC hoặc UTC+7"]
+    B --> C["Ngày 1/1 hoặc 2/1"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Tiêm Clock và bộ cấp mã, rồi kiểm cùng một instant cho ra ngày kh
 
 ## Lý thuyết
 
-Dependency injection nghĩa là đưa cộng tác viên từ ngoài vào đối tượng. Khi constructor nhận `Clock` và bộ sinh mã, việc tạo đơn không phải tự tra đồng hồ hay tự chọn thuật toán cấp mã. Nơi lắp ghép chọn cài đặt cho từng môi trường.
+### Hiểu thuật ngữ qua ví dụ
 
-`Clock` mang instant và múi giờ. `LocalDate.now(clock)` suy ra ngày trong zone của clock. Cùng mốc 20:00 UTC có ngày khác khi đổi sang UTC+7, nên test ngày cần nêu múi giờ rõ.
+Hai máy có thể cùng chỉ một thời điểm mà lịch vẫn khác ngày. **Dependency injection**, hay tiêm phụ thuộc, nghĩa là đưa thứ cần dùng vào constructor hoặc tham số thay vì bắt đối tượng tự đi tìm.
 
-Tiêm clock cố định và bộ sinh mã tất định giúp test không phụ thuộc lúc chạy. Dùng constructor cho các dependency bắt buộc để đối tượng dùng được ngay, rồi bàn giao lựa chọn production cho nơi lắp ghép.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Dependency injection thủ công không cần container. Constructor khai báo dependencies mà lớp cần, và composition root tạo phiên bản phù hợp. `Clock` và bộ tạo mã minh họa hai dependency dễ bị dùng ẩn qua lời gọi static hoặc ngẫu nhiên. Cấu hình đặt bên ngoài khiến test chọn được giá trị nhất quán.
+Sơ đồ lấy cùng 20:00 UTC ngày 1/1. Clock UTC đọc ngày 1/1, Clock UTC+7 đọc 03:00 ngày 2/1. OrderCreator dùng đồng hồ nhận vào để tính ngày, và dùng bộ cấp mã được truyền vào.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Ví dụ cùng 20:00 UTC là 03:00 hôm sau tại UTC+7. Nếu tính ngày báo cáo theo zone máy chủ thì kết quả có thể đổi khi deploy. Dùng fixed clock ở test, clock với zone nghiệp vụ ở production và chọn nơi lắp ghép một lần.
+Clock chứa nguồn thời gian và múi giờ. Test dùng `Clock.fixed` để mốc không thay theo giờ chạy. Gọi `LocalDate.now()` theo mặc định của máy có thể làm ngày đổi khi triển khai sang máy ở múi khác.
+
+Tạo đúng bộ ghép ở nơi dựng ứng dụng, nhân lúc đó chọn đồng hồ và bộ cấp mã cho môi trường. Không cần Spring để tiêm. Constructor giúp caller thấy các phụ thuộc bắt buộc ngay từ cách tạo.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Viết test dựa vào `LocalDate.now()` lúc chạy thực có bắt được biên đổi ngày đáng tin không?
+**Câu hỏi.** Có thể kiểm mốc đổi ngày bằng cách chạy test vào ban đêm không?
 
-**Đáp án.** Không. Đưa Clock vào rồi cố định instant sát ranh giới và chọn zone rõ để lặp lại test bất kỳ lúc nào.
+**Đáp án.** Không cần chờ. Đặt Clock ở instant muốn thử và chọn rõ múi giờ.
 
 Đọc thêm. [Tài liệu Clock của Java 17](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html)
 

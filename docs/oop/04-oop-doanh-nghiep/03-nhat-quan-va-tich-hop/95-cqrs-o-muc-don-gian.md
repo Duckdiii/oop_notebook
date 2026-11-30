@@ -2,39 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Tách mô hình cập nhật khỏi mô hình đọc khi truy vấn cần dữ liệu và hình dạng khác. Cùng một database vẫn có thể phục vụ cả hai.
+Màn hình cần một dòng tóm tắt mỗi đơn. Luồng ghi cần biết nhiều hơn để kiểm đơn hợp lệ.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Tách lệnh đặt khỏi truy vấn trang, kiểm projection có độ trễ và mỗi lần tải trang chỉ gọi một lượt đọc.
+1. **Bắt đầu.** Tạo đơn A có các dòng tổng 100.
+2. **Xử lý.** Ghi Order rồi làm mới bảng đọc OrderRow. page() đọc bảng tóm tắt.
+3. **Kết quả.** Trước khi làm mới, trang có thể trống. Sau đó trang trả mã A cùng tổng 100.
 
-## Lý thuyết
-
-CQRS tách mô hình dùng để thay đổi dữ liệu khỏi mô hình phục vụ truy vấn. Mô hình ghi bảo vệ bất biến. Mô hình đọc có thể được tổ chức theo màn hình, chẳng hạn hàng chứa mã đơn và tổng, để đọc một trang với một thao tác.
-
-Hai mô hình có thể dùng cùng database. Nếu projection được cập nhật bất đồng bộ, có khoảng trễ sau khi ghi. Ví dụ cho thấy trang còn rỗng trước khi làm mới projection và sau đó đọc dữ liệu theo hợp đồng trang.
-
-Đếm lượt gọi trong bộ nhớ kiểm đường gọi của ứng dụng, còn số truy vấn SQL cần kiểm trên adapter thật. Nếu giao diện phải thấy ngay kết quả vừa tạo, cân nhắc trả dữ liệu từ lệnh, đọc từ nguồn có nhất quán phù hợp hoặc hiển thị trạng thái đang đồng bộ.
-
-### Cơ chế và hợp đồng
-
-CQRS có thể bắt đầu với hai API trên cùng database. Lệnh tải aggregate để giữ bất biến. Truy vấn danh sách dùng SQL projection hoặc read table theo màn hình. Khi đọc một trang, hướng N+1 xuất hiện nếu mỗi dòng phát thêm truy vấn, và có thể sửa bằng join, group hoặc truy vấn theo lô trước khi nghĩ đến tách kho.
-
-### Đối chiếu thiết kế
-
-Nếu dùng projection bất đồng bộ, trả mã lệnh và thông báo chờ đồng bộ hoặc đọc theo yêu cầu nhất quán. Theo dõi độ trễ projection và định nghĩa sort, phân trang ổn định. Bộ đếm đọc trong ví dụ đo lời gọi cổng, không xác nhận số câu SQL mà ORM thực thi.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** CQRS có bắt buộc Event Sourcing và hai database không?
-
-**Đáp án.** Không. Có thể tách mô hình và truy vấn trên cùng kho, đọc đồng bộ. Thêm projection sự kiện khi có lý do cụ thể.
-
-Đọc thêm. [CQRS trên Azure Architecture Center](https://learn.microsoft.com/azure/architecture/patterns/cqrs)
-
-## Tình huống thực tế
-
-Trang quản trị cần danh sách mã đơn và tổng tiền. Việc tải toàn bộ dòng hàng từng đơn có thể làm một bảng nhỏ gọi kho nhiều lần.
+**Hiểu theo cách này.** CQRS tách cách biểu diễn để ghi khỏi cách biểu diễn để đọc. Hai phần có thể vẫn dùng cùng kho.
 
 ## Sơ đồ minh họa
 
@@ -48,6 +24,40 @@ flowchart LR
     Q["Truy vấn page"] --> P
     P --> A["Trang danh sách"]
 ```
+
+## Mục tiêu học
+
+Tách lệnh đặt khỏi truy vấn trang, kiểm projection có độ trễ và mỗi lần tải trang chỉ gọi một lượt đọc.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+CQRS tách mô hình xử lý lệnh khỏi mô hình phục vụ truy vấn. Lệnh làm việc với `Order` để giữ quy tắc ghi. Màn hình danh sách chỉ cần `OrderRow` với các cột đã chuẩn bị sẵn. Projection, hay phép chiếu, tạo dữ liệu đọc từ thông tin ở phía ghi.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Lần theo mũi tên ghi rồi mũi tên làm mới phần đọc. Trước `refreshProjection()`, trang trong bài còn trống. Sau khi làm mới, trang có dòng `A` giá trị 100 và đường đọc thực hiện một lần gọi cổng ở ví dụ.
+
+### Khi áp dụng
+
+Hai mô hình có thể dùng cùng cơ sở dữ liệu. Nếu làm mới bất đồng bộ, đọc ngay sau khi ghi có thể còn thấy dữ liệu cũ. Giao diện và hợp đồng API phải biết chỗ nào chấp nhận độ trễ đó.
+
+Một lần gọi cổng giúp đọc được cấu trúc ví dụ. Muốn kết luận khắc phục N+1, tức một truy vấn đầu cộng thêm một truy vấn cho từng dòng, cần đo số truy vấn trên adapter thật.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Tại sao đơn đã ghi mà danh sách lúc đầu vẫn trống?
+
+**Đáp án.** Mô hình đọc chỉ nhận bản ghi sau lần cập nhật projection trong ví dụ.
+
+Đọc thêm. [CQRS trên Azure Architecture Center](https://learn.microsoft.com/azure/architecture/patterns/cqrs)
+
+## Tình huống thực tế
+
+Trang quản trị cần danh sách mã đơn và tổng tiền. Việc tải toàn bộ dòng hàng từng đơn có thể làm một bảng nhỏ gọi kho nhiều lần.
 
 ## Thực hành
 

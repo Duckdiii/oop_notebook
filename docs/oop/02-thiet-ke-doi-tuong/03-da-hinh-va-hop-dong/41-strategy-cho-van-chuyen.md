@@ -2,37 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Chiến lược biểu diễn thuật toán có thể thay tại lúc cấu hình hoặc chạy.
+Cùng một gói hàng 1.000 gam nhưng khách có thể chọn giao thường hoặc giao nhanh.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Lắp hai ShippingPolicy vào cùng phép báo giá và kiểm được hai mức phí từ cùng khối lượng.
+1. **Bắt đầu.** Gọi quote với trọng lượng 1.000 và cách giao thường.
+2. **Xử lý.** Thay cách tính bằng express, giữ nguyên trọng lượng.
+3. **Kết quả.** Giao thường ra 12.000, giao nhanh ra 25.000.
 
-## Lý thuyết
-
-Strategy đóng gói một thuật toán sau hợp đồng thống nhất. Giao thường và giao nhanh cùng nhận khối lượng nhưng tính phí khác nhau. Nơi gọi chọn policy và truyền vào, nên một đối tượng đơn có thể đổi lựa chọn trước khi chốt.
-
-Phương thức báo giá xác thực khối lượng theo đơn vị chung, rồi gọi strategy. Mỗi triển khai biết công thức của mình. Khi mọi policy cùng giữ tiền điều kiện và đơn vị kết quả, chúng có thể thay thế tại chỗ gọi.
-
-Thêm phí giao hỏa tốc chỉ cần thêm strategy và cấu hình cách chọn. Nếu lựa chọn chỉ có một điều kiện nhỏ, một hàm hoặc lambda đã đủ. Tách thêm lớp khi công thức hoặc trạng thái của từng chính sách cần đứng riêng.
-
-### Cơ chế và hợp đồng
-
-Strategy cho phép chọn thuật toán theo yêu cầu. Khi người dùng đổi từ giao thường sang giao nhanh, giữ dữ liệu đơn và truyền policy khác vào phép báo giá. So với một nhánh kế thừa cho mỗi loại đơn, cách này cho các lựa chọn thay đổi độc lập với kiểu đối tượng.
-
-### Đối chiếu thiết kế
-
-Hợp đồng cần đơn vị đầu vào, tiền điều kiện và loại tiền của đầu ra. Với phí chuẩn 10.000 + 2 × số gam, 1.000 g cho 12.000. Nếu nhận 1 kg nhưng caller truyền 1 thay vì 1.000 thì đa hình vẫn biên dịch và kết quả sai. Dùng kiểu trọng lượng rõ đơn vị khi rủi ro cao.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Strategy khác handler registry ở điểm nào?
-
-**Đáp án.** Strategy là thuật toán thay thế được. Registry có thể là cách tra strategy theo khóa. Bạn có thể truyền strategy trực tiếp mà không có registry.
-
-## Tình huống thực tế
-
-Đơn vị vận chuyển có gói giao thường và giao nhanh. Người dùng đổi gói trước khi xác nhận mà không cần tạo lớp đơn hàng mới.
+**Hiểu theo cách này.** Strategy là một cách làm có thể tháo ra và thay bằng cách khác. Ở đây phần thay đổi là công thức tính phí.
 
 ## Sơ đồ minh họa
 
@@ -47,6 +25,38 @@ flowchart TD
     P -->|Policy giao thường| S["Tính phí thường"]
     P -->|Policy giao nhanh| F["Tính phí nhanh"]
 ```
+
+## Mục tiêu học
+
+Lắp hai ShippingPolicy vào cùng phép báo giá và kiểm được hai mức phí từ cùng khối lượng.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Cùng kiện 1.000 gam, giao thường và giao nhanh tính phí khác. **Strategy** là cách tính có thể truyền vào một thao tác chung. Đổi strategy là đổi thuật toán, không phải đổi trọng lượng hay kiểu đơn.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Sơ đồ kiểm trọng lượng trước, rồi gọi policy đã nhận. Nhánh thường dùng công thức riêng và cho 12.000, nhánh nhanh cho 25.000. Trọng lượng 0 bị chặn trước cả hai công thức.
+
+### Khi áp dụng
+
+Hợp đồng cần nói khối lượng tính theo gam và kết quả dùng đơn vị tiền nào. Một policy mong kg còn caller truyền gam vẫn có thể biên dịch nhưng báo giá sai. Nếu dễ nhầm, dùng kiểu khối lượng có đơn vị rõ.
+
+Có thể truyền policy trực tiếp khi nơi gọi đã biết lựa chọn. Nếu chỉ nhận mã SHIP_FAST, registry có thể tra strategy theo mã. Dùng lambda khi công thức ngắn và không cần nhiều trạng thái phụ.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Đổi sang giao nhanh có cần tạo một kiểu Order mới không?
+
+**Đáp án.** Không. Giữ cùng dữ liệu đơn và truyền công thức phí nhanh vào thao tác báo giá.
+
+## Tình huống thực tế
+
+Đơn vị vận chuyển có gói giao thường và giao nhanh. Người dùng đổi gói trước khi xác nhận mà không cần tạo lớp đơn hàng mới.
 
 ## Thực hành
 

@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-final cố định tham chiếu. Giá trị thực sự bất biến còn cần dữ liệu con bất biến hoặc sao chép khi đi qua biên.
+Kho muốn thử địa chỉ B để tính cước, nhưng vẫn cần giữ nguyên phương án A.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Shipment gốc có địa chỉ A và một danh sách hàng.
+2. **Xử lý.** Gọi withAddress để tạo một Shipment khác có địa chỉ B.
+3. **Kết quả.** Bản A vẫn ở địa chỉ A, bản B ở địa chỉ B. Hàng hóa giữ cùng giá trị.
+
+**Hiểu theo cách này.** With-method là cách nói “tạo bản giống bản này nhưng đổi một thuộc tính”.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Shipment tại A"] --> B["Gọi withAddress với B"]
+    B --> C["Hai bản A và B"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Dùng withAddress tạo bản mới, giữ các trường còn lại và kiểm 
 
 ## Lý thuyết
 
-With-method mô tả cập nhật bất biến. Phương thức trả một đối tượng mới với trường được thay, còn đối tượng cũ vẫn biểu diễn snapshot trước đó. Các trường không đổi có thể dùng chung nếu kiểu dữ liệu của chúng bất biến.
+### Hiểu thuật ngữ qua ví dụ
 
-`withAddress` dựng `Shipment` mới, và constructor chụp cấu trúc danh sách. `final` khóa tham chiếu, còn `List.copyOf` ngăn thêm hoặc xóa phần tử trên snapshot. Các phần tử con mutable vẫn cần thiết kế riêng.
+Một phương thức with, chẳng hạn đổi địa chỉ trong `Shipment`, tạo đối tượng mới với một phần dữ liệu được thay. Lô hàng gốc đi đến A với mặt hàng `book`. Bản mới đi đến B và vẫn mang `book`.
 
-Hai bản shipment có thể giữ cùng dữ liệu mặt hàng vì phần tử là String. Nếu danh sách rất lớn và thường xuyên thay đổi, cân nhắc chi phí sao và kiểu dữ liệu phù hợp, nhưng vẫn phải giữ nghĩa snapshot của API.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-With-method tạo bản mới qua constructor của kiểu giá trị. Nhờ vậy, các luật tạo vẫn chạy sau cập nhật. Có thể chia sẻ giá trị con bất biến giữa hai snapshot. Nếu có collection mutable, cần sao hoặc chuyển kiểu trước khi lưu để đảm bảo cả bản cũ và mới độc lập.
+Theo nhánh tạo bản mới, địa chỉ B đi vào ảnh chụp mới, còn dữ liệu mặt hàng được giữ. Nhánh đọc bản cũ vẫn cho A. Người đang giữ tham chiếu cũ quan sát đúng trạng thái họ đã nhận ban đầu.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Giữ nghĩa thao tác: `withAddress` chỉ đổi địa chỉ, còn danh sách hàng giữ giá trị. Khi có quy tắc giữa địa chỉ và vùng, constructor cần suy lại hoặc kiểm cả hai. Với đối tượng lớn, cân nhắc chia thành các giá trị bất biến nhỏ thay vì sao toàn bộ đồ thị đối tượng mỗi lần.
+Phương thức with thường dùng constructor để áp dụng lại quy tắc dữ liệu. Nếu dùng chung một danh sách có thể sửa, hai ảnh chụp có thể đổi theo cùng một thao tác. Dùng bản sao phù hợp hoặc cấu trúc bất biến để tránh phụ thuộc đó.
+
+Tạo bản mới phù hợp khi cần giữ lịch sử hoặc truyền một trạng thái ổn định. Kiểm tra riêng dữ liệu thay, dữ liệu giữ lại và dữ liệu gốc.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Nếu withAddress tạo đối tượng mới nhưng truyền chung một ArrayList biến đổi, bất biến có được bảo đảm không?
+**Câu hỏi.** Sau khi tạo bản giao đến B, đọc địa chỉ từ đối tượng ban đầu ra gì?
 
-**Đáp án.** Chưa. Hai phiên bản có thể cùng đổi nội dung qua tham chiếu danh sách. Chụp snapshot ở constructor.
+**Đáp án.** Vẫn là A. Phương thức with trả một đối tượng khác.
 
 ## Tình huống thực tế
 

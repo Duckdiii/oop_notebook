@@ -2,37 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Hóa đơn tính trên dòng hàng. Kiểm tra số lượng và đơn vị tiền trước khi tổng hợp.
+Hóa đơn có hai loại hàng. Mỗi loại có số lượng và giá riêng.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Cho từng dòng tính thành tiền rồi tổng hợp thành tổng hóa đơn, đồng thời từ chối số lượng sai.
+1. **Bắt đầu.** Dòng A có 3 món giá 10, dòng B có 2 món giá 20.
+2. **Xử lý.** Từng dòng tính thành tiền: 3 × 10 = 30 và 2 × 20 = 40.
+3. **Kết quả.** Hóa đơn cộng 30 với 40 để ra 70.
 
-## Lý thuyết
-
-Một hóa đơn chứa các dòng hàng. Mỗi dòng biết số lượng và đơn giá nên tự tính thành tiền. Hóa đơn lấy tổng của dòng thay vì lặp lại công thức chi tiết ở tầng tổng hợp.
-
-Bản sao danh sách tạo ranh giới cho các dòng của hóa đơn. Tổng rỗng có giá trị trung hòa 0 trong phép cộng. Hai phép `Math.multiplyExact` và `Math.addExact` bắt tràn tại cả mức dòng lẫn tổng.
-
-Dòng 3 × 10 và dòng 2 × 20 cho tổng 70. Trong ví dụ các khoản dùng cùng một đơn vị ngầm định. Khi chấp nhận nhiều loại tiền, cần biểu diễn rõ đơn vị ở từng khoản và kiểm tương thích trước khi cộng.
-
-### Cơ chế và hợp đồng
-
-Bài nguồn thêm một đường nhập đơn giản cho cùng dòng hóa đơn. Có thể định nghĩa `addItem(sku, price)` chuyển đến `addItem(sku, 1, price)` để cung cấp số lượng mặc định. Trình biên dịch chọn overload theo số và kiểu tham số. Cùng chỗ xử lý đầy đủ sẽ bảo vệ bất biến ở cả hai đường.
-
-### Đối chiếu thiết kế
-
-Notebook dùng hóa đơn bất biến có danh sách dòng. Hóa đơn mutable hữu ích nếu người dùng đang nhập và sửa nhiều dòng, còn snapshot phù hợp khi chốt. Sau chốt, lưu cả số lượng và đơn giá đã dùng nếu cần tái hiện số tiền khi giá sản phẩm đổi.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Nếu chỉ overload ít tham số kiểm giá dương, gọi overload đầy đủ sẽ ra sao?
-
-**Đáp án.** Có thể bỏ qua luật. Đưa xác thực vào đường tạo chung mà mọi overload đều phải gọi.
-
-## Tình huống thực tế
-
-Hóa đơn bán lẻ gồm nhiều SKU với đơn giá khác nhau. Tổng in trên hóa đơn phải khớp tổng các dòng chi tiết.
+**Hiểu theo cách này.** Dòng hàng giữ công thức tính tiền của chính nó. Hóa đơn chịu trách nhiệm tính tổng nhiều dòng.
 
 ## Sơ đồ minh họa
 
@@ -50,6 +28,38 @@ classDiagram
     }
     Invoice --> "0..*" Line : snapshot dòng hàng
 ```
+
+## Mục tiêu học
+
+Cho từng dòng tính thành tiền rồi tổng hợp thành tổng hóa đơn, đồng thời từ chối số lượng sai.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Hóa đơn có nhiều **dòng hàng**. Một dòng biết có bao nhiêu món và mỗi món giá bao nhiêu. Hóa đơn biết tổng các dòng. Nhìn như vậy giúp phân công mỗi phép tính cho nơi có dữ liệu của nó.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Sơ đồ cho Invoice giữ từ 0 đến nhiều Line. Hãy đặt hai dòng vào đó: dòng có 3 × 10 tự trả 30, dòng có 2 × 20 tự trả 40. Hóa đơn gọi `total()` của từng dòng rồi cộng ra 70.
+
+### Khi áp dụng
+
+Trong Java, số lượng cần dương và giá cần hợp lệ trước khi tạo dòng. Kiểm tràn ở cả phép nhân lẫn phép tổng. Nếu các dòng dùng nhiều tiền tệ, không cộng trước khi quy đổi theo quy tắc đã chọn.
+
+Bài nguồn có thể mở nhiều cách thêm dòng. Ví dụ `addItem(sku, price)` đặt số lượng mặc định bằng 1 rồi gọi bản đầy đủ. Mọi đường thêm cần đi qua cùng phép kiểm. Bản notebook dùng danh sách đã chụp lại cho hóa đơn.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Nếu 3 món giá 10 và 2 món giá 20, chỉ cộng 10 + 20 thiếu điều gì?
+
+**Đáp án.** Thiếu số lượng của từng dòng. Phải nhân từng dòng trước, rồi mới cộng thành 70.
+
+## Tình huống thực tế
+
+Hóa đơn bán lẻ gồm nhiều SKU với đơn giá khác nhau. Tổng in trên hóa đơn phải khớp tổng các dòng chi tiết.
 
 ## Thực hành
 

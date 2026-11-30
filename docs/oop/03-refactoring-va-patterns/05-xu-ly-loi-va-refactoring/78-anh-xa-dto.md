@@ -2,37 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Adapter dịch dữ liệu của đối tác sang kiểu của miền. Miền có thể dùng mã lỗi và kiểu ngày độc lập.
+Đối tác cũ gửi 15/02/2026. Đối tác mới gửi 2026-02-15.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Ánh xạ hai phiên bản DTO sang cùng LocalDate và dùng parser nghiêm ngặt để từ chối ngày không tồn tại.
+1. **Bắt đầu.** Đọc phiên bản từ PartnerDto.
+2. **Xử lý.** Dùng bộ phân tích ngày tương ứng và chuyển sang LocalDate.
+3. **Kết quả.** Cả hai đầu vào đúng thành cùng ngày. 30/02 bị từ chối ngay khi chuyển.
 
-## Lý thuyết
-
-DTO mang hình dạng dữ liệu ở biên, chẳng hạn phiên bản và chuỗi ngày từ đối tác. Miền giữ kiểu phù hợp với quy tắc, ở đây là `LocalDate`. Mapper chuyển và xác thực trước khi tạo giá trị miền.
-
-Bản ngày/tháng/năm dùng mẫu `dd/MM/uuuu` với xử lý nghiêm ngặt. Bản ISO dùng parser riêng. Hai đầu vào hợp lệ có thể ánh xạ thành cùng ngày. Một ngày như 30/02 bị từ chối ở biên.
-
-Chọn parser theo phiên bản công bố, tránh đoán dựa trên mơ hồ của chuỗi như 05/06. Nếu dữ liệu biểu diễn thời điểm thực với múi giờ, dùng kiểu có thông tin thích hợp thay vì làm mất mốc thời gian khi đổi sang LocalDate.
-
-### Cơ chế và hợp đồng
-
-DTO phục vụ một giao thức cụ thể. Mapper đổi cấu trúc và ngữ nghĩa sang kiểu miền, xử lý kiểu, null, mặc định, đơn vị và phiên bản tại biên. Dùng DTO đối tác trực tiếp trong miền biến thay đổi họ thành thay đổi nội bộ.
-
-### Đối chiếu thiết kế
-
-Ví dụ hai phiên bản ngày về cùng `LocalDate`. Dùng parse nghiêm để từ chối ngày không có thật. Nếu nguồn gửi thời điểm có offset, quyết định muốn giữ instant hay ngày nghiệp vụ trước khi đổi kiểu. Bổ sung fixture cho input mơ hồ và phiên bản không hỗ trợ.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Hai chuỗi `15/02/2026` và `2026-02-15` khác nhau. Có cần hai kiểu Reservation trong miền không?
-
-**Đáp án.** Không. Adapter biết phiên bản và có thể chuyển cả hai thành cùng ngày miền hợp lệ.
-
-## Tình huống thực tế
-
-Đối tác gửi ngày hẹn dạng ngày/tháng/năm trên phiên bản cũ và ISO trên phiên bản mới. Miền vẫn thao tác trên cùng kiểu ngày.
+**Hiểu theo cách này.** DTO là hình dạng dữ liệu khi trao đổi. Mapper chuyển dữ liệu từ hình dạng của đối tác sang kiểu nghiệp vụ.
 
 ## Sơ đồ minh họa
 
@@ -50,6 +28,38 @@ flowchart LR
     P2 -->|Ngày không hợp lệ| E
     D --> R["Reservation"]
 ```
+
+## Mục tiêu học
+
+Ánh xạ hai phiên bản DTO sang cùng LocalDate và dùng parser nghiêm ngặt để từ chối ngày không tồn tại.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Mapper chuyển dữ liệu giữa định dạng bên ngoài và kiểu dùng bên trong. Cùng một ngày có thể đến dưới dạng `dd/MM/uuuu` ở hợp đồng cũ hoặc ISO ở hợp đồng mới. Nghiệp vụ xử lý cả hai qua cùng kiểu `LocalDate`.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Theo hai nhánh đầu vào trên sơ đồ, chọn bộ đọc theo phiên bản rồi chuyển thành ngày Java. Dữ liệu `30/02` đi vào đường lỗi vì lịch không có ngày đó. Phần nghiệp vụ phía sau chỉ nhận ngày hợp lệ.
+
+### Khi áp dụng
+
+Dùng chế độ đọc nghiêm ngặt để tránh parser tự sửa ngày sai. `uuuu` biểu diễn năm theo lịch, phù hợp với việc phân giải ngày ở chế độ nghiêm ngặt trong ví dụ.
+
+Giữ lựa chọn phiên bản ở lớp chuyển đổi. Khi thêm định dạng mới, thử ngày hợp lệ, ngày không tồn tại và trường hợp định dạng cũ cần được hỗ trợ.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Nếu ngày cũ và ngày ISO biểu diễn cùng ngày, nghiệp vụ thấy gì?
+
+**Đáp án.** Cả hai được chuẩn hóa thành cùng giá trị `LocalDate` sau khi mapper kiểm tra đầu vào.
+
+## Tình huống thực tế
+
+Đối tác gửi ngày hẹn dạng ngày/tháng/năm trên phiên bản cũ và ISO trên phiên bản mới. Miền vẫn thao tác trên cùng kiểu ngày.
 
 ## Thực hành
 

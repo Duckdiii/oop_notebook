@@ -2,44 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Ghép các quyết định dựa trên yêu cầu vận hành. Outbox, khóa phiên bản và idempotency giải quyết ba tình huống lỗi khác nhau.
+Một yêu cầu bị gửi lại, một lần ghi từ bản cũ và một lỗi khi chuẩn bị sự kiện là ba vấn đề khác nhau.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Ghép idempotency, phiên bản và outbox, rồi kiểm ba đường lỗi gồm yêu cầu lệch payload, ghi cũ và lỗi chuẩn bị outbox.
+1. **Bắt đầu.** Tạo đơn A với một khóa yêu cầu và số lượng 2.
+2. **Xử lý.** Gửi lại để kiểm không tạo đơn thừa. Xác nhận với phiên bản cũ hoặc cố ý làm lỗi ở bước outbox để kiểm từng đường.
+3. **Kết quả.** Lệnh lỗi giữ đơn cũ. Lần xác nhận hợp lệ ghi đơn đã xác nhận cùng một sự kiện.
 
-## Lý thuyết
-
-Hệ thống đặt hàng có nhiều ranh giới cần thiết kế riêng. Idempotency bảo vệ việc gửi lại ý định, optimistic concurrency bảo vệ thay đổi từ snapshot cũ, còn outbox giữ trạng thái đã ghi nhất quán với việc dự kiến phát sự kiện.
-
-Trong ví dụ, cùng khóa cùng payload trả snapshot ban đầu. Xác nhận kiểm trạng thái và phiên bản trước khi tạo trạng thái mới. Nếu mô phỏng lỗi trước khi ghi outbox, cả đơn và danh sách sự kiện vẫn ở bản trước.
-
-Với production, đặt lịch sử khóa, thay đổi đơn và outbox vào các transaction phù hợp với từng lệnh. Kiểm riêng gửi lặp, ghi cạnh tranh, rollback và khởi động lại. CQRS, event sourcing hoặc saga nên được chọn khi yêu cầu đọc, truy vết hoặc phối hợp nhiều ranh giới cho thấy cần thiết.
-
-### Cơ chế và hợp đồng
-
-Dự án tổng hợp nên có ma trận sự cố. Request lặp bảo vệ bằng khóa và phản hồi gốc. Hai caller ghi dựa vào version cũ xử lý bằng ghi có điều kiện. Đơn thành công nhưng chưa phát event xử lý bằng outbox cùng commit. Ba điều kiện cần bằng chứng riêng, không suy một cái thay cái khác.
-
-### Đối chiếu thiết kế
-
-Bắt đầu lõi Java thuần với snapshot, quy tắc chuyển trạng thái và policy. Thêm adapter lưu theo hợp đồng, rồi kiểm dữ liệu qua restart và rollback thật. Đo nhu cầu đọc trước CQRS, nhu cầu dựng lịch sử trước event sourcing và chỉ dùng saga khi quy trình cắt qua các transaction độc lập.
-
-| Ca kiểm thử | Dấu hiệu đạt |
-| --- | --- |
-| Cùng khóa, cùng nội dung | Cùng kết quả ban đầu, chỉ có một đơn. |
-| Cùng khóa, khác nội dung | Báo xung đột và giữ đơn cũ. |
-| Xác nhận với phiên bản đã cũ | Từ chối ghi và không thêm sự kiện. |
-| Lỗi khi chuẩn bị outbox | Trạng thái và danh sách sự kiện giữ nguyên. |
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Nếu đã có outbox thì hai request cùng khóa có được chống tạo hai đơn tự động không?
-
-**Đáp án.** Không. Outbox giữ việc khai báo sự kiện cùng thay đổi đã commit. Cần khóa lũy đẳng ở ranh giới lệnh để chứng minh chỉ tạo một đơn.
-
-## Tình huống thực tế
-
-Lúc cao điểm, kết nối chập chờn làm khách gửi lại yêu cầu và hai tiến trình cùng xác nhận. Đơn cần được tạo một lần và sự kiện phải khớp với trạng thái đã lưu.
+**Hiểu theo cách này.** Khóa yêu cầu, phiên bản và outbox lần lượt bảo vệ gửi lặp, ghi từ bản cũ và việc lưu đơn cùng ý định phát sự kiện.
 
 ## Sơ đồ minh họa
 
@@ -58,6 +29,45 @@ flowchart TD
     T -->|Outbox lỗi| X
     T -->|Thành công| A["Ghi đơn mới và outbox cùng lúc"]
 ```
+
+## Mục tiêu học
+
+Ghép idempotency, phiên bản và outbox, rồi kiểm ba đường lỗi gồm yêu cầu lệch payload, ghi cũ và lỗi chuẩn bị outbox.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Luồng đặt hàng ghép ba quy tắc. Khóa idempotency nhận ra lần gửi lại của cùng yêu cầu. Phiên bản chặn cập nhật từ một ảnh chụp đã cũ. Outbox giữ sự kiện cần gửi cùng trạng thái đã xác nhận. Mỗi quy tắc trả lời một câu hỏi riêng trong cùng ca sử dụng.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Theo sơ đồ, đặt 2 đơn vị tạo đơn `DRAFT`. Gửi lại cùng khóa và số lượng nhận kết quả đã lưu, còn đổi số lượng gây xung đột. Đến bước `confirm` với phiên bản 0, giả lập lỗi outbox giữ đơn nháp và outbox rỗng. Lần thành công ghi `CONFIRMED`, phiên bản 1 và một sự kiện.
+
+### Khi áp dụng
+
+Sau khi xác nhận thành công, gửi lại lệnh xác nhận vẫn với phiên bản 0 sẽ bị từ chối vì dữ liệu đã đổi. Thử ba tình huống riêng trong Java để thấy gửi lại yêu cầu, ghi đè dữ liệu cũ và ghi dở dang được xử lý ở các điểm khác nhau.
+
+Bản Java mô phỏng lưu cùng nhau trong bộ nhớ. Một cách triển khai thật là dùng ràng buộc duy nhất cho khóa, cập nhật có điều kiện theo phiên bản, ghi đơn và outbox trong cùng giao dịch, rồi để worker gửi sự kiện sau khi giao dịch hoàn tất.
+
+| Ca kiểm thử | Dấu hiệu đạt |
+| --- | --- |
+| Cùng khóa, cùng nội dung | Cùng kết quả ban đầu, chỉ có một đơn. |
+| Cùng khóa, khác nội dung | Báo xung đột và giữ đơn cũ. |
+| Xác nhận với phiên bản đã cũ | Từ chối ghi và không thêm sự kiện. |
+| Lỗi khi chuẩn bị outbox | Trạng thái và danh sách sự kiện giữ nguyên. |
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Sau khi giả lập lỗi outbox ở lần xác nhận, lần thử lại với phiên bản 0 còn hợp lệ không?
+
+**Đáp án.** Có, nếu chưa có lượt thay đổi khác. Lần lỗi giữ đơn ở `DRAFT` và phiên bản 0, chưa tạo sự kiện.
+
+## Tình huống thực tế
+
+Lúc cao điểm, kết nối chập chờn làm khách gửi lại yêu cầu và hai tiến trình cùng xác nhận. Đơn cần được tạo một lần và sự kiện phải khớp với trạng thái đã lưu.
 
 ## Thực hành
 

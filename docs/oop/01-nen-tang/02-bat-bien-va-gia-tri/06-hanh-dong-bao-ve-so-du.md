@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Kiểm tra số tiền và hạn mức trước khi cập nhật đảm bảo lần rút bị từ chối giữ nguyên số dư.
+Trong ví còn 60 đồng. Có người yêu cầu rút 70 đồng.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Nạp 100 rồi rút 40, ví còn 60.
+2. **Xử lý.** Khi nhận yêu cầu rút 70, tài khoản so 70 với số dư hiện tại trước khi trừ.
+3. **Kết quả.** Lệnh bị từ chối và ví vẫn còn 60.
+
+**Hiểu theo cách này.** Bất biến là điều phải luôn đúng. Với ví này, số dư không được âm, kể cả sau thao tác thất bại.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Số dư 60, yêu cầu rút 70"] --> B["Kiểm có đủ tiền không"]
+    B --> C["Từ chối, vẫn còn 60"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Kiểm tra số tiền và số dư trước khi ghi, rồi chứng minh giao d�
 
 ## Lý thuyết
 
-Số dư không âm là bất biến. Nạp và rút là các hành động miền với tiền dương. Rút còn có tiền điều kiện số tiền không vượt số dư. Bên ngoài có thể hiểu ý nghĩa của thay đổi qua tên thao tác.
+### Hiểu thuật ngữ qua ví dụ
 
-Thực hiện kiểm tra trước rồi mới cập nhật. Khi rút thất bại, số dư cũ vẫn hợp lệ. Khi nạp, `Math.addExact` báo tràn kiểu `long` trước khi ghi thay vì âm thầm quấn sang một giá trị khác.
+Ví có 60 đồng và người dùng muốn rút 70. Ví phải giữ quy tắc **số dư không âm**. Đây là bất biến. Một **hành động nghiệp vụ** như nạp hoặc rút có tên và quy tắc riêng, nên caller không cần tự gán số dư mới.
 
-Sau nạp 100 và rút 40, số dư 60. Yêu cầu rút tiếp 70 bị chặn trước phép trừ. Chuỗi kiểm rồi ghi ở đây minh họa một lần gọi tuần tự. Nếu nhiều tiến trình cùng ghi số dư, cần đặt kiểm tra và ghi trong ranh giới nhất quán của kho.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Viết hợp đồng theo tiền và hậu điều kiện. Nạp n chỉ hợp lệ nếu n dương và số dư mới biểu diễn được, sau thành công số dư tăng n. Rút n chỉ hợp lệ nếu n dương và n không vượt số dư, sau thành công số dư giảm n. Ở nhánh từ chối, số dư trước và sau phải bằng nhau.
+Ô giữa của sơ đồ kiểm 70 có vượt số dư 60 hay không. Vì không đủ tiền, ô cuối giữ số dư cũ. Trong code, đặt kiểm số tiền dương và đủ số dư trước phép trừ. Đừng trừ trước rồi trông đợi ngoại lệ tự khôi phục số.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Giữ số tiền bằng số nguyên khi đơn vị nhỏ nhất cố định. `long` có giới hạn nên phép cộng an toàn vẫn cần rõ. Ngoại lệ cho đầu vào sai phù hợp trong bài. Với yêu cầu hết số dư thường xuyên, API có thể trả kết quả nghiệp vụ có mã lý do để caller phân biệt với lỗi kết nối.
+Nếu rút đúng 60 thì kết quả hợp lệ là 0. Nạp 0 bị từ chối. Khi nạp số rất lớn, `Math.addExact` báo tràn số trước khi gán để số dư không quấn sang giá trị khác.
+
+Ví dụ chạy tuần tự. Nếu hai quầy cùng rút từ một ví lưu trong database, cả hai có thể nhìn số cũ. Hệ thật cần bảo vệ phép kiểm đủ tiền và cập nhật số dư trong cùng ranh giới ghi.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Nạp 100 rồi rút đúng 100. Lần rút 1 tiếp theo trả gì và trạng thái cuối ra sao?
+**Câu hỏi.** Rút 70 thất bại có được giữ lại một phần 60 đồng đã trừ không?
 
-**Đáp án.** Lần rút đầu hợp lệ, để số dư 0. Lần tiếp theo thất bại và số dư giữ 0.
+**Đáp án.** Không. Hợp đồng của thao tác là rút đủ 70 hoặc giữ nguyên số dư.
 
 ## Tình huống thực tế
 

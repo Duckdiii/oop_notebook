@@ -2,37 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Xe chứa động cơ và giao hành vi khởi động cho động cơ. Mỗi thành phần giữ trạng thái riêng.
+Người lái yêu cầu xe khởi động. Động cơ mới là bộ phận thực hiện thao tác đó.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Lắp Engine vào Car và xác minh mỗi lệnh start được chuyển đúng một lần.
+1. **Bắt đầu.** Lắp một Engine đếm số lần khởi động vào Car.
+2. **Xử lý.** Gọi start() trên Car. Car chuyển tiếp yêu cầu sang Engine đã được lắp.
+3. **Kết quả.** Engine ghi nhận đúng một lần. Muốn thử loại động cơ khác thì thay Engine lúc tạo xe.
 
-## Lý thuyết
-
-Composition cho một đối tượng giữ và phối hợp các đối tượng khác. Trong bài, `Car` có một `Engine`. Khi khởi động, xe ủy quyền sang động cơ qua hợp đồng `start()` thay vì tự thực hiện cơ chế của từng loại.
-
-Dependency có thể được truyền khi tạo xe. Lõi xe chỉ biết hành vi cần gọi, nên động cơ thật và động cơ đếm lời gọi cùng thực hiện một hợp đồng. Chọn thành phần nào nằm ở nơi lắp ghép.
-
-Quan hệ có-một khác với quan hệ là-một. Xe cần hành vi của động cơ nhưng vẫn có API riêng. Việc kiểm số lần chuyển tiếp ở đây xác nhận trách nhiệm điều phối của xe, còn từng loại động cơ cần kiểm cách khởi động của nó.
-
-### Cơ chế và hợp đồng
-
-Quan hệ có-một không tự khẳng định vòng đời. Car nhận Engine từ ngoài trong notebook để có thể thay bằng bản đếm lời gọi. Bài nguồn minh họa Car tự tạo và quản lý Engine. Nếu xe sở hữu bộ phận và không cho dùng chung, có thể biểu diễn quan hệ toàn thể–bộ phận chặt hơn.
-
-### Đối chiếu thiết kế
-
-Phân biệt ba câu hỏi: ai tạo Engine, ai được chia sẻ nó và ai chịu trách nhiệm dừng hoặc đóng nếu nó giữ tài nguyên. Tiêm từ ngoài chỉ trả lời câu tạo hoặc lắp ghép. Hợp đồng sở hữu vẫn cần rõ nếu hai xe có thể cùng nhận một engine.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Động cơ được truyền qua constructor có luôn là tài nguyên dùng chung không?
-
-**Đáp án.** Không. Một caller có thể cấp một instance riêng và chuyển quyền sở hữu. Quy tắc chia sẻ phải được xác định độc lập với cú pháp truyền.
-
-## Tình huống thực tế
-
-Nhà sản xuất dùng cùng quy trình khởi động xe cho động cơ điện và động cơ xăng, mỗi loại nhận lệnh theo cách riêng.
+**Hiểu theo cách này.** Ủy quyền nghĩa là Car nhận yêu cầu rồi giao Engine thực hiện hành động khởi động.
 
 ## Sơ đồ minh họa
 
@@ -54,6 +32,38 @@ classDiagram
     Car --> "1" Engine : giữ tham chiếu
     Engine <|.. CountingEngine : triển khai
 ```
+
+## Mục tiêu học
+
+Lắp Engine vào Car và xác minh mỗi lệnh start được chuyển đúng một lần.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Khi người lái nói “khởi động xe”, chiếc xe nhận lệnh, còn động cơ làm việc khởi động. **Composition** là ghép các đối tượng để cùng làm việc. **Ủy quyền** là đưa một việc cụ thể cho đúng bộ phận làm.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Sơ đồ lớp có mũi tên từ Car đến Engine. Đọc là Car giữ một Engine để dùng. Mũi tên nét đứt chỉ CountingEngine thực hiện interface Engine. Nếu gọi Car.start(), xe gọi Engine.start(), và đối tượng đếm ghi một lượt.
+
+### Khi áp dụng
+
+Interface là danh sách thao tác mà Car có quyền dùng. Truyền Engine khi tạo Car giúp đổi động cơ mà không sửa cách xe chuyển tiếp lệnh. Trong test, dùng động cơ đếm để thấy xe gọi đúng một lần.
+
+Tách việc ai tạo và ai sở hữu động cơ. Car nhận động cơ qua tham số chưa cho biết động cơ có thể chia sẻ hay ai chịu trách nhiệm đóng tài nguyên. Vì thế sơ đồ thể hiện quan hệ giữ tham chiếu thay vì khẳng định vòng đời luôn gắn chặt.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Thay CountingEngine bằng một Engine khác có phải sửa Car.start() không?
+
+**Đáp án.** Không nếu Engine mới vẫn thực hiện đúng hợp đồng start. Nơi lắp ghép chọn đối tượng thay thế.
+
+## Tình huống thực tế
+
+Nhà sản xuất dùng cùng quy trình khởi động xe cho động cơ điện và động cơ xăng, mỗi loại nhận lệnh theo cách riêng.
 
 ## Thực hành
 

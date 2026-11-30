@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Giữ chữ ký cũ, chuyển một phần việc có tên miền rõ sang cộng tác viên. Lớp cũ có thể làm điểm chuyển tiếp trong lúc di chuyển caller.
+Dịch vụ đặt chỗ cần cấp mã vé, nhưng cách phát mã có thể được thay sau này.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Booking nhận một TicketIds rồi đặt 2 ghế.
+2. **Xử lý.** Sau khi kiểm số ghế, Booking mới nhờ TicketIds cấp mã. Yêu cầu 0 ghế bị chặn trước bước đó.
+3. **Kết quả.** Lần hợp lệ đầu có T-1. Lần hợp lệ kế tiếp có T-2, không mất mã vì lần lỗi.
+
+**Hiểu theo cách này.** Tách cộng tác viên nghĩa là giao một phần việc rõ ràng, ở đây là cấp mã, cho đối tượng riêng.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Yêu cầu đặt ghế"] --> B["Kiểm ghế rồi nhờ cấp mã"]
+    B --> C["Lệnh sai không lấy mã"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Tách TicketIds ra khỏi Booking, giữ chữ ký reserve và kiểm tra đầu
 
 ## Lý thuyết
 
-Extract Collaborator chuyển một phần công việc có nhiệm vụ rõ ra khỏi lớp hiện tại. Một collaborator có thể là hàm, đối tượng hoặc interface tùy mức biến thiên. Dịch vụ giữ quy trình điều phối và hợp đồng với caller.
+### Hiểu thuật ngữ qua ví dụ
 
-`Booking` giữ `reserve(seats)`. Khi số ghế hợp lệ, nó nhờ `TicketIds` cấp mã. Trình tự kiểm trước khi cấp mã là một phần hành vi, vì lệnh sai không được tiêu thụ mã tiếp theo.
+Khi đặt hai ghế, `Booking` cần cấp một mã vé. Việc ghế có hợp lệ thuộc về đặt chỗ, còn việc chọn mã kế tiếp thuộc về `TicketIds`. Tách trách nhiệm giúp đọc ra ngay điều kiện quan trọng: chỉ cấp mã sau khi số ghế hợp lệ.
 
-Chốt dữ liệu vào, kết quả và những hiệu ứng quan sát được trước khi tách. Bản cấp mã tất định giúp test phát hiện nếu thứ tự lời gọi đổi. Nếu collaborator chỉ có một phép tính thuần cố định, tách thành phương thức nhỏ có thể đã đủ.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Tìm một cụm dữ liệu và phép toán thường đi cùng nhau. Bài nguồn dùng mã vùng và số điện thoại/fax làm dấu hiệu trích một kiểu giá trị có xác thực và định dạng chung. Notebook tách nguồn cấp mã vé để minh họa collaborator cho một hành vi. Hai cách đều giữ API công khai ổn định.
+Lần theo nhánh đặt hợp lệ từ `Booking` sang nơi cấp mã. Lần đặt 2 ghế nhận `T-1`. Nhánh đặt 0 ghế dừng trước chỗ lấy mã, vì vậy lần đặt 1 ghế tiếp theo nhận `T-2`.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Chốt hành vi hiện tại trước, tạo collaborator, chuyển từng phép toán rồi cho API cũ ủy quyền. Với cấp mã, kiểm lệnh ghế không hợp lệ không tiêu thụ mã. Với dữ liệu điện thoại, kiểm mỗi cặp dùng cùng chính sách mà vẫn giữ được định dạng cũ.
+Trong ví dụ, bộ cấp mã quản lý bộ đếm. Có thể truyền cùng một bộ cấp mã cho nhiều lần đặt trong phạm vi cần dùng chung dãy số.
+
+Nếu hệ thống thật phải cấp mã duy nhất qua nhiều tiến trình hoặc sau khi khởi động lại, cần cơ chế lưu hoặc cấp mã phù hợp. Bộ đếm Java trong một chương trình chỉ minh họa thứ tự gọi.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Nếu sau khi tách, mã vé của lần đặt hợp lệ thứ hai nhảy từ T-2 sang T-3, nên kiểm đâu?
+**Câu hỏi.** Vì sao đặt 0 ghế phải được kiểm tra trước khi gọi `TicketIds`?
 
-**Đáp án.** Kiểm thứ tự xác thực và cấp mã. Một lời gọi bị từ chối có thể đã vô tình trừ mất một lượt cấp.
+**Đáp án.** Để lần đặt bị từ chối không làm dãy mã hợp lệ nhảy từ `T-1` sang `T-3`.
 
 Đọc thêm. [Refactoring của Martin Fowler](https://martinfowler.com/books/refactoring.html)
 

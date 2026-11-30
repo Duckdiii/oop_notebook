@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Tách việc xác thực lựa chọn khỏi việc cộng thành tiền giúp quy tắc dễ kiểm thử.
+Khách bấm chọn cỡ trung và thêm bắp với phô mai vào pizza.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Cỡ trung giá 100, bắp giá 20, phô mai giá 30.
+2. **Xử lý.** Kiểm mỗi topping xuất hiện một lần, rồi cộng giá cỡ và các topping.
+3. **Kết quả.** Tổng là 150. Chọn bắp hai lần bị từ chối theo quy tắc của bài.
+
+**Hiểu theo cách này.** Giá cơ sở và giá tùy chọn là hai phần. Kiểm lựa chọn hợp lệ trước khi tính tổng.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Cỡ trung và hai topping"] --> B["Kiểm trùng rồi cộng phí"]
+    B --> C["Tổng 150"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Tính giá từ cỡ và danh sách topping, rồi phát hiện topping bị l�
 
 ## Lý thuyết
 
-Giá có thể được phân thành giá cơ sở theo cỡ và giá theo tùy chọn. Enum gắn mức phí với từng lựa chọn trong tập hữu hạn. Khi lựa chọn có quy tắc riêng, đối tượng cấu hình cần kiểm trước khi tính.
+### Hiểu thuật ngữ qua ví dụ
 
-Bài giữ `List` để có thứ tự topping và dùng số lượng phần tử duy nhất để phát hiện lặp. Chính sách giữ danh sách gốc hợp lệ hay từ chối mới tác động đến giá. Tự lọc trùng lúc tính sẽ cho dữ liệu cấu hình và hóa đơn nói khác nhau.
+Một pizza cỡ trung giá 100, bắp 20 và phô mai 30. **Giá cơ sở** là giá của cỡ bánh. **Giá tùy chọn** là phần cộng thêm theo lựa chọn. Bài chỉ cho chọn mỗi topping một lần.
 
-Cỡ trung 100 cộng bắp 20 và phô mai 30 cho giá 150. Khi doanh nghiệp cho phép thêm gấp đôi topping, biểu diễn lựa chọn với số lượng thay cho vô tình nhận hai dòng giống hệt.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Fluent interface cho phép nối lời gọi vì phương thức trả đối tượng có thể gọi tiếp. Một `PizzaOrder` mutable có thể nhận `addTopping(...).addTopping(...)` và trả `this`. Một builder cũng nối được nhưng chỉ giữ dữ liệu tạm, còn pizza hoàn chỉnh xuất hiện khi build.
+Sơ đồ yêu cầu kiểm topping trùng trước khi cộng. Hai topping khác nhau cho 100 + 20 + 30 = 150. Nếu có bắp hai lần, constructor chặn cấu hình thay vì lẳng lặng tính một giá rồi giữ dữ liệu bị trùng.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Notebook kiểm trùng trong cấu hình bất biến. Với API fluent mutable của bài nguồn, xác thực từng thêm trước khi đổi danh sách và xác định khi nào giá được tính. Nếu tạo hai biến trỏ cùng đơn, chuỗi thêm qua một biến tác động đến cả hai. Có thể dùng phép cập nhật bất biến nếu cần giữ bản cũ.
+Ví dụ dùng enum để mỗi cỡ và mỗi topping có giá rõ, rồi chụp danh sách lựa chọn khi tạo. Nếu cửa hàng cho thêm gấp đôi bắp, nên giữ số lượng topping làm dữ liệu và tính giá theo con số đó.
+
+Bài nguồn có kiểu gọi nối `addTopping(...).addTopping(...)`. Đó là **fluent interface**, một cách gọi liên tiếp. Nếu hàm trả `this` thì vẫn là đơn đang sửa. Builder thì thường giữ dữ liệu tạm và chỉ tạo pizza khi gọi build.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Trả `this` sau addTopping có tạo một đơn mới không?
+**Câu hỏi.** Nếu hàm thêm topping trả `this`, nó có làm ra một pizza thứ hai không?
 
-**Đáp án.** Không. Nó cho phép tiếp tục gọi trên đối tượng vừa bị cập nhật. Builder chỉ tạo đối tượng sản phẩm ở bước build.
+**Đáp án.** Không. Nó trả lại object đang được cập nhật để caller gọi tiếp.
 
 ## Tình huống thực tế
 

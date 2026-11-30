@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Rút gọn phân số và chuẩn hóa dấu khi tạo giúp phép so sánh theo giá trị đơn giản.
+Hai người nhập 2/4 và 1/2. Ứng dụng cần nhận ra chúng cùng giá trị.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Tạo phân số 2/4. Tử và mẫu cùng chia hết cho 2.
+2. **Xử lý.** Chia cả hai cho 2 để lưu dưới dạng 1/2. Với mẫu âm, chuyển dấu lên tử.
+3. **Kết quả.** So với phân số nhập trực tiếp là 1/2, hai giá trị bằng nhau.
+
+**Hiểu theo cách này.** Biểu diễn chuẩn là dạng duy nhất được chọn để lưu cùng một giá trị.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Hai đầu vào 2/4 và 1/2"] --> B["Rút gọn và chuẩn hóa dấu"]
+    B --> C["Cùng dạng 1/2"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Chuẩn hóa phân số về dạng rút gọn với mẫu dương và kiểm tr
 
 ## Lý thuyết
 
-Biểu diễn chuẩn là một dạng duy nhất được chọn cho mỗi giá trị. Phân số được rút gọn bằng ước chung lớn nhất và chuyển dấu về tử để mẫu luôn dương. Mẫu 0 bị loại trước khi chia.
+### Hiểu thuật ngữ qua ví dụ
 
-Nhờ chuẩn hóa tại constructor, bình đẳng theo cả tử và mẫu của record cũng là bình đẳng theo giá trị phân số trong ví dụ. Dùng `BigInteger` tránh các giới hạn khi lấy trị tuyệt đối hoặc chia trên biên của kiểu nguyên nhỏ.
+Hai phân số 2/4 và 1/2 trông khác nhau, nhưng cùng là một nửa. **Biểu diễn chuẩn** là cách chọn một dạng lưu duy nhất cho các cách viết có cùng ý nghĩa. Bài chọn dạng rút gọn và mẫu dương.
 
-2/4 trở thành 1/2, 2/−4 trở thành −1/2 và 0/5 thành 0/1. Chuẩn hóa đầu vào một lần giúp phép so và làm khóa nhất quán, đổi lại mỗi lần tạo có chi phí tính ước chung.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Phép cộng hai phân số có thể viết theo công thức `a/b + c/d = (a*d + c*b)/(b*d)`. Constructor của kết quả rút gọn và chuẩn dấu, nên phép cộng không cần sao chép xử lý đó. Các phân số đầu vào giữ nguyên.
+Sơ đồ gom 2/4 và 1/2 về cùng 1/2. Với 2/4, chia tử và mẫu cho ước chung lớn nhất là 2. Với mẫu âm, chuyển dấu lên tử. Với mẫu 0, dừng trước mọi phép chia.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Với mẫu dương, 0 chuẩn hóa về 0/1. Nếu muốn giảm kích thước trung gian khi cộng các số lớn, có thể dùng bội chung nhỏ nhất hoặc giảm qua ước chung trước phép nhân. `BigInteger` tránh tràn kiểu nguyên cố định nhưng vẫn có chi phí theo độ dài số.
+Nhờ chuẩn hóa lúc tạo, phép `equals` của record chỉ cần so tử và mẫu để nhận diện cùng giá trị. Số 0 được lưu thành 0/1. `BigInteger` giúp tránh tràn của kiểu int hay long khi xử lý các giá trị lớn.
+
+Khi cộng hai phân số, tạo kết quả từ công thức rồi để constructor rút gọn. Ví dụ 1/6 + 1/3 cho 9/18, sau đó thành 1/2. Hai đối tượng dùng làm đầu vào không cần thay đổi.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** 1/6 cộng 1/3 cho phân số chuẩn nào và operand nào thay đổi?
+**Câu hỏi.** Vì sao chuẩn hóa dấu về một chỗ?
 
-**Đáp án.** Kết quả 1/2. Hai phân số đầu vào không đổi nếu mô hình bất biến.
+**Đáp án.** Để các cách viết 2/−4 và −2/4 cho cùng cặp tử, mẫu và được so bằng nhau.
 
 ## Tình huống thực tế
 

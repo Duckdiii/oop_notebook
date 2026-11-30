@@ -2,37 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Địa chỉ giao của đơn thường là snapshot. Khi hồ sơ thay đổi, đơn cũ cần giữ dữ liệu tại lúc đặt.
+Khách chuyển nhà sau khi đặt một đơn giao về địa chỉ cũ.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Giữ địa chỉ giao trên đơn dưới dạng giá trị độc lập với thay đổi của hồ sơ.
+1. **Bắt đầu.** Tạo đơn với địa chỉ 1 Pine Street đang có trên hồ sơ.
+2. **Xử lý.** Cập nhật hồ sơ thành 2 Oak Street. Hành động này chỉ đổi địa chỉ hồ sơ.
+3. **Kết quả.** Đơn cũ vẫn hiển thị 1 Pine Street.
 
-## Lý thuyết
-
-Value object mô tả dữ liệu có nghĩa theo nội dung. Trong ví dụ, địa chỉ giao của đơn là một giá trị tại lúc đặt. Việc giữ tham chiếu tới value object bất biến cho cùng hiệu lực như giữ dữ liệu đó riêng.
-
-Địa chỉ của hồ sơ và địa chỉ đã chọn cho đơn phục vụ hai mục đích. Sửa hồ sơ bằng cách gán value object mới không thay đổi tham chiếu cũ của đơn. Nếu địa chỉ mutable, cần snapshot riêng trước khi lưu.
-
-Địa chỉ giao trên đơn có thể cần theo dõi người sửa và thời điểm sửa nếu ứng dụng cho đổi sau đặt. Khi đó thực hiện hành động đổi riêng cho đơn, giữ lịch sử hoặc snapshot phù hợp với quy trình giao hàng.
-
-### Cơ chế và hợp đồng
-
-Hồ sơ có thể thiếu địa chỉ, còn một đơn giao tận nơi thường phải có địa chỉ đã chọn. Hai ranh giới cần hợp đồng khác nhau. Dùng `Optional<Address>` diễn tả thiếu giá trị. Null Object chỉ phù hợp nếu biểu diễn vắng mặt có hành vi trung tính, ví dụ phần hiển thị hồ sơ đọc được nhãn chưa nhập.
-
-### Đối chiếu thiết kế
-
-Không cho địa chỉ trống dùng như địa chỉ giao hợp lệ. Khi chốt giao, chọn địa chỉ hợp lệ và tạo snapshot. Bài nguồn luyện Null Object, còn notebook luyện tách giá trị lịch sử khỏi hồ sơ. Hai cách bổ sung cho hai bước trước và sau khi đặt.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Có thể dùng địa chỉ trống để qua bước tạo đơn giao hàng không?
-
-**Đáp án.** Chỉ khi use case công bố trạng thái còn thiếu và chặn giao sau đó. Một Null Object hiển thị không tự thỏa điều kiện giao.
-
-## Tình huống thực tế
-
-Khách dọn nhà sau khi đã đặt một món cần giao về địa chỉ cũ. Lịch sử đơn vẫn phải phản ánh địa chỉ đã chọn lúc đặt.
+**Hiểu theo cách này.** Địa chỉ giao trên đơn là một giá trị được chọn tại lúc đặt, còn hồ sơ giữ địa chỉ hiện tại.
 
 ## Sơ đồ minh họa
 
@@ -50,6 +28,38 @@ flowchart LR
     end
     Before --> After
 ```
+
+## Mục tiêu học
+
+Giữ địa chỉ giao trên đơn dưới dạng giá trị độc lập với thay đổi của hồ sơ.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Khách đặt hàng lúc còn ở Pine rồi chuyển sang Oak. **Giá trị địa chỉ** là dữ liệu cần dùng để giao. Đơn giữ giá trị đã chọn lúc đặt, còn hồ sơ cho biết địa chỉ hiện tại của khách.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Sơ đồ chia làm hai thời điểm. Ở bên đầu, Profile và Order đều nhìn địa chỉ Pine. Sau khi đổi hồ sơ, Profile nhìn Oak trong khi Order vẫn nhìn Pine. Địa chỉ là record bất biến nên gán bản mới cho hồ sơ không sửa bản cũ.
+
+### Khi áp dụng
+
+Nếu lưu trên đơn mỗi mã khách rồi lúc nào cũng hỏi hồ sơ lấy địa chỉ mới nhất, đơn lịch sử có thể hiện sai nơi đã giao. Nếu địa chỉ có thể sửa từng trường, tạo snapshot riêng lúc chốt thay vì để đơn dùng chung đối tượng mutable.
+
+Hồ sơ có thể chưa có địa chỉ. `Optional<Address>` có thể nói rõ chưa nhập. Một **Null Object** có thể dùng để hiển thị trạng thái trống, nhưng bước chốt giao vẫn phải đòi địa chỉ thật nếu nghiệp vụ cần.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Khách chuyển nhà có làm đơn cũ đổi địa chỉ giao không?
+
+**Đáp án.** Không trong mô hình này. Đổi địa chỉ cho chính đơn phải là thao tác riêng và có quy tắc.
+
+## Tình huống thực tế
+
+Khách dọn nhà sau khi đã đặt một món cần giao về địa chỉ cũ. Lịch sử đơn vẫn phải phản ánh địa chỉ đã chọn lúc đặt.
 
 ## Thực hành
 

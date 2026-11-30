@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Phép dịch chuyển có thể trả về điểm mới. Các nơi đang giữ điểm cũ vẫn thấy cùng tọa độ.
+Bạn kéo một chấm trên màn hình, nhưng vẫn cần nhớ vị trí cũ để hoàn tác.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Chấm gốc ở tọa độ (2, 3).
+2. **Xử lý.** Dịch sang trái 1 và lên 4 bằng translate(-1, 4).
+3. **Kết quả.** Nhận điểm mới (1, 7). Điểm gốc vẫn ở (2, 3).
+
+**Hiểu theo cách này.** Bất biến trong bài này nói về đối tượng không đổi sau khi tạo. Khi cần giá trị khác, ta tạo đối tượng mới.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Điểm gốc 2,3"] --> B["Dịch trái 1, lên 4"]
+    B --> C["Điểm mới 1,7"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,29 @@ Trả một điểm mới từ phép dịch chuyển và kiểm tra điểm gố
 
 ## Lý thuyết
 
-Đối tượng bất biến giữ nguyên trạng thái quan sát được sau khi khởi tạo. Các thành phần nguyên thủy của `Point` đã đủ để trạng thái của record không đổi. Một biến khác có thể dùng cùng điểm mà không làm điểm đổi tọa độ.
+### Hiểu thuật ngữ qua ví dụ
 
-Một phép dịch chuyển lấy tọa độ cũ cùng độ lệch và trả điểm mới. `p.translate(dx, dy)` cho một kết quả, nên caller phải giữ kết quả nếu muốn dùng tọa độ mới. Bản gốc vẫn có thể dùng làm mốc.
+Bạn kéo điểm từ (2, 3) sang chỗ mới nhưng cần nhớ chỗ cũ. **Đối tượng bất biến** là đối tượng có dữ liệu giữ nguyên sau khi tạo. Muốn đổi tọa độ, ta nhận một điểm khác thay vì sửa điểm hiện có.
 
-Điểm (2, 3) dịch (−1, 4) tạo (1, 7). Hai điểm có thể chia sẻ tham chiếu an toàn nếu không có thành phần con mutable. Với record chứa danh sách, cần phòng vệ ở biên như [bài 17](../03-quan-he-va-tap-hop/17-snapshot-danh-sach.md).
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Có thể cung cấp nhiều cách khởi tạo điểm mà vẫn giữ một nơi xác thực. Với lớp Java thường, constructor mặc định gốc tọa độ có thể ủy quyền bằng `this(0, 0)`. Với record có constructor bổ sung, nó cũng phải chuyển về đường tạo chuẩn. Cách này tránh lặp bất biến khi có thêm kiểu khởi tạo.
+Sơ đồ đi từ (2, 3) qua độ dịch (−1, +4) tới (1, 7). Ô cuối là kết quả trả về. Nếu chỉ gọi `point.translate(-1, 4)` mà bỏ qua giá trị trả về, biến `point` vẫn chỉ điểm ở ô đầu.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Phân biệt sao giá trị và biến đổi: `new Point(p.x(), p.y())` tạo object có cùng dữ liệu, `p.translate(0, 0)` có thể cho giá trị bằng p. API bất biến nên hứa kết quả theo giá trị. Caller chỉ nên trông đợi cùng tham chiếu nếu hợp đồng công bố tối ưu đó.
+Record của bài giữ hai tọa độ nguyên, nên không có danh sách hay đối tượng con để vô tình sửa. Nếu một record chứa danh sách mutable, vẫn cần sao hoặc dùng dữ liệu con bất biến để giữ cam kết này.
+
+Khi muốn thêm constructor tạo gốc tọa độ, có thể chuyển về cùng đường tạo bằng `this(0, 0)`. Nhiều tên hoặc chữ ký tạo khác nhau vẫn có thể dùng một nơi kiểm dữ liệu, tránh việc mỗi đường có một bộ quy tắc.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Nếu bỏ qua kết quả của `p.translate(2, 0)` thì p đổi x không?
+**Câu hỏi.** Bạn lưu điểm cũ vào biến `before` rồi tạo điểm dịch chuyển. Vì sao hoàn tác chỉ cần dùng lại `before`?
 
-**Đáp án.** Không. Phép gọi trả giá trị mới, nên caller phải nhận nó để dùng tọa độ mới.
+**Đáp án.** Vì phép dịch trả điểm mới. Điểm mà `before` chỉ tới chưa bị sửa.
+
+Xem liên hệ. [bài 17](../03-quan-he-va-tap-hop/17-snapshot-danh-sach.md).
 
 ## Tình huống thực tế
 

@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Fake thực thi một phiên bản nhỏ của hợp đồng, giúp test hành vi. Contract test chung phát hiện sai khác với adapter thật.
+Test nghiệp vụ muốn lưu nhanh trong bộ nhớ, còn chương trình thử trên tệp vẫn cần cùng hành vi.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Chạy cùng kịch bản tạo A, tạo trùng A, rồi cập nhật A trên hai kho.
+2. **Xử lý.** Kho bộ nhớ và kho tệp đều tuân quy tắc tạo khác với cập nhật.
+3. **Kết quả.** Cả hai cho đọc lại giá trị second. Mở lại kho tệp vẫn đọc được second.
+
+**Hiểu theo cách này.** Fake là bản thay thế nhỏ chạy được. Kiểm thử hợp đồng giúp phát hiện khi fake và bản lưu thật trả kết quả khác nhau.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Cùng kịch bản kho lưu"] --> B["Chạy trên bộ nhớ và tệp"]
+    B --> C["Hai bản giữ cùng hợp đồng"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Chạy cùng kịch bản tạo, đọc, cập nhật và chống ghi trùng tr�
 
 ## Lý thuyết
 
-Fake là bản cài đặt chạy được của hợp đồng với cách lưu đơn giản. Mục tiêu là tái hiện những hành vi caller dựa vào, như tạo trùng bị từ chối, cập nhật bản ghi thiếu trả false và tìm mã lạ trả rỗng.
+### Hiểu thuật ngữ qua ví dụ
 
-Dùng cùng contract test cho map và adapter tệp. Nếu fake dùng `put` cho cả create lẫn update, nó có thể che khác biệt với cách lưu thật. Thử tạo trùng và đọc lại bắt được sai khác này.
+Kiểm thử hợp đồng là chạy cùng một bộ quy tắc với các bản cài đặt của một giao diện. Ví dụ repository trong bộ nhớ và repository tệp cùng phải từ chối tạo trùng và từ chối sửa mã chưa tồn tại. Nhờ vậy mã gọi có thể trông đợi cùng hành vi.
 
-Bài kiểm cả reopen tệp để chứng minh lưu thành công qua một instance mới. Adapter tệp minh họa một writer và dữ liệu nhỏ. Các đảm bảo ghi nguyên tử, nhiều tiến trình và giao dịch cần test với adapter production.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Stub trả dữ liệu được dựng sẵn, mock thường kiểm tương tác đã kỳ vọng, còn fake chạy một mô hình nhỏ của hợp đồng. Với kho, fake cần đúng tạo trùng, cập nhật thiếu và đọc snapshot. Không cần ép thứ tự từng dòng gọi nếu caller chỉ quan tâm kết quả.
+Theo sơ đồ, cùng nhóm kiểm tra đi vào hai repository. Nhánh tệp còn được mở lại để kiểm tra bản ghi thứ hai vẫn đọc được sau khi đóng. Nhánh bộ nhớ minh họa hành vi trong vòng đời đối tượng đang dùng.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Contract test chạy trên fake và adapter tệp trong bài. Nếu adapter thật còn unique constraint, isolation hoặc rollback, thêm test trên nó. Kiểm hợp đồng qua lượt đọc sau cập nhật và sau khi mở lại kho, thay vì chỉ kiểm `save` đã được gọi một lần.
+Fake là bản cài đơn giản nhưng có trạng thái và hành vi, như bộ nhớ. Stub trả lời được định sẵn. Mock thường kiểm tra một tương tác đã xảy ra. Chọn bản thay thế theo điều cần quan sát.
+
+Bộ nhớ cho phản hồi nhanh. Các đặc điểm của tệp như mở lại, lỗi quyền hoặc ghi đồng thời cần kiểm tra với bộ lưu trữ tương ứng.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Nếu fake kiểm create trùng còn adapter tệp ghi đè, test nghiệp vụ dùng fake có thể bỏ sót vấn đề gì?
+**Câu hỏi.** Vì sao một fake chạy qua bộ hợp đồng vẫn cần bài kiểm tra mở lại tệp?
 
-**Đáp án.** Nó qua ở bộ nhớ nhưng mất giá trị cũ khi tích hợp. Chạy cùng contract test cho cả hai adapter.
+**Đáp án.** Giữ dữ liệu qua lần mở lại là đặc điểm của adapter tệp. Fake bộ nhớ chỉ kiểm chứng phần hành vi mà nó thực hiện.
 
 ## Tình huống thực tế
 

@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Tránh phụ thuộc vào cấu trúc sâu của object khác. Đặt câu hỏi theo nghiệp vụ ở nơi biết dữ liệu phù hợp.
+Đơn nhận tại quầy và đơn giao tận nhà lưu vùng giao theo hai cách khác nhau.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Một đơn có Address vùng LOCAL. Đơn khác giữ trực tiếp LOCAL.
+2. **Xử lý.** Hàm tính phí chỉ hỏi deliveryZone(), nên không cần đi qua cấu trúc bên trong của hai kiểu đơn.
+3. **Kết quả.** Cả hai đơn LOCAL được báo 10. Đơn REMOTE được báo 25.
+
+**Hiểu theo cách này.** Law of Demeter nhắc ta hỏi điều cần biết qua hợp đồng gần nhất thay vì lần qua nhiều đối tượng bên trong.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Hai kiểu đơn LOCAL"] --> B["Hỏi cùng deliveryZone"]
+    B --> C["Cùng phí 10"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Tránh phụ thuộc vào cấu trúc sâu của object khác. Đặt câu hỏi
 
 ## Lý thuyết
 
-Law of Demeter hướng sự phụ thuộc về các cộng tác viên trực tiếp. Chuỗi truy cập qua nhiều đối tượng có thể buộc caller biết chi tiết mạng quan hệ của chúng. Mục tiêu là giảm kiến thức phải cập nhật khi cấu trúc bên trong đổi.
+### Hiểu thuật ngữ qua ví dụ
 
-Bộ tính phí hỏi `deliveryZone()` qua `DeliveryOrder`. Một đơn lấy vùng từ địa chỉ, đơn khác giữ vùng trực tiếp. Hai kiểu có thể đổi cách lưu mà vẫn trả cùng thông tin cần tính phí.
+Luật Demeter khuyên đối tượng làm việc với các cộng tác viên trực tiếp của nó. Bộ tính phí cần biết vùng giao hàng. Nếu nó phải lần từ đơn qua địa chỉ rồi qua dữ liệu bên trong địa chỉ, thay đổi cách lưu địa chỉ có thể buộc bộ tính phí sửa theo.
 
-Số dấu chấm chỉ là dấu hiệu. Chuỗi builder hoặc phép xử lý dữ liệu có thể hợp lý trong khi một chuỗi ngắn vẫn lộ cấu trúc miền. Nên đặt câu hỏi theo khái niệm nghiệp vụ mà đối tượng có thể trả lời tự nhiên.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Một caller đi qua `order.customer().address().district()` phụ thuộc đường dẫn qua ba đối tượng. Nếu chuyển vùng giao sang kho hoặc thông tin nhận tại quầy, nó phải thay code dù nghiệp vụ chỉ hỏi vùng. Đưa khả năng `deliveryZone()` vào cổng diễn tả nhu cầu thật.
+So hai đường trên sơ đồ. Đường vòng mở cấu trúc `DeliveryOrder` rồi chạm vào `Address`. Đường còn lại hỏi `DeliveryOrder.deliveryZone()`. Cả hai cần nhận vùng `LOCAL` hoặc `REMOTE`, tương ứng phí 10 hoặc 25.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Định luật xét cộng tác viên và kiến thức về cấu trúc. Đếm dấu chấm thô sẽ nhầm với phép nối thao tác trên API dữ liệu, ví dụ pipeline xử lý chuỗi. Tuy nhiên cũng tránh thêm getter chuyển tiếp cho mọi trường. Ưu tiên phương thức mang mục đích như `quoteDelivery` hoặc `deliveryZone`.
+Giao cho đơn hàng việc suy ra vùng tạo ra một phương thức mang nghĩa nghiệp vụ. Bộ tính phí dùng kết quả đó, vì vậy có thể thay cách đơn hàng xác định vùng mà giữ hợp đồng của bộ tính phí.
+
+Đếm số dấu chấm chỉ là dấu hiệu ban đầu. Chuỗi thao tác trên một builder có thể hữu ích. Hãy tìm các bước buộc phía gọi biết ai đang giữ dữ liệu và dữ liệu được tổ chức thế nào.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Một chuỗi `text.strip().toLowerCase(...)` có đồng nghĩa vi phạm Demeter không?
+**Câu hỏi.** Ai nên biết cách lấy vùng từ địa chỉ?
 
-**Đáp án.** Không. Nó thao tác lên các giá trị của hợp đồng chuỗi và không đi qua mạng nội bộ các đối tượng miền.
+**Đáp án.** Đơn hàng hoặc đối tượng mà nó giao trách nhiệm xác định vùng. Bộ tính phí chỉ cần vùng đã xác định.
 
 ## Tình huống thực tế
 

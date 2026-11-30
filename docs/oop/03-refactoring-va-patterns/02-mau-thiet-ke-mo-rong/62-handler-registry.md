@@ -2,37 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Map khóa tới handler giúp nơi chọn hành vi không biết toàn bộ cài đặt. Lúc lắp ghép cần phát hiện khóa trùng và thiếu.
+Người dùng yêu cầu xuất báo cáo theo mã TAG. Hệ thống cần tìm đúng bộ xuất.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Đăng ký handler theo khóa, chọn handler theo yêu cầu và phát hiện khóa trùng, khóa không tồn tại.
+1. **Bắt đầu.** Đăng ký mỗi ReportHandler dưới một mã.
+2. **Xử lý.** Khi nhận TAG, chương trình tìm handler trong map rồi chuyển dữ liệu A cho nó.
+3. **Kết quả.** Kết quả là [A]. Mã không có hoặc hai handler trùng mã đều báo lỗi.
 
-## Lý thuyết
-
-Handler registry chọn cách xử lý theo khóa, ví dụ mã định dạng báo cáo. Mỗi handler cung cấp một hành vi chung và một mã đăng ký. Caller chỉ cần biết hợp đồng gọi handler với dữ liệu nào.
-
-Ở bước lắp ghép, `putIfAbsent` phát hiện hai handler khai cùng mã. Sau đó map chỉ đọc làm cấu hình ổn định trong lúc xử lý. Khi khóa lạ, báo lỗi rõ hoặc dùng fallback đã được quy định.
-
-Registry hữu ích khi danh sách triển khai được lắp từ cấu hình hoặc module. Với tập nhỏ, cố định và kiểm tra được bằng enum, một switch đủ rõ. Tránh tạo mặc định âm thầm nếu mã lạ cần được quan sát.
-
-### Cơ chế và hợp đồng
-
-Strategy trả lời thuật toán nào xử lý, còn registry trả lời cách tìm thuật toán khi caller chỉ có một khóa. Ví dụ mức cấp mã report dùng chung trong cấu hình và chỗ gọi. Lắp tất cả handler, kiểm khóa trùng và chỉ mở map bất biến sau khi cấu hình hợp lệ.
-
-### Đối chiếu thiết kế
-
-Quyết định chuẩn hóa mã, phân biệt chữ hoa và xử lý thiếu. Trùng mã cần báo cả vị trí hoặc tên hai cấu hình nếu caller phải sửa. Với yêu cầu đổi registry lúc ứng dụng chạy, dựng một bản map hoàn chỉnh rồi thay snapshot để request không thấy một nửa cấu hình mới.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Nếu JSON handler và XML handler đăng ký cùng mã, handler đăng ký sau có nên thắng không?
-
-**Đáp án.** Chỉ khi hợp đồng công bố ghi đè có thứ tự. Bài từ chối trùng để phát hiện lỗi cấu hình ngay lúc lắp.
-
-## Tình huống thực tế
-
-Trang quản trị cho phép xuất báo cáo với các định dạng đăng ký qua cấu hình triển khai.
+**Hiểu theo cách này.** Registry là bảng tra từ mã tới cách xử lý tương ứng.
 
 ## Sơ đồ minh họa
 
@@ -49,6 +27,38 @@ flowchart TD
     V -->|Không| X["Từ chối mã lạ"]
     V -->|Có| R["handler.render xử lý dữ liệu"]
 ```
+
+## Mục tiêu học
+
+Đăng ký handler theo khóa, chọn handler theo yêu cầu và phát hiện khóa trùng, khóa không tồn tại.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Registry là bảng tra cứu theo khóa. Ví dụ, kiểu `TAG` trỏ tới bộ định dạng biến `A` thành `[A]`. Khi mọi bộ định dạng cùng hợp đồng, phần điều phối có thể tìm phần xử lý bằng khóa rồi gọi nó như những lựa chọn khác.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Theo đường từ mã kiểu đến registry: tra khóa `TAG`, lấy bộ định dạng, chuyển `A` vào và nhận `[A]`. Nhánh không tìm thấy khóa dừng với lỗi để người gọi biết kiểu đó chưa được cấu hình.
+
+### Khi áp dụng
+
+Muốn đăng ký thêm định dạng, chọn khóa rõ nghĩa và đăng ký tại nơi lắp ghép. Từ chối khóa bị trùng ngay khi đăng ký giúp phát hiện hai nơi cùng nhận một nhiệm vụ.
+
+Một bảng tra cứu phù hợp khi lựa chọn mang mã rõ ràng và mở rộng thường xuyên. Với vài nhánh cố định, đọc một `switch` có thể dễ hơn. Chốt cách xử lý khóa lạ thay vì để giá trị `null` đi sâu vào luồng.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Nếu hai bộ định dạng cùng đăng ký `TAG`, cần xử lý ra sao?
+
+**Đáp án.** Báo lỗi đăng ký trùng để người cấu hình xác định bộ nào thực sự phục vụ `TAG`.
+
+## Tình huống thực tế
+
+Trang quản trị cho phép xuất báo cáo với các định dạng đăng ký qua cấu hình triển khai.
 
 ## Thực hành
 

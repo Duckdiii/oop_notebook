@@ -2,37 +2,15 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Stack bọc một Deque để công bố push/pop mà không lộ thao tác chèn tùy ý.
+Nút hoàn tác cần lấy thao tác vừa làm gần nhất.
 
-## Mục tiêu học
+## Ví dụ từng bước
 
-Viết Stack bọc Deque và kiểm tra thứ tự LIFO lẫn hành vi khi rỗng.
+1. **Bắt đầu.** Đưa first rồi second vào Stack.
+2. **Xử lý.** Stack dùng Deque ở bên trong nhưng chỉ cho bên ngoài gọi push và pop.
+3. **Kết quả.** Pop lần lượt nhận second rồi first. Pop thêm thì stack đã rỗng.
 
-## Lý thuyết
-
-Composition tái sử dụng cài đặt bằng cách chứa đối tượng cộng tác. Một stack có thể dùng `Deque` để lưu dữ liệu, trong khi API công khai chỉ diễn tả push và pop. Caller không cần biết kiểu cấu trúc dữ liệu bên dưới.
-
-LIFO nghĩa là phần tử vào sau lấy ra trước. Bọc Deque giúp giấu thao tác chèn và lấy tùy đầu. Nếu kế thừa nguyên collection, người gọi có thể thao tác theo những cách không nằm trong mô hình stack.
-
-Chọn và công bố hành vi khi rỗng. Ví dụ dùng `pop` ném `NoSuchElementException`. Một API khác có thể trả `Optional`. Lựa chọn ảnh hưởng cách người gọi phân biệt lỗi sử dụng và trạng thái rỗng dự kiến.
-
-### Cơ chế và hợp đồng
-
-Hỏi mỗi caller của kiểu cha có thể dùng kiểu con mà vẫn thấy hợp đồng được giữ không. Stack không cần hỗ trợ truy cập chỉ số hoặc chèn giữa, nên kế thừa List làm lộ bề mặt lớn hơn hành vi ta muốn. Bọc `Deque` cho phép đổi cấu trúc bên trong mà giữ API LIFO.
-
-### Đối chiếu thiết kế
-
-Kế thừa là quan hệ kiểu và kéo theo hành vi công khai của cha. Composition là dùng cộng tác viên. Có thể kiểm thứ tự push A, push B, pop B, pop A và lỗi khi pop rỗng. Kiểu ngăn xếp đặc biệt có thể giới hạn dung lượng mà không cần lộ collection.
-
-### Tự kiểm lý thuyết
-
-**Câu hỏi.** Sử dụng `Deque` bên trong có buộc API cung cấp addLast không?
-
-**Đáp án.** Không. Kiểu bên trong chỉ phục vụ cài đặt. API công khai giữ các thao tác đã cam kết.
-
-## Tình huống thực tế
-
-Chức năng hoàn tác giữ lệnh đã chạy và luôn lấy lệnh mới nhất để phục hồi trạng thái giao diện.
+**Hiểu theo cách này.** Composition ở đây nghĩa là dùng Deque làm bộ phận lưu dữ liệu, còn Stack quyết định các thao tác được phép.
 
 ## Sơ đồ minh họa
 
@@ -49,6 +27,38 @@ classDiagram
     }
     Stack "1" *-- "1" Deque : lưu riêng
 ```
+
+## Mục tiêu học
+
+Viết Stack bọc Deque và kiểm tra thứ tự LIFO lẫn hành vi khi rỗng.
+
+## Lý thuyết
+
+### Hiểu thuật ngữ qua ví dụ
+
+Chức năng hoàn tác lấy việc vừa làm sau cùng. **LIFO** nghĩa là vào sau ra trước. **Composition** ở đây là Stack chứa một Deque để lưu dữ liệu, rồi tự chọn các thao tác cho caller.
+
+### Đọc sơ đồ
+
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
+
+Hình cho Stack giữ một Deque bên trong. Gọi push với first rồi second. Sau đó Stack.pop lấy second trước, rồi first. Hình thoi phía Stack cho thấy nó tạo và quản lý cấu trúc dùng bên trong.
+
+### Khi áp dụng
+
+Nếu Stack kế thừa List, caller có thể chèn vào giữa hoặc xóa theo chỉ số, làm API cho phép nhiều hơn mô hình hoàn tác. Bọc Deque giúp chương trình sửa cấu trúc lưu bên trong mà không cần thêm các thao tác đó ra ngoài.
+
+Quy định rõ pop rỗng trả gì. Code hiện tại ném `NoSuchElementException`. Một thiết kế khác có thể trả Optional nếu rỗng là tình huống thường gặp và người gọi cần xử lý cú pháp rõ.
+
+### Tự kiểm lý thuyết
+
+**Câu hỏi.** Dùng Deque bên trong có buộc Stack công bố chức năng chèn ở cuối không?
+
+**Đáp án.** Không. Deque phục vụ cài đặt. Stack chỉ cần công bố các thao tác đã hứa.
+
+## Tình huống thực tế
+
+Chức năng hoàn tác giữ lệnh đã chạy và luôn lấy lệnh mới nhất để phục hồi trạng thái giao diện.
 
 ## Thực hành
 

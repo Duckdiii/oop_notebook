@@ -2,7 +2,23 @@
 
 [Lộ trình OOP](../../README.md) / [Mục lục chủ đề](README.md)
 
-Mã lỗi và dữ liệu có cấu trúc giúp tầng ngoài dịch thông báo ổn định.
+Nhân viên thử thêm dòng sau khi đơn đã xác nhận.
+
+## Ví dụ từng bước
+
+1. **Bắt đầu.** Đơn A có một dòng, sau đó được xác nhận.
+2. **Xử lý.** addLine() thấy đơn đã khóa, báo lỗi với mã ORDER_NOT_EDITABLE kèm A trước khi sửa.
+3. **Kết quả.** Đơn vẫn chỉ có một dòng. Giao diện dùng mã lỗi để chọn lời giải thích phù hợp.
+
+**Hiểu theo cách này.** Lỗi miền mô tả luật nghiệp vụ khiến thao tác không làm được, khác với lỗi kết nối hay lỗi máy chủ.
+
+## Sơ đồ minh họa
+
+```mermaid
+flowchart TD
+    A["Đơn A đã xác nhận"] --> B["Yêu cầu thêm dòng"]
+    B --> C["Báo lỗi có mã, giữ đơn cũ"]
+```
 
 ## Mục tiêu học
 
@@ -10,25 +26,27 @@ Trả lỗi có mã ổn định và mã đơn kèm theo, rồi kiểm tra lện
 
 ## Lý thuyết
 
-Lỗi miền diễn tả quy tắc nghiệp vụ bị vi phạm. Một mã ổn định cùng dữ liệu như mã đơn giúp các tầng ngoài chuyển lỗi sang HTTP, thông báo hoặc log phù hợp mà vẫn nhận diện được cùng nguyên nhân.
+### Hiểu thuật ngữ qua ví dụ
 
-Ở ví dụ, thêm dòng sau xác nhận ném `OrderError` trước khi tăng số dòng. Caller có thể kiểm `code` và `orderId`. Kết quả và trạng thái cũ đều là phần của hợp đồng lỗi cần được kiểm.
+Thử sửa đơn đã xác nhận. **Lỗi miền** là lỗi do luật nghiệp vụ, như “đơn đã khóa”. Nó khác lỗi kỹ thuật như kho mất kết nối. Bên gọi cần biết loại nào để quyết định sửa yêu cầu hay thử lại.
 
-Tách lỗi miền dự kiến với ngoại lệ kỹ thuật như kho tạm mất kết nối. Khi thiết kế lỗi, chỉ mang dữ liệu cần xử lý và xác định nơi quyết định thông báo. Không dùng nguyên văn message như một khóa giao thức.
+### Đọc sơ đồ
 
-### Cơ chế và hợp đồng
+[Xem sơ đồ minh họa](#sơ-đồ-minh-họa)
 
-Lỗi hữu ích cho caller khi chứa định danh lỗi ổn định, phạm vi tài nguyên và dữ liệu để phản hồi. Đơn bị khóa chỉnh sửa có thể trả code ORDER_NOT_EDITABLE cùng mã đơn, còn câu thông báo theo ngôn ngữ nằm ở biên. Giữ mã và hợp đồng lỗi có phiên bản như dữ liệu trả về.
+Hình đưa lệnh thêm dòng vào đơn A. Trước khi sửa, addLine báo `ORDER_NOT_EDITABLE` kèm mã A. Ô cuối giữ số dòng cũ. Kiểm mã lỗi và trạng thái sau lỗi là hai phần riêng của hợp đồng.
 
-### Đối chiếu thiết kế
+### Khi áp dụng
 
-Phân biệt lỗi nghiệp vụ thao tác bị từ chối với lỗi backend chưa xử lý xong. HTTP có thể ánh xạ trạng thái theo hợp đồng của endpoint. Không đưa thông tin nhạy cảm hoặc stack trace vào thông báo. Có thể dùng Result nếu lỗi dự kiến cần được xử lý ngay sau lời gọi.
+Giữ mã ổn định để giao diện chọn thông báo tiếng Việt hay tiếng Anh. Mã đơn giúp chỉ đúng đối tượng cần hỗ trợ. Không dựa vào nguyên câu lỗi để điều khiển chương trình nếu câu đó có thể đổi theo ngôn ngữ.
+
+Lỗi dự kiến có thể dùng kết quả có mã hoặc ngoại lệ nghiệp vụ. Chọn theo cách caller xử lý. Ở biên API, chỉ công bố dữ liệu cần thiết và tránh lẫn thông tin nội bộ với lời giải thích của nghiệp vụ.
 
 ### Tự kiểm lý thuyết
 
-**Câu hỏi.** Đổi câu thông báo từ tiếng Anh sang tiếng Việt có cần đổi mã lỗi không?
+**Câu hỏi.** Sửa câu thông báo có cần đổi ORDER_NOT_EDITABLE không?
 
-**Đáp án.** Không. Mã nhận diện nguyên nhân vẫn giữ nguyên. Bên gọi xử lý theo mã, giao diện chọn thông báo.
+**Đáp án.** Không nếu nguyên nhân và cách xử lý vẫn giữ nguyên. Mã có nhiệm vụ ổn định cho bên gọi.
 
 ## Tình huống thực tế
 
